@@ -335,37 +335,14 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#programming" id="toc-programming" class="nav-link active" data-scroll-target="#programming">Programming</a>
   <ul class="collapse">
-  <li><a href="#algorithms" id="toc-algorithms" class="nav-link" data-scroll-target="#algorithms">Algorithms</a></li>
-  </ul></li>
-  <li><a href="#how-computers-store-data" id="toc-how-computers-store-data" class="nav-link" data-scroll-target="#how-computers-store-data">How Computers Store Data</a>
-  <ul class="collapse">
-  <li><a href="#storing-characters" id="toc-storing-characters" class="nav-link" data-scroll-target="#storing-characters">Storing Characters</a></li>
-  <li><a href="#other-types-of-data" id="toc-other-types-of-data" class="nav-link" data-scroll-target="#other-types-of-data">Other Types of Data</a></li>
-  </ul></li>
-  <li><a href="#keywords-operators-and-syntax" id="toc-keywords-operators-and-syntax" class="nav-link" data-scroll-target="#keywords-operators-and-syntax">Keywords, Operators, and Syntax</a></li>
-  <li><a href="#debugging" id="toc-debugging" class="nav-link" data-scroll-target="#debugging">Debugging</a>
-  <ul class="collapse">
-  <li><a href="#type-of-errors" id="toc-type-of-errors" class="nav-link" data-scroll-target="#type-of-errors">Type of Errors</a></li>
-  <li><a href="#syntax-errors" id="toc-syntax-errors" class="nav-link" data-scroll-target="#syntax-errors">Syntax Errors</a></li>
-  <li><a href="#runtime-errors" id="toc-runtime-errors" class="nav-link" data-scroll-target="#runtime-errors">Runtime Errors</a></li>
-  <li><a href="#semantic-errors" id="toc-semantic-errors" class="nav-link" data-scroll-target="#semantic-errors">Semantic Errors</a></li>
-  </ul></li>
-  <li><a href="#formal-and-natural-languages" id="toc-formal-and-natural-languages" class="nav-link" data-scroll-target="#formal-and-natural-languages">Formal and Natural Languages</a>
-  <ul class="collapse">
-  <li><a href="#parsing-and-semantics" id="toc-parsing-and-semantics" class="nav-link" data-scroll-target="#parsing-and-semantics">Parsing and Semantics</a></li>
-  <li><a href="#differences-between-formal-and-natural-languages" id="toc-differences-between-formal-and-natural-languages" class="nav-link" data-scroll-target="#differences-between-formal-and-natural-languages">Differences between Formal and Natural Languages</a></li>
-  </ul></li>
-  <li><a href="#using-python" id="toc-using-python" class="nav-link" data-scroll-target="#using-python">Using Python</a>
-  <ul class="collapse">
-  <li><a href="#interactive-mode" id="toc-interactive-mode" class="nav-link" data-scroll-target="#interactive-mode">Interactive Mode</a></li>
-  <li><a href="#writing-python-programs-and-running-them-in-script-mode" id="toc-writing-python-programs-and-running-them-in-script-mode" class="nav-link" data-scroll-target="#writing-python-programs-and-running-them-in-script-mode">Writing Python Programs and Running Them in Script Mode</a></li>
-  <li><a href="#basic-programming-instructions" id="toc-basic-programming-instructions" class="nav-link" data-scroll-target="#basic-programming-instructions">Basic Programming Instructions</a></li>
-  <li><a href="#hello-world" id="toc-hello-world" class="nav-link" data-scroll-target="#hello-world">Hello World</a></li>
-  <li><a href="#comments" id="toc-comments" class="nav-link" data-scroll-target="#comments">Comments</a></li>
-  </ul></li>
+  <li><a href="#programming" id="toc-programming" class="nav-link active" data-scroll-target="#programming">From a problem to a program</a></li>
+  <li><a href="#using-python" id="toc-using-python" class="nav-link" data-scroll-target="#using-python">Running Python</a></li>
+  <li><a href="#formal-and-natural-languages" id="toc-formal-and-natural-languages" class="nav-link" data-scroll-target="#formal-and-natural-languages">How Python reads an instruction</a></li>
+  <li><a href="#types-of-errors" id="toc-types-of-errors" class="nav-link" data-scroll-target="#types-of-errors">Three types of errors</a></li>
+  <li><a href="#debugging" id="toc-debugging" class="nav-link" data-scroll-target="#debugging">Debugging as an experiment</a></li>
+  <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice">Practice identifying errors</a></li>
+  <li><a href="#how-computers-store-data" id="toc-how-computers-store-data" class="nav-link" data-scroll-target="#how-computers-store-data">Background on data representation</a></li>
   </ul>
 </nav>
     </div>
@@ -391,203 +368,410 @@ window.Quarto = {
 </header>
 
 
-<section id="programming" class="level1">
-<h1>Programming</h1>
-<p>This course is about problem solving using computers. Problem solving means the ability to formulate problems, think creatively about solutions, and express a solution clearly and accurately. The process of learning to program is an excellent opportunity to practice problem solving skills.</p>
-<p>Having a computer solve a problem requires the creation of a set of instructions, a <strong>program</strong>. A <strong>program</strong> is a sequence of instructions that specifies how to perform a computation. An individual instruction is referred to as a <strong>statement</strong>. And so a program is a collection of statements.</p>
-<p>The computation might be something as complex as rendering an html page in a web browser or encoding a video and streaming it across the network. It can also be a symbolic computation, such as searching for and replacing text in a document or (strangely enough) compiling a program.</p>
-<p>The process of creating these instructions is <strong>programming</strong> .</p>
-<section id="algorithms" class="level2">
-<h2 class="anchored" data-anchor-id="algorithms">Algorithms</h2>
-<p>If problem solving is a central part of computer science, then the solutions that you create through the problem solving process are also important. In computer science, we refer to these solutions as <strong>algorithms</strong>.&nbsp;</p>
-<p>An algorithm is a step-by-step list of instructions that if followed exactly will solve the problem under consideration. Our goal is to take a problem and develop an algorithm that can serve as a general solution. Once we have such a solution, we can use our computer to automate the execution.</p>
-<p>Programming is a skill that allows us to take an algorithm and represent it in a notation (a program) that can be followed by a computer. These programs are written in <strong>programming&nbsp;languages</strong> .</p>
+<p>A cart travels 12 meters in 3 seconds. You write a short Python program to calculate its average speed. The program runs and displays</p>
+<pre class="text"><code>0.25</code></pre>
+<p>Did it work?</p>
+<p>We can answer one question immediately. Python was able to carry out the calculation we gave it. To decide whether we gave it the <em>right</em> calculation, we need to know what we wanted to measure.</p>
+<p>We’ll return to the cart several times. Along the way, we’ll run a first program, see what Python can tell us when something goes wrong, and work out what we have to check for ourselves.</p>
+<p><strong>What to study.</strong> Most of this lecture gives us background for working with Python. For assessments, focus on <a href="#types-of-errors">the three types of errors</a>. Be prepared to classify an error as <strong>syntax</strong>, <strong>runtime</strong>, or <strong>semantic</strong> and explain what evidence supports your choice. Try the <a href="#practice">practice problems</a> before opening the solutions.</p>
+<section id="programming" class="level2">
+<h2 class="anchored" data-anchor-id="programming">From a problem to a program</h2>
+<section id="algorithms" class="level3">
+<h3 class="anchored" data-anchor-id="algorithms">Algorithms</h3>
+<p>We can probably solve the cart problem in our heads. Why bother writing a program?</p>
+<p>Suppose we have a file containing measurements from 500 trials. The distances and times vary, but the procedure we use to calculate average speed stays the same. If we can describe that procedure precisely, we can have the computer repeat it for us.</p>
+<p>An <strong>algorithm</strong> is a step-by-step procedure for solving a problem. We can describe an algorithm without knowing any Python.</p>
+<div class="example-box">
+<p><strong>Calculate the average speed for one trial</strong></p>
+<p>Assume the cart travels a known distance in meters over a positive elapsed time in seconds.</p>
+<ol type="1">
+<li>Obtain the distance traveled and the elapsed time for the same trial.</li>
+<li>Divide the distance by the elapsed time.</li>
+<li>Report the result in meters per second.</li>
+</ol>
+<p>Before writing any code, check the procedure with numbers we can work out by hand.</p>
+<p><span class="math display">
+\text{Average speed}
+= \frac{12\ \text{m}}{3\ \text{s}}
+= 4\ \text{m/s}.
+</span></p>
+<p>A cart traveling at a constant 4 meters per second would cover 12 meters in 3 seconds. This gives us a result we can compare with our program’s output.</p>
+</div>
+<p>A <strong>program</strong> expresses instructions in a programming language such as Python. An individual instruction is called a <strong>statement</strong>. <strong>Programming</strong> includes deciding how to solve the problem, expressing the solution in code, and checking that the program does what we intended.</p>
+</section>
+<section id="basic-programming-instructions" class="level3">
+<h3 class="anchored" data-anchor-id="basic-programming-instructions">Breaking a problem into smaller tasks</h3>
+<p>Even the larger task of processing 500 trials can be broken down into a few familiar operations.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>How we might use it in the experiment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input</td>
+<td>Read a distance and a time from a file.</td>
+</tr>
+<tr class="even">
+<td>Arithmetic and logic</td>
+<td>Divide two measurements or test whether a time is positive.</td>
+</tr>
+<tr class="odd">
+<td>Conditional execution</td>
+<td>Flag a trial for review if the recorded time is zero.</td>
+</tr>
+<tr class="even">
+<td>Repetition</td>
+<td>Apply the same procedure to each trial.</td>
+</tr>
+<tr class="odd">
+<td>Output</td>
+<td>Display the speeds or save them to a file.</td>
+</tr>
+</tbody>
+</table>
+<p>We’ll learn how to express each of these operations in Python. For now, we can supply the measurements directly and concentrate on the calculation.</p>
 </section>
 </section>
-<section id="how-computers-store-data" class="level1">
-<h1>How Computers Store Data</h1>
-<p>All data in a computer is stored in sequences of 0s and 1s. This is the binary number system.</p>
-<p>A <strong>bit</strong> represents one of two values, 0 or 1 and is the most basic unit of the binary number system.</p>
-<p>A <strong>byte</strong> stores eight bits and is just enough memory to store a letter or small number. To store larger data, we use multiple bytes.</p>
-<p>To store negative numbers and real numbers, computers use special encoding schemes to represent the added complexity.</p>
-<ul>
-<li>Numbers are often encoded using one bit to determine if the number is positive or negative.</li>
-<li>Real numbers are encoded using floating-point notation.</li>
-</ul>
-<section id="storing-characters" class="level2">
-<h2 class="anchored" data-anchor-id="storing-characters">Storing Characters</h2>
-<p>All characters are converted to a numeric code and this numeric code is stored in memory.</p>
-<p>The most fundamental coding scheme is ASCII but it is limited to only 128 different characters.</p>
-<p>A more modern replacement is called Unicode which is both compatible with ASCII and can represent many more characters.</p>
+<section id="using-python" class="level2">
+<h2 class="anchored" data-anchor-id="using-python">Running Python</h2>
+<p>The <strong>Python interpreter</strong> is the software that runs our Python instructions. An editor lets us write and save those instructions. An integrated development environment, or <strong>IDE</strong>, brings the editor and tools for running the program together in one place.</p>
+<p>Once Python is installed and configured, we can work interactively or save a program as a script. The <em>Managing a Python Installation</em> page under <em>Course Info</em> covers setup separately.</p>
+<section id="interactive-mode" class="level3">
+<h3 class="anchored" data-anchor-id="interactive-mode">Interactive mode</h3>
+<p>In a standard interactive Python session, the prompt <code>&gt;&gt;&gt;</code> indicates that Python is ready for us to enter an instruction. Let’s try the calculation from our experiment.</p>
+<pre class="text"><code>&gt;&gt;&gt; 12 / 3
+4.0
+&gt;&gt;&gt; 3 / 12
+0.25</code></pre>
+<p>We type the expressions after the prompts. Python displays each result and waits for another instruction. The <code>/</code> symbol means division. Notice how easy it is to produce the number we saw at the beginning of the lecture.</p>
+<p>Interactive mode is convenient when we want to try an operation quickly. To repeat a calculation tomorrow, it helps to have a saved record of exactly what we did.</p>
 </section>
-<section id="other-types-of-data" class="level2">
-<h2 class="anchored" data-anchor-id="other-types-of-data">Other Types of Data</h2>
-<p>The word digital describes anything that stores data as binary numbers</p>
-<p>For example digital images are composed of pixels. And to store these images, each pixel is converted to a binary number representing the pixel’s color.</p>
-<p>Similarly, digital music is composed of sections called samples. To store this music, each sample is converted to a binary number.</p>
+<section id="writing-python-programs-and-running-them-in-script-mode" class="level3">
+<h3 class="anchored" data-anchor-id="writing-python-programs-and-running-them-in-script-mode">Script mode</h3>
+<p>A <strong>script</strong> is a file containing Python statements. We’ll use scripts throughout the course.</p>
+<ol type="1">
+<li>Create a file called <code>speed.py</code> in your editor.</li>
+<li>Enter the following line and save the file.</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">12</span> <span class="op">/</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="3" type="1">
+<li>Run the file using your IDE’s command to run a Python file. Alternatively, open a terminal in the directory containing the file and run the following command if your Python interpreter is named <code>python</code>.</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> speed.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The program should display <code>4.0</code>. Depending on your installation, the command for the interpreter may be <code>python3</code> or <code>py</code>.</p>
+<div class="note-box">
+<p>Keep track of where you’re typing. The command <code>python speed.py</code> goes in the operating system’s terminal. The statement <code>print(12 / 3)</code> goes in the Python file. Leave the interactive prompt <code>&gt;&gt;&gt;</code> out of the file.</p>
+<p>A script containing just <code>12 / 3</code> can run and display nothing. In a script, use <code>print()</code> when you want to see the result.</p>
+</div>
 </section>
-</section>
-<section id="keywords-operators-and-syntax" class="level1">
-<h1>Keywords, Operators, and Syntax</h1>
-<p><strong>Keywords</strong> are predefined words used to write a program in a high-level language (a language like Python). Each keyword has specific meaning.</p>
-<p><strong>Operators</strong> perform operations on data. For example, math operators like <code>+</code> perform arithmetic (addition in this case).</p>
-<p><strong>Syntax</strong> is a set of rules to be followed when writing program. These rules define how and when keywords and operators can be used to actually construct a program.</p>
-</section>
-<section id="debugging" class="level1">
-<h1>Debugging</h1>
-<p>Programming is a complex process. Since it is done by human beings, errors may often occur.</p>
-<p>Programming errors are called&nbsp;<strong>bugs</strong>&nbsp;and the process of tracking them down and correcting them is called&nbsp;<strong>debugging</strong> . Some claim that in 1945, a dead moth caused a problem on relay number 70, panel F, of one of the first computers, and the term&nbsp;<strong>bug</strong> has remained in use since.</p>
-<p>One of the most important skills you will acquire is debugging. Debugging is like an experimental science. Once you have an idea what is going wrong, you modify your program and try again. If your hypothesis was correct, then you can predict the result of the modification, and you take a step closer to a working program. If your hypothesis was wrong, you have to come up with a new one.</p>
-<section id="type-of-errors" class="level2">
-<h2 class="anchored" data-anchor-id="type-of-errors">Type of Errors</h2>
-<p>Three kinds of errors can occur in a program:&nbsp;</p>
-<ul>
-<li>Syntax Errors</li>
-<li>Runtime Errors</li>
-<li>Semantic Errors</li>
-</ul>
-</section>
-<section id="syntax-errors" class="level2">
-<h2 class="anchored" data-anchor-id="syntax-errors">Syntax Errors</h2>
-<p>Python can only execute a program if the program is syntactically correct ; otherwise, the process fails and returns an error message. &nbsp;<strong>Syntax</strong> refers to the structure of a program and the rules about that structure.</p>
-<p>For example, in English, a sentence must begin with a capital letter and end with a period. If there is a single syntax error anywhere in your program, Python will display an error message and quit. You will not be able to complete the execution of your program.</p>
-<p>During the first few weeks of your programming career, you will probably spend a lot of time tracking down syntax errors. However, as you gain experience, you will make fewer errors, and you will also be able to find your errors faster.</p>
-</section>
-<section id="runtime-errors" class="level2">
-<h2 class="anchored" data-anchor-id="runtime-errors">Runtime Errors</h2>
-<p>The second type of error is a runtime error, so called because the error does not appear until you run the program. These errors are also called&nbsp;<strong>exceptions</strong> because they usually indicate that something exceptional (and bad) has happened. Runtime errors are rare in the simple programs you will see in the first few chapters, so it might be a while before you encounter one.</p>
-</section>
-<section id="semantic-errors" class="level2">
-<h2 class="anchored" data-anchor-id="semantic-errors">Semantic Errors</h2>
-<p>If there is a semantic error in your program, it&nbsp;will run successfully in the sense that the computer will not generate any error messages. However, your program will not do the right thing. It will do something else. Specifically, it will do exactly what you told it to do.</p>
-<p>The problem is that the program you wrote is not the program you wanted to write. The meaning of the program (its semantics) is wrong.<br>
-Identifying semantic errors can be tricky because it requires you to work backward by looking at the output of the program and trying to figure out what it is doing.</p>
-</section>
-</section>
-<section id="formal-and-natural-languages" class="level1">
-<h1>Formal and Natural Languages</h1>
-<p><strong>Natural languages</strong> are the languages that people speak, such as English, Spanish, and French. They were not designed by people (although people try to impose some order on them); they evolved naturally.</p>
-<p><strong>Formal languages</strong> are languages that are designed by people for specific applications. For example, the notation that mathematicians use is a formal language that is particularly good at denoting relationships among numbers and symbols.</p>
-<p>Programming languages are formal languages that have been designed to express computations. Formal languages tend to have strict rules about syntax.</p>
-<p>For example,&nbsp;<span class="math inline">3+3=6</span> &nbsp;is a syntactically correct mathematical statement, but&nbsp;<span class="math inline">3=+6</span> is not.</p>
-<p>Syntax rules come in two types, pertaining to&nbsp;<strong>tokens</strong> and structure. <strong>Tokens</strong> are the basic elements of the language, such as words, numbers, and chemical elements. One of the problems with&nbsp;&nbsp;<span class="math inline">3=+6</span> &nbsp;is that&nbsp;<span class="math inline">=+</span>&nbsp;is not a valid token in mathematics (that is, it is not defined for common use).</p>
-<ul>
-<li>The second type of syntax rule pertains to the&nbsp;<strong>structure</strong> of a statement.
-<ul>
-<li>This is the way the tokens are arranged.</li>
-</ul></li>
-<li>The statement&nbsp;<span class="math inline">3=+6</span> is structurally illegal because you cannot place a plus sign immediately after an equal sign.</li>
-</ul>
-<section id="parsing-and-semantics" class="level2">
-<h2 class="anchored" data-anchor-id="parsing-and-semantics">Parsing and Semantics</h2>
-<p>When you read a sentence in English or a statement in a formal language, you have to figure out what the structure of the sentence is. This process is called&nbsp;<strong>parsing</strong>. For example, when you hear the sentence, “The other shoe fell”, you understand that the other shoe is the subject and fell is the verb. Once you have parsed a sentence, you can figure out what it means, or the&nbsp;<strong>semantics</strong> of the sentence.</p>
-</section>
-<section id="differences-between-formal-and-natural-languages" class="level2">
-<h2 class="anchored" data-anchor-id="differences-between-formal-and-natural-languages">Differences between Formal and Natural Languages</h2>
-<p>Although formal and natural languages have many features in common like tokens, structure, syntax, and semantics, there are substantial differences.</p>
-<ul>
-<li><p><strong>Ambiguity</strong></p>
-<ul>
-<li>Natural languages are full of&nbsp;ambiguity, which people deal with by using contextual clues and other information.</li>
-<li>Formal languages are designed to be nearly or completely unambiguous, which means that any statement has exactly one meaning, regardless of context.</li>
-</ul></li>
-<li><p><strong>Redundancy</strong></p>
-<ul>
-<li>In order to make up for ambiguity and reduce misunderstandings, natural languages employ lots of redundancy.</li>
-<li>As a result, natural languages are often verbose. Formal languages are less redundant and more concise.</li>
-</ul></li>
-<li><p><strong>Literalness</strong></p>
-<ul>
-<li>Formal languages mean exactly what they say.</li>
-<li>Natural languages are full of idiom and metaphor.</li>
-<li>If someone says, “The other shoe fell”, there is probably no shoe and nothing falling.</li>
-</ul></li>
-</ul>
-</section>
-</section>
-<section id="using-python" class="level1">
-<h1>Using Python</h1>
-<p>Python must be installed and configured prior to use.</p>
-<p>One of the items installed is the Python interpreter which has two modes of use:</p>
-<ul>
-<li>Interactive mode: enter statements step-by-step like you would on a calculator</li>
-<li>Script mode: save statements in Python script</li>
-</ul>
-<section id="interactive-mode" class="level2">
-<h2 class="anchored" data-anchor-id="interactive-mode">Interactive Mode</h2>
-<p>When you start Python in interactive mode, you will see a prompt. This indicates the interpreter is waiting for a Python statement to be typed.</p>
-<p>The prompt reappears after previous statement is executed and (in general) an error message displayed if you incorrectly type a statement.</p>
-<p>Interactive mode is a good way to quickly practice simple new parts of Python but becomes cumbersome quickly for more complicated tasks.</p>
-</section>
-<section id="writing-python-programs-and-running-them-in-script-mode" class="level2">
-<h2 class="anchored" data-anchor-id="writing-python-programs-and-running-them-in-script-mode">Writing Python Programs and Running Them in Script Mode</h2>
-<p>For our course we will use script mode which allows us to save programs for future purposes.</p>
-<p>To create a program, use script mode:</p>
-<ul>
-<li>Save a set of Python statements in a file</li>
-<li>The filename should have the <code>.py</code> extension</li>
-<li>To run the file, or script, type <code>python filename</code>at the operating system command line or open the file through your IDE</li>
-</ul>
-</section>
-<section id="basic-programming-instructions" class="level2">
-<h2 class="anchored" data-anchor-id="basic-programming-instructions">Basic Programming Instructions</h2>
-<ul>
-<li><strong>Input</strong>
-<ul>
-<li>Get data from the keyboard, a file, or some other device.</li>
-</ul></li>
-<li><strong>Output</strong>
-<ul>
-<li>Display data on the screen or send data to a file or other device.</li>
-</ul></li>
-<li><strong>Math and Logic</strong>
-<ul>
-<li>Perform basic mathematical operations like addition and multiplication and logical operations like&nbsp;and,&nbsp;or, and&nbsp;not.</li>
-</ul></li>
-<li>Conditional execution
-<ul>
-<li>Check for certain conditions and execute the appropriate sequence of statements.</li>
-</ul></li>
-<li>Repetition
-<ul>
-<li>Perform some action repeatedly, usually with some variation.</li>
-</ul></li>
-</ul>
-<p>These basic instructions comprise nearly everything used in programming.</p>
-<p>Every program you have ever used, no matter how complicated, is made up of instructions that look like these.&nbsp;</p>
-<p>We can describe programming as the process of breaking a large, complex task into smaller and smaller subtasks until the subtasks are simple enough to be performed with sequences of these basic instructions.</p>
-</section>
-<section id="hello-world" class="level2">
-<h2 class="anchored" data-anchor-id="hello-world">Hello World</h2>
-<p>Traditionally, the first program written in a new language is called&nbsp;<strong>Hello, World</strong> because all it does is display the words, Hello, World.</p>
-<div class="core-box">
-<p>This is an example of using the <code>print</code> function, which displays a value on the screen.</p>
-<div id="f0f893a1" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="hello-world" class="level3">
+<h3 class="anchored" data-anchor-id="hello-world">Hello World and comments</h3>
+<p>The traditional first program in a new language displays a greeting. The quotes tell Python that the words between them are text. The function <code>print()</code> displays that text.</p>
+<div id="ada9165d" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello world</code></pre>
 </div>
 </div>
-</div>
-<p>The print function will be one of the most common functions we use in this course as it is extremely useful for seeing what it happening step-by-step as your program executes.</p>
-</section>
-<section id="comments" class="level2">
-<h2 class="anchored" data-anchor-id="comments">Comments</h2>
-<p>As programs get bigger and more complicated, they get more difficult to read. Formal languages are dense, and it is often difficult to look at a piece of code and figure out what it is doing, or why.</p>
-<p>For this reason, it is a good idea to add notes to your programs to explain in natural language what the program is doing. These notes are called comments.</p>
-<p>A <strong>comment</strong> in a computer program is text that is intended only for the human reader, it is completely ignored by the interpreter.</p>
-<div class="core-box">
-<p>In Python, the&nbsp;<strong>#</strong> token starts a comment. The rest of the line is ignored. Here is a new version of&nbsp;<strong>Hello, World!</strong>.</p>
-<div id="1dee1814" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello world'</span>) <span class="co">#This is a comment</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We can leave a note for someone reading the program. In Python, a <code>#</code> outside a quoted string starts a <strong>comment</strong> that extends to the end of the line. Predict what will change in the output.</p>
+<div id="0aa9c765" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello world'</span>) <span class="co">#This is a comment</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello world</code></pre>
 </div>
 </div>
-</div>
-
-
+<p>The two programs display the same greeting. A useful comment often explains a decision or an assumption that would be difficult to recover from the code alone.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The timer records seconds and the track length is in meters.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">12</span> <span class="op">/</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We’ll also use <code>print()</code> to inspect intermediate results when a calculation doesn’t turn out as expected.</p>
 </section>
+</section>
+<section id="formal-and-natural-languages" class="level2">
+<h2 class="anchored" data-anchor-id="formal-and-natural-languages">How Python reads an instruction</h2>
+<p>English is a <strong>natural language</strong>. If a lab partner says, “Divide the two measurements,” we may be able to infer the order from the experiment. We can also repeat the instruction in different words or ask for clarification.</p>
+<p>Python is a <strong>formal language</strong>. We have to specify the operation and the order of its inputs. Both <code>12 / 3</code> and <code>3 / 12</code> follow Python’s rules. Nothing in either expression tells Python which number represents distance.</p>
+<section id="parsing-and-semantics" class="level3">
+<h3 class="anchored" data-anchor-id="parsing-and-semantics">Syntax and meaning</h3>
+<p>Consider the statement <code>print(12 / 3)</code>. We can identify the individual pieces, work out how they fit together, and then explain what the statement does.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>How it applies here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tokens</strong></td>
+<td>The pieces include <code>print</code>, <code>(</code>, <code>12</code>, <code>/</code>, <code>3</code>, and <code>)</code>.</td>
+</tr>
+<tr class="even">
+<td><strong>Operator</strong></td>
+<td>The symbol <code>/</code> specifies division.</td>
+</tr>
+<tr class="odd">
+<td><strong>Syntax</strong></td>
+<td>The rules specify how to arrange the pieces. An opening parenthesis needs a matching closing parenthesis.</td>
+</tr>
+<tr class="even">
+<td><strong>Parsing</strong></td>
+<td>Python works out the structure of the statement. Here the division is inside the call to <code>print()</code>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Semantics</strong></td>
+<td>The statement means to divide 12 by 3 and display the result.</td>
+</tr>
+</tbody>
+</table>
+<p>Python also reserves certain words, called <strong>keywords</strong>, for particular uses. We’ll use <code>if</code> to make decisions and <code>for</code> to repeat instructions. The name <code>print</code> refers to a built-in function.</p>
+<p>Why distinguish structure from meaning? We can write a perfectly well-formed instruction that solves the wrong problem. That distinction is central to debugging.</p>
+</section>
+</section>
+<section id="types-of-errors" class="level2">
+<h2 class="anchored" data-anchor-id="types-of-errors">Three types of errors</h2>
+<p>A mistake in a program is often called a <strong>bug</strong>. Finding its cause and correcting it is called <strong>debugging</strong>.</p>
+<div class="core-box">
+<p>For this course, distinguish three types of errors by asking what happened when we tried to run the program.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Error type</th>
+<th>What happened?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Syntax</strong></td>
+<td>Python could not interpret the structure of the code as a valid program.</td>
+</tr>
+<tr class="even">
+<td><strong>Runtime</strong></td>
+<td>Python began executing valid code and encountered an operation it could not complete.</td>
+</tr>
+<tr class="odd">
+<td><strong>Semantic</strong></td>
+<td>The program ran, but its behavior disagreed with the intended task.</td>
+</tr>
+</tbody>
+</table>
+<p>To justify a classification, identify the specific instruction or result that supports it. Seeing an error message alone does not distinguish a syntax error from a runtime error.</p>
+</div>
+<p>We’ll use three short versions of the same program. Treat each one as a separate file that we run from the beginning. The errors in these examples are deliberate.</p>
+<section id="syntax-errors" class="level3">
+<h3 class="anchored" data-anchor-id="syntax-errors">Syntax errors</h3>
+<pre class="text"><code>print("Starting trial")
+print(12 / 3</code></pre>
+<p>The second line has an opening parenthesis with no matching closing parenthesis. Python cannot finish parsing the script. We might see a diagnostic like this one.</p>
+<pre class="text"><code>SyntaxError: '(' was never closed</code></pre>
+<p>Will we see <code>Starting trial</code>? The first statement is valid, but Python checks the structure of the whole script before it begins executing the statements in it. <strong>Neither line runs.</strong></p>
+<p>Adding the missing <code>)</code> completes the statement. If we entered the two lines separately at an interactive prompt, the first line would already have run before we typed the second. This is one reason to pay attention to how we’re running the code.</p>
+</section>
+<section id="runtime-errors" class="level3">
+<h3 class="anchored" data-anchor-id="runtime-errors">Runtime errors</h3>
+<p>Suppose a timer records an elapsed time of zero. We use that reading in our calculation.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Starting trial"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">12</span> <span class="op">/</span> <span class="dv">0</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Trial complete"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>All three statements follow the rules of Python. We see the first message. Then Python tries to perform the division and raises an <strong>exception</strong>. The last line of the error report tells us what happened.</p>
+<pre class="text"><code>ZeroDivisionError: division by zero</code></pre>
+<p>The division fails before the second call to <code>print()</code> can display a result. Since this script has no instructions for handling the exception, execution stops. We never see <code>Trial complete</code>.</p>
+<p>The appropriate response depends on the experiment. If the timer failed, we might need to repeat the trial. Substituting a convenient nonzero number would let the calculation finish, but what would that result tell us about the cart?</p>
+</section>
+<section id="semantic-errors" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-errors">Semantic errors</h3>
+<p>Now suppose the cart really did travel 12 meters in 3 seconds. We want its average speed in meters per second.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Starting trial"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">3</span> <span class="op">/</span> <span class="dv">12</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Trial complete"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The program displays</p>
+<pre class="text"><code>Starting trial
+0.25
+Trial complete</code></pre>
+<p>Both messages appear. Python carried out the division correctly. Why do we still have an error?</p>
+<p>We calculated <strong>time per unit distance</strong>. Our answer has units of seconds per meter. The experiment asked for <strong>distance per unit time</strong>, in meters per second.</p>
+<p><span class="math display">
+\frac{3\ \text{s}}{12\ \text{m}} = 0.25\ \text{s/m}
+\qquad
+\frac{12\ \text{m}}{3\ \text{s}} = 4\ \text{m/s}
+</span></p>
+<p>To obtain the requested speed, we need <code>print(12 / 3)</code>. If we had wanted the time required to travel one meter at the average speed, the original calculation would have been appropriate.</p>
+<div class="note-box">
+<p>A <strong>semantic error</strong>, sometimes called a <em>logic error</em>, depends on what the program is supposed to do. If all we know is that a program prints <code>0.25</code>, we have insufficient information to decide whether the answer is correct.</p>
+</div>
+</section>
+</section>
+<section id="debugging" class="level2">
+<h2 class="anchored" data-anchor-id="debugging">Debugging as an experiment</h2>
+<p>When a result surprises us, it’s tempting to change several lines and run the program again. Even if we get the right answer, how will we know which change mattered?</p>
+<p>A better approach is to treat each proposed explanation as a hypothesis we can test.</p>
+<ol type="1">
+<li><strong>State the expected behavior.</strong> Include the inputs, the expected result, and its units.</li>
+<li><strong>Observe what happened.</strong> Save the output. If Python reports an error, look at the error type and the line it points to. The cause can be earlier in the file.</li>
+<li><strong>Propose one explanation.</strong> Identify a particular operation or assumption that could account for what you saw.</li>
+<li><strong>Make a prediction.</strong> Choose a small case for which you can work out the result independently.</li>
+<li><strong>Change one thing and check again.</strong> Try the original case and another case that would expose the same mistake.</li>
+</ol>
+<div class="example-box">
+<p><strong>Can a wrong formula pass a test?</strong></p>
+<p>Suppose we suspect that we reversed distance and time. A colleague suggests testing the program with a cart that travels 5 meters in 5 seconds.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Distance (m)</th>
+<th style="text-align: right;">Time (s)</th>
+<th style="text-align: right;">Distance ÷ time</th>
+<th style="text-align: right;">Time ÷ distance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>The first trial gives the same numerical answer either way. It cannot distinguish the two formulas. The other two trials can.</p>
+<p>We can also check the direction of the change. If we double the distance while keeping the time fixed, the average speed should double. The reversed formula would cut our answer in half.</p>
+</div>
+</section>
+<section id="practice" class="level2">
+<h2 class="anchored" data-anchor-id="practice">Practice identifying errors</h2>
+<p>Treat each program as a separate script. For each case, decide what Python will do, classify the error if the evidence supports one, and explain your reasoning. You can answer these questions without memorizing the exact wording of Python’s messages.</p>
+<div class="practice-box">
+<p><strong>1. A missing result</strong></p>
+<p>A student wants to display the sum of two readings. Will the first message appear?</p>
+<pre class="text"><code>print("Adding readings")
+print(8 + )</code></pre>
+<details>
+<summary>
+Show solution
+</summary>
+<p><strong>Syntax error.</strong> The addition operator needs an expression to its right. The closing parenthesis appears where that expression should be. Python cannot parse the script, so the first message never appears. We need to supply the missing reading before we can calculate the sum.</p>
+</details>
+</div>
+<div class="practice-box">
+<p><strong>2. An unexpected stop</strong></p>
+<p>The following script is supposed to display the average of three readings. Which messages appear?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Measurements received"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((<span class="dv">8</span> <span class="op">+</span> <span class="dv">10</span> <span class="op">+</span> <span class="dv">12</span>) <span class="op">/</span> (<span class="dv">3</span> <span class="op">-</span> <span class="dv">3</span>))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Average calculated"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details>
+<summary>
+Show solution
+</summary>
+<p><strong>Runtime error.</strong> The first message appears. Python evaluates <code>3 - 3</code> to zero and then tries to divide 30 by zero. We never see the final message. To compute the intended average, divide the sum by the number of readings, which is 3.</p>
+</details>
+</div>
+<div class="practice-box">
+<p><strong>3. A plausible result</strong></p>
+<p>A rectangular plate measures 6 cm by 4 cm. The following program is intended to display its area in square centimeters. What will it display, and how would you check it?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2</span> <span class="op">*</span> (<span class="dv">6</span> <span class="op">+</span> <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details>
+<summary>
+Show solution
+</summary>
+<p><strong>Semantic error.</strong> The program displays <code>20</code>. It calculated the perimeter in centimeters. The area is <span class="math inline">6 \times 4 = 24</span> square centimeters, so the required expression is <code>6 * 4</code>. Checking the units helps identify the mistake.</p>
+</details>
+</div>
+<div class="practice-box">
+<p><strong>4. A program that finishes</strong></p>
+<p>A lab partner says, “I ran the program on all 50 trials. It finished without an error message, so the calculations must be correct.” What does the evidence establish? What would you check next?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The program completed this run without an unhandled exception. We have <strong>insufficient information</strong> to decide whether it contains a semantic error. We also don’t know what would happen with other inputs. Choose a trial with known measurements, calculate the expected result independently, and compare both the value and the units.</p>
+</details>
+</div>
+<div class="practice-box">
+<p><strong>5. One change, two different outcomes</strong></p>
+<p>We want Python to calculate and display the sum of 8 and 2. Compare the two scripts below. In the second script, <code>"2"</code> is text, and Python cannot add an integer directly to text.</p>
+<p><strong>Script A</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"8 + 2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Script B</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">8</span> <span class="op">+</span> <span class="st">"2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details>
+<summary>
+Show solution
+</summary>
+<p><strong>Script A has a semantic error.</strong> Everything inside the quotes is text. The program displays <code>8 + 2</code> instead of the requested sum, <code>10</code>.</p>
+<p><strong>Script B has a runtime error.</strong> The statement is valid Python, but the attempt to add an integer and a string raises a <code>TypeError</code>. Neither script has a syntax error. The statement <code>print(8 + 2)</code> performs the intended calculation.</p>
+</details>
+</div>
+</section>
+<section id="how-computers-store-data" class="level2">
+<h2 class="anchored" data-anchor-id="how-computers-store-data">Background on data representation</h2>
+<p>Why does Python distinguish <code>2</code> from <code>"2"</code> when the two look so much alike on the screen? To answer that, it helps to separate the value we have in mind from the way a computer represents it.</p>
+<p>A <strong>bit</strong> can have one of two values, 0 or 1. A <strong>byte</strong> contains eight bits, giving us <span class="math inline">2^8 = 256</span> possible patterns. To interpret a pattern we need to know which encoding was used.</p>
+<p>For example, the pattern <code>00110010</code> represents the integer 50 if we interpret it as an unsigned binary number. Under the ASCII character encoding, that same pattern represents the character <code>2</code>. The bits alone don’t tell us which interpretation to use.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind of data</th>
+<th>How it can be represented</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Integers</td>
+<td>Binary digits represent whole numbers. A signed encoding accommodates negative values.</td>
+</tr>
+<tr class="even">
+<td>Measurements</td>
+<td>Floating-point numbers represent a wide range of magnitudes with finite precision. Many decimal fractions are stored approximately.</td>
+</tr>
+<tr class="odd">
+<td>Text</td>
+<td>ASCII defines 128 character codes. Unicode includes these and many more. An encoding such as UTF-8 represents characters using one or more bytes.</td>
+</tr>
+<tr class="even">
+<td>Images</td>
+<td>A grid of pixels can record brightness or separate values for red, green, and blue.</td>
+</tr>
+<tr class="odd">
+<td>Sound</td>
+<td>A sequence of samples can record the amplitude of a signal at successive times.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the next lecture, we will give names to our measurements and read values from the keyboard. We will see why entering the characters <code>12</code> at a prompt and having the number <code>12</code> available for division are two separate steps.</p>
+
+
 </section>
 
 </main> <!-- /main -->

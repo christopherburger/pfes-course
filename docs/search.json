@@ -950,161 +950,84 @@
     "href": "lectures/01_course_introduction/course_intro_and_python_environment.html",
     "title": "1: Course Introduction and the Python Environment",
     "section": "",
-    "text": "This course is about problem solving using computers. Problem solving means the ability to formulate problems, think creatively about solutions, and express a solution clearly and accurately. The process of learning to program is an excellent opportunity to practice problem solving skills.\nHaving a computer solve a problem requires the creation of a set of instructions, a program. A program is a sequence of instructions that specifies how to perform a computation. An individual instruction is referred to as a statement. And so a program is a collection of statements.\nThe computation might be something as complex as rendering an html page in a web browser or encoding a video and streaming it across the network. It can also be a symbolic computation, such as searching for and replacing text in a document or (strangely enough) compiling a program.\nThe process of creating these instructions is programming .\n\n\nIf problem solving is a central part of computer science, then the solutions that you create through the problem solving process are also important. In computer science, we refer to these solutions as algorithms. \nAn algorithm is a step-by-step list of instructions that if followed exactly will solve the problem under consideration. Our goal is to take a problem and develop an algorithm that can serve as a general solution. Once we have such a solution, we can use our computer to automate the execution.\nProgramming is a skill that allows us to take an algorithm and represent it in a notation (a program) that can be followed by a computer. These programs are written in programming languages .",
+    "text": "A cart travels 12 meters in 3 seconds. You write a short Python program to calculate its average speed. The program runs and displays\nDid it work?\nWe can answer one question immediately. Python was able to carry out the calculation we gave it. To decide whether we gave it the right calculation, we need to know what we wanted to measure.\nWe’ll return to the cart several times. Along the way, we’ll run a first program, see what Python can tell us when something goes wrong, and work out what we have to check for ourselves.\nWhat to study. Most of this lecture gives us background for working with Python. For assessments, focus on the three types of errors. Be prepared to classify an error as syntax, runtime, or semantic and explain what evidence supports your choice. Try the practice problems before opening the solutions.",
     "crumbs": [
       "Lectures",
       "1: Course Introduction and the Python Environment"
     ]
   },
   {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#algorithms",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#algorithms",
+    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#programming",
+    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#programming",
     "title": "1: Course Introduction and the Python Environment",
-    "section": "",
-    "text": "If problem solving is a central part of computer science, then the solutions that you create through the problem solving process are also important. In computer science, we refer to these solutions as algorithms. \nAn algorithm is a step-by-step list of instructions that if followed exactly will solve the problem under consideration. Our goal is to take a problem and develop an algorithm that can serve as a general solution. Once we have such a solution, we can use our computer to automate the execution.\nProgramming is a skill that allows us to take an algorithm and represent it in a notation (a program) that can be followed by a computer. These programs are written in programming languages .",
+    "section": "From a problem to a program",
+    "text": "From a problem to a program\n\nAlgorithms\nWe can probably solve the cart problem in our heads. Why bother writing a program?\nSuppose we have a file containing measurements from 500 trials. The distances and times vary, but the procedure we use to calculate average speed stays the same. If we can describe that procedure precisely, we can have the computer repeat it for us.\nAn algorithm is a step-by-step procedure for solving a problem. We can describe an algorithm without knowing any Python.\n\nCalculate the average speed for one trial\nAssume the cart travels a known distance in meters over a positive elapsed time in seconds.\n\nObtain the distance traveled and the elapsed time for the same trial.\nDivide the distance by the elapsed time.\nReport the result in meters per second.\n\nBefore writing any code, check the procedure with numbers we can work out by hand.\n\n\\text{Average speed}\n= \\frac{12\\ \\text{m}}{3\\ \\text{s}}\n= 4\\ \\text{m/s}.\n\nA cart traveling at a constant 4 meters per second would cover 12 meters in 3 seconds. This gives us a result we can compare with our program’s output.\n\nA program expresses instructions in a programming language such as Python. An individual instruction is called a statement. Programming includes deciding how to solve the problem, expressing the solution in code, and checking that the program does what we intended.\n\n\nBreaking a problem into smaller tasks\nEven the larger task of processing 500 trials can be broken down into a few familiar operations.\n\n\n\n\n\n\n\nOperation\nHow we might use it in the experiment\n\n\n\n\nInput\nRead a distance and a time from a file.\n\n\nArithmetic and logic\nDivide two measurements or test whether a time is positive.\n\n\nConditional execution\nFlag a trial for review if the recorded time is zero.\n\n\nRepetition\nApply the same procedure to each trial.\n\n\nOutput\nDisplay the speeds or save them to a file.\n\n\n\nWe’ll learn how to express each of these operations in Python. For now, we can supply the measurements directly and concentrate on the calculation.",
     "crumbs": [
       "Lectures",
       "1: Course Introduction and the Python Environment"
     ]
   },
   {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#storing-characters",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#storing-characters",
+    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#using-python",
+    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#using-python",
     "title": "1: Course Introduction and the Python Environment",
-    "section": "Storing Characters",
-    "text": "Storing Characters\nAll characters are converted to a numeric code and this numeric code is stored in memory.\nThe most fundamental coding scheme is ASCII but it is limited to only 128 different characters.\nA more modern replacement is called Unicode which is both compatible with ASCII and can represent many more characters.",
+    "section": "Running Python",
+    "text": "Running Python\nThe Python interpreter is the software that runs our Python instructions. An editor lets us write and save those instructions. An integrated development environment, or IDE, brings the editor and tools for running the program together in one place.\nOnce Python is installed and configured, we can work interactively or save a program as a script. The Managing a Python Installation page under Course Info covers setup separately.\n\nInteractive mode\nIn a standard interactive Python session, the prompt &gt;&gt;&gt; indicates that Python is ready for us to enter an instruction. Let’s try the calculation from our experiment.\n&gt;&gt;&gt; 12 / 3\n4.0\n&gt;&gt;&gt; 3 / 12\n0.25\nWe type the expressions after the prompts. Python displays each result and waits for another instruction. The / symbol means division. Notice how easy it is to produce the number we saw at the beginning of the lecture.\nInteractive mode is convenient when we want to try an operation quickly. To repeat a calculation tomorrow, it helps to have a saved record of exactly what we did.\n\n\nScript mode\nA script is a file containing Python statements. We’ll use scripts throughout the course.\n\nCreate a file called speed.py in your editor.\nEnter the following line and save the file.\n\nprint(12 / 3)\n\nRun the file using your IDE’s command to run a Python file. Alternatively, open a terminal in the directory containing the file and run the following command if your Python interpreter is named python.\n\npython speed.py\nThe program should display 4.0. Depending on your installation, the command for the interpreter may be python3 or py.\n\nKeep track of where you’re typing. The command python speed.py goes in the operating system’s terminal. The statement print(12 / 3) goes in the Python file. Leave the interactive prompt &gt;&gt;&gt; out of the file.\nA script containing just 12 / 3 can run and display nothing. In a script, use print() when you want to see the result.\n\n\n\nHello World and comments\nThe traditional first program in a new language displays a greeting. The quotes tell Python that the words between them are text. The function print() displays that text.\n\nprint('Hello world')\n\nHello world\n\n\nWe can leave a note for someone reading the program. In Python, a # outside a quoted string starts a comment that extends to the end of the line. Predict what will change in the output.\n\nprint('Hello world') #This is a comment\n\nHello world\n\n\nThe two programs display the same greeting. A useful comment often explains a decision or an assumption that would be difficult to recover from the code alone.\n# The timer records seconds and the track length is in meters.\nprint(12 / 3)\nWe’ll also use print() to inspect intermediate results when a calculation doesn’t turn out as expected.",
     "crumbs": [
       "Lectures",
       "1: Course Introduction and the Python Environment"
     ]
   },
   {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#other-types-of-data",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#other-types-of-data",
+    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#formal-and-natural-languages",
+    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#formal-and-natural-languages",
     "title": "1: Course Introduction and the Python Environment",
-    "section": "Other Types of Data",
-    "text": "Other Types of Data\nThe word digital describes anything that stores data as binary numbers\nFor example digital images are composed of pixels. And to store these images, each pixel is converted to a binary number representing the pixel’s color.\nSimilarly, digital music is composed of sections called samples. To store this music, each sample is converted to a binary number.",
+    "section": "How Python reads an instruction",
+    "text": "How Python reads an instruction\nEnglish is a natural language. If a lab partner says, “Divide the two measurements,” we may be able to infer the order from the experiment. We can also repeat the instruction in different words or ask for clarification.\nPython is a formal language. We have to specify the operation and the order of its inputs. Both 12 / 3 and 3 / 12 follow Python’s rules. Nothing in either expression tells Python which number represents distance.\n\nSyntax and meaning\nConsider the statement print(12 / 3). We can identify the individual pieces, work out how they fit together, and then explain what the statement does.\n\n\n\n\n\n\n\nTerm\nHow it applies here\n\n\n\n\nTokens\nThe pieces include print, (, 12, /, 3, and ).\n\n\nOperator\nThe symbol / specifies division.\n\n\nSyntax\nThe rules specify how to arrange the pieces. An opening parenthesis needs a matching closing parenthesis.\n\n\nParsing\nPython works out the structure of the statement. Here the division is inside the call to print().\n\n\nSemantics\nThe statement means to divide 12 by 3 and display the result.\n\n\n\nPython also reserves certain words, called keywords, for particular uses. We’ll use if to make decisions and for to repeat instructions. The name print refers to a built-in function.\nWhy distinguish structure from meaning? We can write a perfectly well-formed instruction that solves the wrong problem. That distinction is central to debugging.",
     "crumbs": [
       "Lectures",
       "1: Course Introduction and the Python Environment"
     ]
   },
   {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#type-of-errors",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#type-of-errors",
+    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#types-of-errors",
+    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#types-of-errors",
     "title": "1: Course Introduction and the Python Environment",
-    "section": "Type of Errors",
-    "text": "Type of Errors\nThree kinds of errors can occur in a program: \n\nSyntax Errors\nRuntime Errors\nSemantic Errors",
+    "section": "Three types of errors",
+    "text": "Three types of errors\nA mistake in a program is often called a bug. Finding its cause and correcting it is called debugging.\n\nFor this course, distinguish three types of errors by asking what happened when we tried to run the program.\n\n\n\n\n\n\n\nError type\nWhat happened?\n\n\n\n\nSyntax\nPython could not interpret the structure of the code as a valid program.\n\n\nRuntime\nPython began executing valid code and encountered an operation it could not complete.\n\n\nSemantic\nThe program ran, but its behavior disagreed with the intended task.\n\n\n\nTo justify a classification, identify the specific instruction or result that supports it. Seeing an error message alone does not distinguish a syntax error from a runtime error.\n\nWe’ll use three short versions of the same program. Treat each one as a separate file that we run from the beginning. The errors in these examples are deliberate.\n\nSyntax errors\nprint(\"Starting trial\")\nprint(12 / 3\nThe second line has an opening parenthesis with no matching closing parenthesis. Python cannot finish parsing the script. We might see a diagnostic like this one.\nSyntaxError: '(' was never closed\nWill we see Starting trial? The first statement is valid, but Python checks the structure of the whole script before it begins executing the statements in it. Neither line runs.\nAdding the missing ) completes the statement. If we entered the two lines separately at an interactive prompt, the first line would already have run before we typed the second. This is one reason to pay attention to how we’re running the code.\n\n\nRuntime errors\nSuppose a timer records an elapsed time of zero. We use that reading in our calculation.\nprint(\"Starting trial\")\nprint(12 / 0)\nprint(\"Trial complete\")\nAll three statements follow the rules of Python. We see the first message. Then Python tries to perform the division and raises an exception. The last line of the error report tells us what happened.\nZeroDivisionError: division by zero\nThe division fails before the second call to print() can display a result. Since this script has no instructions for handling the exception, execution stops. We never see Trial complete.\nThe appropriate response depends on the experiment. If the timer failed, we might need to repeat the trial. Substituting a convenient nonzero number would let the calculation finish, but what would that result tell us about the cart?\n\n\nSemantic errors\nNow suppose the cart really did travel 12 meters in 3 seconds. We want its average speed in meters per second.\nprint(\"Starting trial\")\nprint(3 / 12)\nprint(\"Trial complete\")\nThe program displays\nStarting trial\n0.25\nTrial complete\nBoth messages appear. Python carried out the division correctly. Why do we still have an error?\nWe calculated time per unit distance. Our answer has units of seconds per meter. The experiment asked for distance per unit time, in meters per second.\n\n\\frac{3\\ \\text{s}}{12\\ \\text{m}} = 0.25\\ \\text{s/m}\n\\qquad\n\\frac{12\\ \\text{m}}{3\\ \\text{s}} = 4\\ \\text{m/s}\n\nTo obtain the requested speed, we need print(12 / 3). If we had wanted the time required to travel one meter at the average speed, the original calculation would have been appropriate.\n\nA semantic error, sometimes called a logic error, depends on what the program is supposed to do. If all we know is that a program prints 0.25, we have insufficient information to decide whether the answer is correct.",
     "crumbs": [
       "Lectures",
       "1: Course Introduction and the Python Environment"
     ]
   },
   {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#syntax-errors",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#syntax-errors",
+    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#debugging",
+    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#debugging",
     "title": "1: Course Introduction and the Python Environment",
-    "section": "Syntax Errors",
-    "text": "Syntax Errors\nPython can only execute a program if the program is syntactically correct ; otherwise, the process fails and returns an error message.  Syntax refers to the structure of a program and the rules about that structure.\nFor example, in English, a sentence must begin with a capital letter and end with a period. If there is a single syntax error anywhere in your program, Python will display an error message and quit. You will not be able to complete the execution of your program.\nDuring the first few weeks of your programming career, you will probably spend a lot of time tracking down syntax errors. However, as you gain experience, you will make fewer errors, and you will also be able to find your errors faster.",
+    "section": "Debugging as an experiment",
+    "text": "Debugging as an experiment\nWhen a result surprises us, it’s tempting to change several lines and run the program again. Even if we get the right answer, how will we know which change mattered?\nA better approach is to treat each proposed explanation as a hypothesis we can test.\n\nState the expected behavior. Include the inputs, the expected result, and its units.\nObserve what happened. Save the output. If Python reports an error, look at the error type and the line it points to. The cause can be earlier in the file.\nPropose one explanation. Identify a particular operation or assumption that could account for what you saw.\nMake a prediction. Choose a small case for which you can work out the result independently.\nChange one thing and check again. Try the original case and another case that would expose the same mistake.\n\n\nCan a wrong formula pass a test?\nSuppose we suspect that we reversed distance and time. A colleague suggests testing the program with a cart that travels 5 meters in 5 seconds.\n\n\n\nDistance (m)\nTime (s)\nDistance ÷ time\nTime ÷ distance\n\n\n\n\n5\n5\n1\n1\n\n\n12\n3\n4\n0.25\n\n\n3\n6\n0.5\n2\n\n\n\nThe first trial gives the same numerical answer either way. It cannot distinguish the two formulas. The other two trials can.\nWe can also check the direction of the change. If we double the distance while keeping the time fixed, the average speed should double. The reversed formula would cut our answer in half.",
     "crumbs": [
       "Lectures",
       "1: Course Introduction and the Python Environment"
     ]
   },
   {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#runtime-errors",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#runtime-errors",
+    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#practice",
+    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#practice",
     "title": "1: Course Introduction and the Python Environment",
-    "section": "Runtime Errors",
-    "text": "Runtime Errors\nThe second type of error is a runtime error, so called because the error does not appear until you run the program. These errors are also called exceptions because they usually indicate that something exceptional (and bad) has happened. Runtime errors are rare in the simple programs you will see in the first few chapters, so it might be a while before you encounter one.",
+    "section": "Practice identifying errors",
+    "text": "Practice identifying errors\nTreat each program as a separate script. For each case, decide what Python will do, classify the error if the evidence supports one, and explain your reasoning. You can answer these questions without memorizing the exact wording of Python’s messages.\n\n1. A missing result\nA student wants to display the sum of two readings. Will the first message appear?\nprint(\"Adding readings\")\nprint(8 + )\n\n\nShow solution\n\nSyntax error. The addition operator needs an expression to its right. The closing parenthesis appears where that expression should be. Python cannot parse the script, so the first message never appears. We need to supply the missing reading before we can calculate the sum.\n\n\n\n2. An unexpected stop\nThe following script is supposed to display the average of three readings. Which messages appear?\nprint(\"Measurements received\")\nprint((8 + 10 + 12) / (3 - 3))\nprint(\"Average calculated\")\n\n\nShow solution\n\nRuntime error. The first message appears. Python evaluates 3 - 3 to zero and then tries to divide 30 by zero. We never see the final message. To compute the intended average, divide the sum by the number of readings, which is 3.\n\n\n\n3. A plausible result\nA rectangular plate measures 6 cm by 4 cm. The following program is intended to display its area in square centimeters. What will it display, and how would you check it?\nprint(2 * (6 + 4))\n\n\nShow solution\n\nSemantic error. The program displays 20. It calculated the perimeter in centimeters. The area is 6 \\times 4 = 24 square centimeters, so the required expression is 6 * 4. Checking the units helps identify the mistake.\n\n\n\n4. A program that finishes\nA lab partner says, “I ran the program on all 50 trials. It finished without an error message, so the calculations must be correct.” What does the evidence establish? What would you check next?\n\n\nShow solution\n\nThe program completed this run without an unhandled exception. We have insufficient information to decide whether it contains a semantic error. We also don’t know what would happen with other inputs. Choose a trial with known measurements, calculate the expected result independently, and compare both the value and the units.\n\n\n\n5. One change, two different outcomes\nWe want Python to calculate and display the sum of 8 and 2. Compare the two scripts below. In the second script, \"2\" is text, and Python cannot add an integer directly to text.\nScript A\nprint(\"8 + 2\")\nScript B\nprint(8 + \"2\")\n\n\nShow solution\n\nScript A has a semantic error. Everything inside the quotes is text. The program displays 8 + 2 instead of the requested sum, 10.\nScript B has a runtime error. The statement is valid Python, but the attempt to add an integer and a string raises a TypeError. Neither script has a syntax error. The statement print(8 + 2) performs the intended calculation.",
     "crumbs": [
       "Lectures",
       "1: Course Introduction and the Python Environment"
     ]
   },
   {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#semantic-errors",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#semantic-errors",
+    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#how-computers-store-data",
+    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#how-computers-store-data",
     "title": "1: Course Introduction and the Python Environment",
-    "section": "Semantic Errors",
-    "text": "Semantic Errors\nIf there is a semantic error in your program, it will run successfully in the sense that the computer will not generate any error messages. However, your program will not do the right thing. It will do something else. Specifically, it will do exactly what you told it to do.\nThe problem is that the program you wrote is not the program you wanted to write. The meaning of the program (its semantics) is wrong.\nIdentifying semantic errors can be tricky because it requires you to work backward by looking at the output of the program and trying to figure out what it is doing.",
-    "crumbs": [
-      "Lectures",
-      "1: Course Introduction and the Python Environment"
-    ]
-  },
-  {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#parsing-and-semantics",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#parsing-and-semantics",
-    "title": "1: Course Introduction and the Python Environment",
-    "section": "Parsing and Semantics",
-    "text": "Parsing and Semantics\nWhen you read a sentence in English or a statement in a formal language, you have to figure out what the structure of the sentence is. This process is called parsing. For example, when you hear the sentence, “The other shoe fell”, you understand that the other shoe is the subject and fell is the verb. Once you have parsed a sentence, you can figure out what it means, or the semantics of the sentence.",
-    "crumbs": [
-      "Lectures",
-      "1: Course Introduction and the Python Environment"
-    ]
-  },
-  {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#differences-between-formal-and-natural-languages",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#differences-between-formal-and-natural-languages",
-    "title": "1: Course Introduction and the Python Environment",
-    "section": "Differences between Formal and Natural Languages",
-    "text": "Differences between Formal and Natural Languages\nAlthough formal and natural languages have many features in common like tokens, structure, syntax, and semantics, there are substantial differences.\n\nAmbiguity\n\nNatural languages are full of ambiguity, which people deal with by using contextual clues and other information.\nFormal languages are designed to be nearly or completely unambiguous, which means that any statement has exactly one meaning, regardless of context.\n\nRedundancy\n\nIn order to make up for ambiguity and reduce misunderstandings, natural languages employ lots of redundancy.\nAs a result, natural languages are often verbose. Formal languages are less redundant and more concise.\n\nLiteralness\n\nFormal languages mean exactly what they say.\nNatural languages are full of idiom and metaphor.\nIf someone says, “The other shoe fell”, there is probably no shoe and nothing falling.",
-    "crumbs": [
-      "Lectures",
-      "1: Course Introduction and the Python Environment"
-    ]
-  },
-  {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#interactive-mode",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#interactive-mode",
-    "title": "1: Course Introduction and the Python Environment",
-    "section": "Interactive Mode",
-    "text": "Interactive Mode\nWhen you start Python in interactive mode, you will see a prompt. This indicates the interpreter is waiting for a Python statement to be typed.\nThe prompt reappears after previous statement is executed and (in general) an error message displayed if you incorrectly type a statement.\nInteractive mode is a good way to quickly practice simple new parts of Python but becomes cumbersome quickly for more complicated tasks.",
-    "crumbs": [
-      "Lectures",
-      "1: Course Introduction and the Python Environment"
-    ]
-  },
-  {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#writing-python-programs-and-running-them-in-script-mode",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#writing-python-programs-and-running-them-in-script-mode",
-    "title": "1: Course Introduction and the Python Environment",
-    "section": "Writing Python Programs and Running Them in Script Mode",
-    "text": "Writing Python Programs and Running Them in Script Mode\nFor our course we will use script mode which allows us to save programs for future purposes.\nTo create a program, use script mode:\n\nSave a set of Python statements in a file\nThe filename should have the .py extension\nTo run the file, or script, type python filenameat the operating system command line or open the file through your IDE",
-    "crumbs": [
-      "Lectures",
-      "1: Course Introduction and the Python Environment"
-    ]
-  },
-  {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#basic-programming-instructions",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#basic-programming-instructions",
-    "title": "1: Course Introduction and the Python Environment",
-    "section": "Basic Programming Instructions",
-    "text": "Basic Programming Instructions\n\nInput\n\nGet data from the keyboard, a file, or some other device.\n\nOutput\n\nDisplay data on the screen or send data to a file or other device.\n\nMath and Logic\n\nPerform basic mathematical operations like addition and multiplication and logical operations like and, or, and not.\n\nConditional execution\n\nCheck for certain conditions and execute the appropriate sequence of statements.\n\nRepetition\n\nPerform some action repeatedly, usually with some variation.\n\n\nThese basic instructions comprise nearly everything used in programming.\nEvery program you have ever used, no matter how complicated, is made up of instructions that look like these. \nWe can describe programming as the process of breaking a large, complex task into smaller and smaller subtasks until the subtasks are simple enough to be performed with sequences of these basic instructions.",
-    "crumbs": [
-      "Lectures",
-      "1: Course Introduction and the Python Environment"
-    ]
-  },
-  {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#hello-world",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#hello-world",
-    "title": "1: Course Introduction and the Python Environment",
-    "section": "Hello World",
-    "text": "Hello World\nTraditionally, the first program written in a new language is called Hello, World because all it does is display the words, Hello, World.\n\nThis is an example of using the print function, which displays a value on the screen.\n\nprint('Hello world')\n\nHello world\n\n\n\nThe print function will be one of the most common functions we use in this course as it is extremely useful for seeing what it happening step-by-step as your program executes.",
-    "crumbs": [
-      "Lectures",
-      "1: Course Introduction and the Python Environment"
-    ]
-  },
-  {
-    "objectID": "lectures/01_course_introduction/course_intro_and_python_environment.html#comments",
-    "href": "lectures/01_course_introduction/course_intro_and_python_environment.html#comments",
-    "title": "1: Course Introduction and the Python Environment",
-    "section": "Comments",
-    "text": "Comments\nAs programs get bigger and more complicated, they get more difficult to read. Formal languages are dense, and it is often difficult to look at a piece of code and figure out what it is doing, or why.\nFor this reason, it is a good idea to add notes to your programs to explain in natural language what the program is doing. These notes are called comments.\nA comment in a computer program is text that is intended only for the human reader, it is completely ignored by the interpreter.\n\nIn Python, the # token starts a comment. The rest of the line is ignored. Here is a new version of Hello, World!.\n\nprint('Hello world') #This is a comment\n\nHello world",
+    "section": "Background on data representation",
+    "text": "Background on data representation\nWhy does Python distinguish 2 from \"2\" when the two look so much alike on the screen? To answer that, it helps to separate the value we have in mind from the way a computer represents it.\nA bit can have one of two values, 0 or 1. A byte contains eight bits, giving us 2^8 = 256 possible patterns. To interpret a pattern we need to know which encoding was used.\nFor example, the pattern 00110010 represents the integer 50 if we interpret it as an unsigned binary number. Under the ASCII character encoding, that same pattern represents the character 2. The bits alone don’t tell us which interpretation to use.\n\n\n\n\n\n\n\n\nKind of data\nHow it can be represented\n\n\n\n\nIntegers\nBinary digits represent whole numbers. A signed encoding accommodates negative values.\n\n\nMeasurements\nFloating-point numbers represent a wide range of magnitudes with finite precision. Many decimal fractions are stored approximately.\n\n\nText\nASCII defines 128 character codes. Unicode includes these and many more. An encoding such as UTF-8 represents characters using one or more bytes.\n\n\nImages\nA grid of pixels can record brightness or separate values for red, green, and blue.\n\n\nSound\nA sequence of samples can record the amplitude of a signal at successive times.\n\n\n\n\nIn the next lecture, we will give names to our measurements and read values from the keyboard. We will see why entering the characters 12 at a prompt and having the number 12 available for division are two separate steps.",
     "crumbs": [
       "Lectures",
       "1: Course Introduction and the Python Environment"
