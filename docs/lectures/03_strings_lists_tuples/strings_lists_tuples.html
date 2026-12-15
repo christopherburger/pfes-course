@@ -109,6 +109,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../custom.css">
 </head>
@@ -292,37 +335,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#lists" id="toc-lists" class="nav-link active" data-scroll-target="#lists">Lists</a>
   <ul class="collapse">
-  <li><a href="#creating-a-list" id="toc-creating-a-list" class="nav-link" data-scroll-target="#creating-a-list">Creating a List</a></li>
-  <li><a href="#accessing-elements-in-a-list" id="toc-accessing-elements-in-a-list" class="nav-link" data-scroll-target="#accessing-elements-in-a-list">Accessing Elements in a List</a></li>
-  <li><a href="#adding-elements-to-a-list" id="toc-adding-elements-to-a-list" class="nav-link" data-scroll-target="#adding-elements-to-a-list">Adding Elements to a List</a></li>
-  <li><a href="#removing-elements-from-a-list" id="toc-removing-elements-from-a-list" class="nav-link" data-scroll-target="#removing-elements-from-a-list">Removing Elements from a List</a></li>
-  <li><a href="#calculating-the-length-of-a-list" id="toc-calculating-the-length-of-a-list" class="nav-link" data-scroll-target="#calculating-the-length-of-a-list">Calculating the Length of a List</a></li>
-  <li><a href="#list-slicing" id="toc-list-slicing" class="nav-link" data-scroll-target="#list-slicing">List Slicing</a></li>
-  </ul></li>
-  <li><a href="#strings-and-string-literals" id="toc-strings-and-string-literals" class="nav-link" data-scroll-target="#strings-and-string-literals">Strings and String Literals</a>
-  <ul class="collapse">
-  <li><a href="#string-concatenation" id="toc-string-concatenation" class="nav-link" data-scroll-target="#string-concatenation">String Concatenation</a></li>
-  <li><a href="#strings-are-immutable" id="toc-strings-are-immutable" class="nav-link" data-scroll-target="#strings-are-immutable">Strings Are Immutable</a></li>
-  <li><a href="#displaying-formatted-output-with-f-strings" id="toc-displaying-formatted-output-with-f-strings" class="nav-link" data-scroll-target="#displaying-formatted-output-with-f-strings">Displaying Formatted Output With f-Strings</a></li>
-  <li><a href="#string-methods" id="toc-string-methods" class="nav-link" data-scroll-target="#string-methods">String Methods</a>
-  <ul class="collapse">
-  <li><a href="#some-string-testing-methods" id="toc-some-string-testing-methods" class="nav-link" data-scroll-target="#some-string-testing-methods">Some String Testing Methods</a></li>
-  <li><a href="#some-string-modification-methods" id="toc-some-string-modification-methods" class="nav-link" data-scroll-target="#some-string-modification-methods">Some String Modification Methods</a></li>
-  <li><a href="#some-search-and-replace-methods" id="toc-some-search-and-replace-methods" class="nav-link" data-scroll-target="#some-search-and-replace-methods">Some Search and Replace Methods</a></li>
-  </ul></li>
-  <li><a href="#the-repetition-operator" id="toc-the-repetition-operator" class="nav-link" data-scroll-target="#the-repetition-operator">The Repetition Operator</a></li>
-  <li><a href="#string-tokens" id="toc-string-tokens" class="nav-link" data-scroll-target="#string-tokens">String Tokens</a>
-  <ul class="collapse">
-  <li><a href="#splitting-a-string" id="toc-splitting-a-string" class="nav-link" data-scroll-target="#splitting-a-string">Splitting a String</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#tuples" id="toc-tuples" class="nav-link" data-scroll-target="#tuples">Tuples</a>
-  <ul class="collapse">
-  <li><a href="#storing-mutable-objects-in-a-tuple" id="toc-storing-mutable-objects-in-a-tuple" class="nav-link" data-scroll-target="#storing-mutable-objects-in-a-tuple">Storing Mutable Objects in a Tuple</a></li>
-  </ul></li>
+  <li><a href="#lists" id="toc-lists" class="nav-link active" data-scroll-target="#lists">Lists</a></li>
+  <li><a href="#length-and-slicing" id="toc-length-and-slicing" class="nav-link" data-scroll-target="#length-and-slicing">Length and slicing</a></li>
+  <li><a href="#strings-and-string-literals" id="toc-strings-and-string-literals" class="nav-link" data-scroll-target="#strings-and-string-literals">Strings and string literals</a></li>
+  <li><a href="#formatting" id="toc-formatting" class="nav-link" data-scroll-target="#formatting">Formatting output with f-strings</a></li>
+  <li><a href="#string-methods" id="toc-string-methods" class="nav-link" data-scroll-target="#string-methods">Working with text</a></li>
+  <li><a href="#tuples" id="toc-tuples" class="nav-link" data-scroll-target="#tuples">Tuples</a></li>
+  <li><a href="#sequence-quick-reference" id="toc-sequence-quick-reference" class="nav-link" data-scroll-target="#sequence-quick-reference">Sequence quick reference</a></li>
   </ul>
 </nav>
     </div>
@@ -348,588 +368,745 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="lists" class="level1">
-<h1>Lists</h1>
-<p>In Python, variables can store more than a single piece of information. These are <strong>multidimensional</strong> variables. We have already seen an example of a multidimensional variable, the string data type. Recall that a string is a sequence of characters and that each character in the sequence can be accessed independently from any other character.</p>
-<p>The most common general purpose multidimensional variable in Python is the <strong>list</strong>.</p>
-<p>Lists are <strong>ordered</strong> collections of values.</p>
-<ul>
-<li>Duplicates are allowed.</li>
-<li>You may have different types of data present in a single list.</li>
-</ul>
-<p>We use the order built into a list to access and alter the different values.</p>
-<section id="creating-a-list" class="level2">
-<h2 class="anchored" data-anchor-id="creating-a-list">Creating a List</h2>
-<ul>
-<li>Lists are created using the <strong>square brackets</strong> <strong><code>[ ]</code></strong></li>
-<li>Separate multiple items in a list using a comma.</li>
-</ul>
-<div id="fa6711e2" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>A_List <span class="op">=</span> [ ] <span class="co">#This is an empty list</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>B_List <span class="op">=</span> [ <span class="dv">1</span> , <span class="dv">2</span> ] <span class="co">#This list contains integers 1 and 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="accessing-elements-in-a-list" class="level2">
-<h2 class="anchored" data-anchor-id="accessing-elements-in-a-list">Accessing Elements in a List</h2>
-<p>Items within a list are often referred to as <strong>elements</strong>.</p>
-<p>Use the square brackets <code>[ ]</code> after the name of the list to reference the location of the desired element.</p>
-<p>Note that Python starts counting elements from zero, not from one. Therefore the first element in a list is located at index zero.</p>
-<div id="c4f275ac" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
+<p>In the last lecture we timed a cart as it traveled along a track. Suppose we repeat the experiment and record elapsed times of 2.5, 2.7, and 2.5 seconds. We could create variables called <code>time_1</code>, <code>time_2</code>, and <code>time_3</code>. What happens when we run a fourth trial? What if we want to check the last reading without knowing how many trials we’ve run?</p>
+<p>We can keep the times together in the order we recorded them.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> [<span class="fl">2.5</span>, <span class="fl">2.7</span>, <span class="fl">2.5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We’ll work with three kinds of <strong>sequences</strong> in this lecture. Lists, strings, and tuples all let us retrieve an item by its position. Where they differ is in what we can change after we’ve created them.</p>
+<section id="lists" class="level2">
+<h2 class="anchored" data-anchor-id="lists">Lists</h2>
+<p>A <strong>list</strong> is an ordered collection of items, also called <strong>elements</strong>. Order matters in our experiment because we want to know which time belongs to which trial. Two trials can have the same elapsed time, so we also need to allow repeated values.</p>
+<section id="creating-a-list" class="level3">
+<h3 class="anchored" data-anchor-id="creating-a-list">Creating a list</h3>
+<p>Enclose the elements in square brackets and separate them with commas. If we haven’t taken any measurements yet, we can start with an empty list.</p>
+<div id="87e7339b" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>A_List <span class="op">=</span> [ ] <span class="co">#This is an empty list</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'First element: </span><span class="sc">{</span>C_List[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>B_List <span class="op">=</span> [ <span class="dv">1</span> , <span class="dv">2</span> ] <span class="co">#This list contains integers 1 and 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A list can contain different types of data. For example, <code>["Trial 1", 2.5, True]</code> could record a label, an elapsed time, and whether the trial was accepted.</p>
+</section>
+<section id="accessing-elements-in-a-list" class="level3">
+<h3 class="anchored" data-anchor-id="accessing-elements-in-a-list">Accessing elements in a list</h3>
+<p>Let’s use three letters so that we can easily distinguish an element from its position. For now, focus on the expression inside the braces in each <code>print()</code> statement. We’ll look at the rest of the formatting <a href="#formatting">later in this lecture</a>.</p>
+<div id="28fbba23" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'First element: </span><span class="sc">{</span>C_List[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>First element: x</code></pre>
 </div>
 </div>
-<div id="8013428a" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Second element: </span><span class="sc">{</span>C_List[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="0a60d06a" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Second element: </span><span class="sc">{</span>C_List[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Second element: y</code></pre>
 </div>
 </div>
-<div id="398a31f1" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Third element: </span><span class="sc">{</span>C_List[<span class="dv">2</span>]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a5e7d2ac" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Third element: </span><span class="sc">{</span>C_List[<span class="dv">2</span>]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Third element: z</code></pre>
 </div>
 </div>
-<p>Python also has the ability to access elements using negative indices where -1 is shorthand for the last element of the list. As such, -2 is the second to last element, -3 the third to last element and so on.</p>
-<div id="ee424b2e" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Last element: </span><span class="sc">{</span>C_List[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="core-box">
+<p>An <strong>index</strong> identifies a position in a sequence. Python counts from zero at the beginning and from <span class="math inline">-1</span> at the end.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Position</th>
+<th style="text-align: right;">First</th>
+<th style="text-align: right;">Second</th>
+<th style="text-align: right;">Third</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Element</td>
+<td style="text-align: right;"><code>'x'</code></td>
+<td style="text-align: right;"><code>'y'</code></td>
+<td style="text-align: right;"><code>'z'</code></td>
+</tr>
+<tr class="even">
+<td>Index from the beginning</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td style="text-align: right;"><code>2</code></td>
+</tr>
+<tr class="odd">
+<td>Index from the end</td>
+<td style="text-align: right;"><code>-3</code></td>
+<td style="text-align: right;"><code>-2</code></td>
+<td style="text-align: right;"><code>-1</code></td>
+</tr>
+</tbody>
+</table>
+<p>For this list, <code>C_List[2]</code> and <code>C_List[-1]</code> retrieve the same element. Only the second expression will keep referring to the last element as the list grows.</p>
+</div>
+<div id="333a7639" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Last element: </span><span class="sc">{</span>C_List[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Last element: z</code></pre>
 </div>
 </div>
+<p>Back in the cart experiment, <code>times[-1]</code> gives us the most recent reading. What if we haven’t run a trial yet? An empty list has no last element. Asking for one raises an <code>IndexError</code>, a runtime error.</p>
 </section>
-<section id="adding-elements-to-a-list" class="level2">
-<h2 class="anchored" data-anchor-id="adding-elements-to-a-list">Adding Elements to a List</h2>
-<p>Adding new elements to a list in Python is often accomplished using two methods.</p>
-<p>The <code>insert</code> function adds an item to a specific index (location).</p>
-<ul>
-<li>Format: <code>insert(index,value)</code></li>
-</ul>
-<div id="c2f3c89e" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>C_List.insert(<span class="dv">0</span>,<span class="st">'a'</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C_List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="adding-elements-to-a-list" class="level3">
+<h3 class="anchored" data-anchor-id="adding-elements-to-a-list">Adding elements to a list</h3>
+<p>Suppose we want to add <code>'a'</code> to the beginning of our list. A <strong>method</strong> is a function we call through an object. In <code>C_List.insert(0, 'a')</code>, the dot tells us which list we’re asking to perform the insertion.</p>
+<div id="58a9e08b" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>C_List.insert(<span class="dv">0</span>,<span class="st">'a'</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C_List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['a', 'x', 'y', 'z']</code></pre>
 </div>
 </div>
-<p>The <code>append</code> function adds an item directly to the end of the list. Adding an item to the end of a list is a very common operation, so it was given its own dedicated function.</p>
-<ul>
-<li>Format: <code>append(value)</code></li>
-</ul>
-<div id="70cd4e28" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>C_List.append(<span class="st">'a'</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C_List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What happened to <code>'x'</code>? Inserting an item at index <code>0</code> moves the previous first item to index <code>1</code>. If we had written <code>C_List[0] = 'a'</code> instead, we would have replaced <code>'x'</code> and the list would still contain three elements.</p>
+<p>Let’s start over with the original three letters. When we want to add an item at the end, we can use <code>append()</code> without specifying an index.</p>
+<div id="3497e89f" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>C_List.append(<span class="st">'a'</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C_List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['x', 'y', 'z', 'a']</code></pre>
 </div>
 </div>
 <div class="practice-box">
-<ul>
-<li>Define a list called <em>items</em> that contains the letters a, b, c, and d.</li>
-<li>Add the number 1 at index 2 of <em>items</em>.</li>
-<li>Add the number 7 at the end of <em>items</em>.</li>
-<li>Print the list <em>items</em>.</li>
-</ul>
+<p><strong>1. Insert and append</strong></p>
+<p>Create a list called <code>items</code> containing the letters <code>'a'</code>, <code>'b'</code>, <code>'c'</code>, and <code>'d'</code> in that order. Insert the integer <code>1</code> at index <code>2</code>, append the integer <code>7</code>, and print the list. Before running the code, predict which letter will immediately follow <code>1</code>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>items <span class="op">=</span> [<span class="st">'a'</span>, <span class="st">'b'</span>, <span class="st">'c'</span>, <span class="st">'d'</span>]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>items.insert(<span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>items.append(<span class="dv">7</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(items)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>['a', 'b', 1, 'c', 'd', 7]</code></pre>
+<p>The letter <code>'c'</code> originally occupied index <code>2</code>. Inserting <code>1</code> there moves <code>'c'</code> to index <code>3</code>. Appending <code>7</code> leaves all the existing positions alone.</p>
+</details>
 </div>
 </section>
-<section id="removing-elements-from-a-list" class="level2">
-<h2 class="anchored" data-anchor-id="removing-elements-from-a-list">Removing Elements from a List</h2>
-<p>Removing elements from a list can be accomplished by using the <code>pop()</code> method.</p>
-<p>The <code>pop</code> method can be used in two different ways.</p>
-<ul>
-<li><p>Removing an element at a specified index.</p>
-<ul>
-<li><code>pop(index)</code></li>
-</ul></li>
-<li><p>Removing an element at the end of the list.</p>
-<ul>
-<li><code>pop()</code></li>
-</ul></li>
-</ul>
-<p>By omitting the index from the pop method, Python automatically assumes you want to remove the last item in the list.</p>
-<div id="94eb9790" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>C_List.pop(<span class="dv">0</span>)</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C_List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="removing-elements-from-a-list" class="level3">
+<h3 class="anchored" data-anchor-id="removing-elements-from-a-list">Removing elements from a list</h3>
+<p>The method <code>pop()</code> removes an element and returns it. We can supply the index of the item we want to remove.</p>
+<div id="74f23bb9" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>C_List.pop(<span class="dv">0</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C_List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['y', 'z']</code></pre>
 </div>
 </div>
-<div id="69d940e0" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>C_List.pop()</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C_List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With no index, <code>pop()</code> removes the last element. Notice that each example starts with a fresh list.</p>
+<div id="9dfa5982" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>C_List <span class="op">=</span> [ <span class="st">'x'</span> , <span class="st">'y'</span> , <span class="st">'z'</span> ]</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>C_List.pop()</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C_List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['x', 'y']</code></pre>
 </div>
 </div>
+<p>We’ve printed the list that remains. If we also want to keep the item we removed, we can assign the result of the method call to a variable.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> [<span class="fl">2.5</span>, <span class="fl">2.7</span>, <span class="fl">2.5</span>]</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>last_trial <span class="op">=</span> times.pop()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now <code>last_trial</code> refers to <code>2.5</code> and <code>times</code> contains <code>[2.5, 2.7]</code>. The other reading of 2.5 seconds is still there. We selected the trial by its position.</p>
 <div class="practice-box">
-<ul>
-<li><p>Define a list called <em>items</em> that contains the letters a, b, c, and d.</p></li>
-<li><p>Remove letter b from <em>items</em>.</p></li>
-<li><p>Remove the last letter from <em>items</em>.</p></li>
-<li><p>Print the list <em>items</em>.</p></li>
-</ul>
+<p><strong>2. Remove two elements</strong></p>
+<p>Start with a fresh list <code>items = ['a', 'b', 'c', 'd']</code>. Use <code>pop()</code> to remove <code>'b'</code>, then remove the last letter. Print the remaining list.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>items <span class="op">=</span> [<span class="st">'a'</span>, <span class="st">'b'</span>, <span class="st">'c'</span>, <span class="st">'d'</span>]</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>items.pop(<span class="dv">1</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>items.pop()</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(items)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first call leaves <code>['a', 'c', 'd']</code>. The last letter now has index <code>2</code>. Calling <code>pop()</code> without an argument removes it without requiring us to recalculate that index. The result printed is <code>['a', 'c']</code>.</p>
+</details>
 </div>
-<p>Removing elements from a list can also be accomplished by using the <code>del</code> keyword.</p>
-<p>The <code>del</code> operation removes an element at a specified index.</p>
-<ul>
-<li><code>del list[index]</code></li>
-</ul>
-<div id="c5b3e116" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> data[<span class="dv">0</span>]</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If we have no use for the removed item, we can also use the <code>del</code> statement. The square brackets identify the element to delete.</p>
+<div id="51c97a38" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> data[<span class="dv">0</span>]</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[2, 3]</code></pre>
 </div>
 </div>
-<p>Unlike <code>pop()</code>, <code>del</code> does not return the item that was removed.</p>
-<p>Note that the <code>del</code> operation uses the square brackets instead of the parenthesis.</p>
-<p>The <code>del</code> operation can also be used to completely delete a list.</p>
-<ul>
-<li><code>del my_list</code></li>
-</ul>
-<pre><code>data = [1, 2, 3]
-
-del(data)
-print(data) #Attemping to reference data will throw an exception as it is no longer defined.</code></pre>
+<p>There is a useful distinction between <code>del data[0]</code> and <code>del data</code>. The first removes an item from the list. The second removes the name <code>data</code>. If another name refers to the same list, we can still access it through that name.</p>
 </section>
-<section id="calculating-the-length-of-a-list" class="level2">
-<h2 class="anchored" data-anchor-id="calculating-the-length-of-a-list">Calculating the Length of a List</h2>
-<p>A common operation in programming is calculating the number of elements in a list.</p>
-<p>In Python this is termed the <em>length</em> of a list.</p>
-<p>Python has a built-in function to calculate a list’s length</p>
-<ul>
-<li><code>len(list)</code></li>
-</ul>
-<p>This function returns the number of total elements as an integer.</p>
-<div id="585edba7" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> [<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>, <span class="st">"d"</span>]</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="mutability" class="level3">
+<h3 class="anchored" data-anchor-id="mutability">Changing a list through another name</h3>
+<p>Recall what happened in Lecture 2 when we assigned <code>y = x</code> and then gave <code>x</code> a new value. Let’s try a similar experiment with a list.</p>
+<div class="example-box">
+<p><strong>Correcting a recorded time</strong></p>
+<p>Suppose we discover that the second trial took 2.6 seconds. We want to retain the original readings, so we give the list a second name before correcting the time. Will this work?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> [<span class="fl">2.5</span>, <span class="fl">2.7</span>, <span class="fl">2.5</span>]</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>original <span class="op">=</span> times</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>times[<span class="dv">1</span>] <span class="op">=</span> <span class="fl">2.6</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(original)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[2.5, 2.6, 2.5]</code></pre>
+<p>Both names refer to the same list. The assignment to <code>times[1]</code> changes an entry in that list, so we see the correction through <code>original</code> as well.</p>
+<p>Now suppose we write <code>times = []</code>. This assigns a new, empty list to the name <code>times</code>. The name <code>original</code> still refers to the list containing the three corrected readings.</p>
+</div>
+<div class="core-box">
+<p>An object is <strong>mutable</strong> if we can change its contents after creating it. Lists are mutable. When reading an assignment, ask whether we’re giving a name a different object or changing an object that other names may also refer to.</p>
+</div>
+</section>
+</section>
+<section id="length-and-slicing" class="level2">
+<h2 class="anchored" data-anchor-id="length-and-slicing">Length and slicing</h2>
+<section id="calculating-the-length-of-a-list" class="level3">
+<h3 class="anchored" data-anchor-id="calculating-the-length-of-a-list">Calculating the length of a list</h3>
+<p>The built-in function <code>len()</code> counts the elements in a sequence. Compare its result with the index of the last element.</p>
+<div id="32b86895" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> [<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>, <span class="st">"d"</span>]</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>4</code></pre>
 </div>
 </div>
+<p>This list has four elements. Its nonnegative indices are <code>0</code>, <code>1</code>, <code>2</code>, and <code>3</code>. For a nonempty list, the last nonnegative index is <code>len(data) - 1</code>. A common mistake is to use <code>data[len(data)]</code>, which asks for a position just past the end.</p>
 </section>
-<section id="list-slicing" class="level2">
-<h2 class="anchored" data-anchor-id="list-slicing">List Slicing</h2>
-<p>A <strong>slice</strong> is a span of items that are taken from a sequence like a list.</p>
-<ul>
-<li>Format: <code>list[start : end]</code></li>
-</ul>
-<p>A span is a subset of a sequence containing copies of elements from <code>start</code> up to, but not including, <code>end</code><em>.</em></p>
-<ul>
-<li>If <code>start</code> not specified, 0 is used for start index</li>
-<li>If <code>end</code> not specified, <code>len(list)</code> is used for end index</li>
-</ul>
-<div id="28fdb29b" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> [<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>, <span class="st">"d"</span>,<span class="st">"e"</span>]</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>new_data <span class="op">=</span> data[<span class="dv">1</span>:<span class="dv">3</span>]</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(new_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="list-slicing" class="level3">
+<h3 class="anchored" data-anchor-id="list-slicing">List slicing</h3>
+<p>An index selects one element. A <strong>slice</strong> selects a sequence of elements. In <code>data[start:stop]</code>, Python includes the starting position and excludes the stopping position.</p>
+<div id="c5e127c3" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> [<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>, <span class="st">"d"</span>,<span class="st">"e"</span>]</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>new_data <span class="op">=</span> data[<span class="dv">1</span>:<span class="dv">3</span>]</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(new_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['b', 'c']</code></pre>
 </div>
 </div>
-<p>Slicing expressions can include a step value and negative indexes relative to end of list.</p>
+<p>Starting at index <code>1</code> gives us <code>'b'</code>. We take <code>'c'</code> at index <code>2</code> and stop before <code>'d'</code> at index <code>3</code>. The result is a list containing two letters.</p>
+<div class="reference-box">
+<p>For <code>data = ['a', 'b', 'c', 'd', 'e']</code>, compare the following expressions.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Selection</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data[1]</code></td>
+<td>One element</td>
+<td><code>'b'</code></td>
+</tr>
+<tr class="even">
+<td><code>data[1:2]</code></td>
+<td>A one-element list</td>
+<td><code>['b']</code></td>
+</tr>
+<tr class="odd">
+<td><code>data[:3]</code></td>
+<td>First three</td>
+<td><code>['a', 'b', 'c']</code></td>
+</tr>
+<tr class="even">
+<td><code>data[3:]</code></td>
+<td>From index 3 onward</td>
+<td><code>['d', 'e']</code></td>
+</tr>
+<tr class="odd">
+<td><code>data[-2:]</code></td>
+<td>Last two</td>
+<td><code>['d', 'e']</code></td>
+</tr>
+<tr class="even">
+<td><code>data[::2]</code></td>
+<td>Every second item from the start</td>
+<td><code>['a', 'c', 'e']</code></td>
+</tr>
+<tr class="odd">
+<td><code>data[::-1]</code></td>
+<td>All items in reverse order</td>
+<td><code>['e', 'd', 'c', 'b', 'a']</code></td>
+</tr>
+</tbody>
+</table>
+<p>The third part of <code>start:stop:step</code> tells us how far to move between selections. A negative step moves toward the beginning.</p>
+</div>
+<p>A list slice creates a new list. We can now fix our attempt to save the original readings.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> [<span class="fl">2.5</span>, <span class="fl">2.7</span>, <span class="fl">2.5</span>]</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>original <span class="op">=</span> times[:]</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>times[<span class="dv">1</span>] <span class="op">=</span> <span class="fl">2.6</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(original)</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(times)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[2.5, 2.7, 2.5]
+[2.5, 2.6, 2.5]</code></pre>
+<p>The slice <code>times[:]</code> includes every element. This is a <strong>shallow copy</strong>. We have two separate lists, but any objects stored inside them are shared. For our numeric readings, replacing an entry in one list leaves the other list unchanged.</p>
 </section>
 </section>
-<section id="strings-and-string-literals" class="level1">
-<h1>Strings and String Literals</h1>
-<p>Recall that a <strong>string</strong> is sequence of characters that is one of Python’s fundamental data types.</p>
-<p>For example, <code>name = input(“Enter a name”)</code> the variable <strong>name</strong> is a string.</p>
-<p>You might see the term <strong>string literal</strong> used, which is a string that appears in actual code of a program in contrast to the data type.</p>
-<p>In the above example <code>“Enter a name”</code> is a string literal.</p>
-<p>Often, the term literal is omitted and the word string is used both for the data type and actual character sequence. It is usually easy enough with context to distinguish between the two.</p>
-<section id="string-concatenation" class="level2">
-<h2 class="anchored" data-anchor-id="string-concatenation">String Concatenation</h2>
-<p>String <strong>concatenation</strong> is the process of appending one string to another string.</p>
-<p>We can use the <code>+</code> operator to concatenate strings.</p>
-<div id="70103d11" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>message <span class="op">=</span> <span class="st">'Hello '</span> <span class="op">+</span> <span class="st">'world'</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(message)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="strings-and-string-literals" class="level2">
+<h2 class="anchored" data-anchor-id="strings-and-string-literals">Strings and string literals</h2>
+<p>A <strong>string</strong> is a sequence of characters. We can use the same indexing and slicing rules we used for lists. For example, if <code>label = "Cart-03"</code>, then <code>label[0]</code> gives us <code>"C"</code> and <code>label[-2:]</code> gives us <code>"03"</code>.</p>
+<p>A <strong>string literal</strong> is text written directly into the program inside quotation marks.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter a name: "</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The prompt <code>"Enter a name: "</code> is a string literal. The response the user types is also a string, but we don’t know its contents when we write the program.</p>
+<section id="string-concatenation" class="level3">
+<h3 class="anchored" data-anchor-id="string-concatenation">String concatenation</h3>
+<p>The <code>+</code> operator joins two strings in order. This operation is called <strong>concatenation</strong>.</p>
+<div id="596daeae" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>message <span class="op">=</span> <span class="st">'Hello '</span> <span class="op">+</span> <span class="st">'world'</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(message)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello world</code></pre>
 </div>
 </div>
-<p>We can use string concatenation to break up a long string literal. This is especially useful if you are writing code on a device with limited screen width.</p>
-<div id="11f07778" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Enter the amount of '</span> <span class="op">+</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="st">'sales for each day and '</span> <span class="op">+</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="st">'press Enter.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The space after <code>Hello</code> belongs to the first string. Python doesn’t supply a space when it joins two strings. Look for the spaces in the next example and predict where the line breaks will appear in the output.</p>
+<div id="0b5c4ac9" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Enter the amount of '</span> <span class="op">+</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="st">'sales for each day and '</span> <span class="op">+</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="st">'press Enter.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Enter the amount of sales for each day and press Enter.</code></pre>
 </div>
 </div>
-<p>Notice how this statement is printed all on a single line.</p>
+<p>The statement spans three lines in the file, but the output occupies one line. To put a line break in the text itself, we would use <code>\n</code>.</p>
 </section>
-<section id="strings-are-immutable" class="level2">
-<h2 class="anchored" data-anchor-id="strings-are-immutable">Strings Are Immutable</h2>
-<p>Strings are <strong>immutable.</strong> Once they are created, they cannot be changed</p>
-<p>Under the surface, concatenation does not change the existing string, but rather creates a new string and assigns it to the previously used variable.</p>
-<p>As a consequence of immutability, we cannot use an expression of the form: <em><code>string</code></em><code>[index] = new_character</code> . A statement like this that attempts to overwrite a part of the string will result in an error.</p>
+<section id="strings-are-immutable" class="level3">
+<h3 class="anchored" data-anchor-id="strings-are-immutable">Strings are immutable</h3>
+<p>Can we correct a character in a string the same way we corrected a reading in a list?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> <span class="st">"Cart-03"</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>label[<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> <span class="st">"4"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This raises a <code>TypeError</code>. A string is <strong>immutable</strong>, so we cannot replace one of its characters in place. We can, however, form a new string from the part we want to keep and the character we want to add.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> <span class="st">"Cart-03"</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> label[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> <span class="st">"4"</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(label)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The slice gives us <code>"Cart-0"</code>. Concatenation produces <code>"Cart-04"</code>, and the assignment makes <code>label</code> refer to that result.</p>
 </section>
-<section id="displaying-formatted-output-with-f-strings" class="level2">
-<h2 class="anchored" data-anchor-id="displaying-formatted-output-with-f-strings">Displaying Formatted Output With f-Strings</h2>
-<p>An <strong>f-string</strong> (formatted string literal) is a special type of string literal that is prefixed with the letter <code>f</code>. These are often used to make customization and formatting of the printed output an easier process.</p>
-<div id="5816520c" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Hello world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="the-repetition-operator" class="level3">
+<h3 class="anchored" data-anchor-id="the-repetition-operator">The repetition operator</h3>
+<p>Multiplying a string by an integer repeats the string. Both <code>"-" * 5</code> and <code>5 * "-"</code> give us <code>"-----"</code>. This can be useful for separating sections of printed output.</p>
+</section>
+</section>
+<section id="formatting" class="level2">
+<h2 class="anchored" data-anchor-id="formatting">Formatting output with f-strings</h2>
+<p>An <strong>f-string</strong> is a formatted string literal. Place the letter <code>f</code> before the opening quote. Without any expressions to evaluate, the result looks familiar.</p>
+<div id="aa20f48d" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Hello world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello world</code></pre>
 </div>
 </div>
-<p>One of the most useful features of f-strings is that they support placeholders for variables.</p>
-<div id="967f828c" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="st">'Johnny'</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Hello </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="including-values-and-expressions" class="level3">
+<h3 class="anchored" data-anchor-id="including-values-and-expressions">Including values and expressions</h3>
+<p>Braces let us specify where to insert a value. In the next example, Python looks up the value of <code>name</code> and places it between the space and the period.</p>
+<div id="dfb8559d" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="st">'Johnny'</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Hello </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello Johnny.</code></pre>
 </div>
 </div>
-<p>Placeholders can also be expressions that are evaluated.</p>
-<div id="85d62c60" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span><span class="dv">10</span> <span class="op">+</span> <span class="dv">2</span><span class="sc">}</span><span class="ss">.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We can also put a calculation inside the braces. Compare these two statements.</p>
+<div id="0016ccb2" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span><span class="dv">10</span> <span class="op">+</span> <span class="dv">2</span><span class="sc">}</span><span class="ss">.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>The value is 12.</code></pre>
 </div>
 </div>
-<div id="4156b91a" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>val <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span>val <span class="op">+</span> <span class="dv">2</span><span class="sc">}</span><span class="ss">.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="44230c95" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>val <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span>val <span class="op">+</span> <span class="dv">2</span><span class="sc">}</span><span class="ss">.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>The value is 12.</code></pre>
 </div>
 </div>
-<p><strong>Format specifiers</strong> can be used to add additional formatting that controls things like the number of decimal places displayed or to what precision a number is rounded.</p>
-<div id="26e31930" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> <span class="fl">123.456789</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>num<span class="sc">:.2f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Both display <code>The value is 12.</code> In the examples at the beginning of this lecture, the expression inside the braces was a list lookup such as <code>C_List[0]</code>.</p>
+</section>
+<section id="controlling-how-numbers-appear" class="level3">
+<h3 class="anchored" data-anchor-id="controlling-how-numbers-appear">Controlling how numbers appear</h3>
+<p>A <strong>format specifier</strong> follows a colon inside the braces. The specifier <code>.2f</code> asks for fixed-point notation with two digits after the decimal point.</p>
+<div id="7e6d4708" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> <span class="fl">123.456789</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>num<span class="sc">:.2f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>123.46</code></pre>
 </div>
 </div>
-<ul>
-<li><p><strong><em>2f means:</em></strong></p>
-<ul>
-<li>round the value to 2 decimal places</li>
-<li>display the value as a floating-point number</li>
-</ul></li>
-<li><p><strong>Percentages</strong></p></li>
-</ul>
-<div id="55c8f12f" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>discount <span class="op">=</span> <span class="fl">0.5</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>discount<span class="sc">:.0%}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output is <code>123.46</code>. The value of <code>num</code> is still <code>123.456789</code>. We can continue calculating with the original value while displaying a shorter result.</p>
+<p>A percentage format scales the displayed value by 100 and adds a percent sign.</p>
+<div id="7b37bdc7" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>discount <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>discount<span class="sc">:.0%}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>50%</code></pre>
 </div>
 </div>
-<ul>
-<li><strong>Scientific Notation</strong></li>
-</ul>
-<div id="1239bf4d" class="cell" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> <span class="fl">12345.6789</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>num<span class="sc">:.2e}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Scientific notation is useful when we need to display very large or very small measurements.</p>
+<div id="b2abf65d" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> <span class="fl">12345.6789</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>num<span class="sc">:.2e}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>1.23e+04</code></pre>
 </div>
 </div>
-<p>When using multiple designators in a format specifier, the order is as follows: <code>[alignment][width][,][.precision][type]</code></p>
-<ul>
-<li>Example: <code>print(f'{number:^10,.2f}')</code></li>
-</ul>
-<p>There are many other options and ways of formatting strings in Python. The office reference material at <a href="https://docs.python.org/3/tutorial/inputoutput.html" class="uri">https://docs.python.org/3/tutorial/inputoutput.html</a> contains extensive details.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Format</th>
+<th style="text-align: right;">Example value</th>
+<th>Display</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.2f</code></td>
+<td style="text-align: right;"><code>123.456789</code></td>
+<td><code>123.46</code></td>
+</tr>
+<tr class="even">
+<td><code>.0%</code></td>
+<td style="text-align: right;"><code>0.5</code></td>
+<td><code>50%</code></td>
+</tr>
+<tr class="odd">
+<td><code>.2e</code></td>
+<td style="text-align: right;"><code>12345.6789</code></td>
+<td><code>1.23e+04</code></td>
+</tr>
+<tr class="even">
+<td><code>,.2f</code></td>
+<td style="text-align: right;"><code>12345.6789</code></td>
+<td><code>12,345.68</code></td>
+</tr>
+</tbody>
+</table>
+<p>For the options used here, the order is <em>alignment, minimum width, grouping comma, precision, type</em>. In <code>f'{number:^10,.2f}'</code>, the <code>^</code> centers the result in a field at least ten characters wide. The comma groups thousands and <code>.2f</code> displays two decimal places.</p>
+<p>See the <a href="https://docs.python.org/3/tutorial/inputoutput.html">Python tutorial on input and output</a> for additional examples.</p>
+</div>
+</section>
 </section>
 <section id="string-methods" class="level2">
-<h2 class="anchored" data-anchor-id="string-methods">String Methods</h2>
-<p>Strings in Python have many types of methods, divided into different types of operations.</p>
-<ul>
-<li>General format: <code>mystring.method(arguments)</code></li>
-</ul>
-<p>Some methods test a string for specific characteristics. These are generally Boolean methods in that they return <code>True</code> if a condition exists, and <code>False</code> otherwise.</p>
-<section id="some-string-testing-methods" class="level3">
-<h3 class="anchored" data-anchor-id="some-string-testing-methods">Some String Testing Methods</h3>
+<h2 class="anchored" data-anchor-id="string-methods">Working with text</h2>
+<p>Suppose two people enter the same cart identifier as <code>"Cart-03"</code> and <code>"  CART-03 "</code>. Python treats these as different strings. If capitalization and surrounding spaces have no significance in our experiment, we can standardize the labels before comparing them.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> <span class="st">"  CART-03 "</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>clean_label <span class="op">=</span> label.strip().lower()</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(clean_label)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The call to <code>strip()</code> removes the surrounding whitespace. We then call <code>lower()</code> on the result to obtain <code>"cart-03"</code>. The original string remains available through <code>label</code>.</p>
+<section id="testing-a-string" class="level3">
+<h3 class="anchored" data-anchor-id="testing-a-string">Testing a string</h3>
+<p>These methods answer a question about the string by returning <code>True</code> or <code>False</code>.</p>
+<div class="reference-box">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Method</strong></th>
-<th><strong>Description</strong></th>
+<th>Method</th>
+<th>What must be true?</th>
+<th>Example returning <code>True</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>isalnum()</td>
-<td>Returns true if the string contains only alphabetic letters or digits and is at least one character in length. Returns false otherwise.</td>
+<td><code>isalnum()</code></td>
+<td>All characters are letters or numeric characters.</td>
+<td><code>"A03".isalnum()</code></td>
 </tr>
 <tr class="even">
-<td>isalpha()</td>
-<td>Returns true if the string contains only alphabetic letters and is at least one character in length. Returns false otherwise.</td>
+<td><code>isalpha()</code></td>
+<td>All characters are letters.</td>
+<td><code>"Cart".isalpha()</code></td>
 </tr>
 <tr class="odd">
-<td>isdigit()</td>
-<td>Returns true if the string contains only numeric digits and is at least one character in length. Returns false otherwise.</td>
+<td><code>isdigit()</code></td>
+<td>All characters are digits.</td>
+<td><code>"03".isdigit()</code></td>
 </tr>
 <tr class="even">
-<td>islower()</td>
-<td>Returns true if all of the alphabetic letters in the string are lowercase, and the string contains at least one alphabetic letter. Returns false otherwise.</td>
+<td><code>isspace()</code></td>
+<td>All characters are whitespace.</td>
+<td><code>" \t".isspace()</code></td>
 </tr>
 <tr class="odd">
-<td>isspace()</td>
-<td>Returns true if the string contains only whitespace characters and is at least one character in length. Returns false otherwise. (Whitespace characters are spaces, newlines (\n), and tabs (\t).</td>
+<td><code>islower()</code></td>
+<td>All cased characters are lowercase.</td>
+<td><code>"cart-03".islower()</code></td>
 </tr>
 <tr class="even">
-<td>isupper()</td>
-<td>Returns true if all of the alphabetic letters in the string are uppercase, and the string contains at least one alphabetic letter. Returns false otherwise.</td>
+<td><code>isupper()</code></td>
+<td>All cased characters are uppercase.</td>
+<td><code>"CART-03".isupper()</code></td>
 </tr>
 </tbody>
 </table>
-<p>Some methods return a copy of the string, to which modifications have been made. These simulate strings as mutable objects.</p>
-<p>Note that string comparisons are <strong>case-sensitive</strong>.</p>
-<ul>
-<li><p>Uppercase characters are distinguished from lowercase characters</p></li>
-<li><p><code>lower</code> and <code>upper</code> methods can be used for making case-insensitive string comparisons</p></li>
-</ul>
+<p>All six tests return <code>False</code> for an empty string. The last two require at least one character with a case, so <code>"03"</code> passes neither.</p>
+</div>
+<p>Would <code>"2.5".isdigit()</code> return <code>True</code>? The decimal point is not a digit. The string can still represent a valid floating-point measurement.</p>
 </section>
-<section id="some-string-modification-methods" class="level3">
-<h3 class="anchored" data-anchor-id="some-string-modification-methods">Some String Modification Methods</h3>
+<section id="changing-case-and-trimming-characters" class="level3">
+<h3 class="anchored" data-anchor-id="changing-case-and-trimming-characters">Changing case and trimming characters</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
-<th><strong>Method</strong></th>
-<th><strong>Description</strong></th>
+<th>Expression</th>
+<th>Result</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>lower()</td>
-<td>Returns a copy of the string with all alphabetic letters converted to lowercase. Any character that is already lowercase, or is not an alphabetic letter, is unchanged.</td>
+<td><code>"Cart".lower()</code></td>
+<td><code>"cart"</code></td>
 </tr>
 <tr class="even">
-<td>lstrip()</td>
-<td>Returns a copy of the string with all leading whitespace characters removed. Leading whitespace characters are spaces, newlines (\n), and tabs (\t) that appear at the beginning of the string.</td>
+<td><code>"Cart".upper()</code></td>
+<td><code>"CART"</code></td>
 </tr>
 <tr class="odd">
-<td>lstrip(<em>char</em>)</td>
-<td>The <em>char</em> argument is a string containing a character. Returns a copy of the string with all instances of <em>char</em> that appear at the beginning of the string removed.</td>
+<td><code>"  A  ".lstrip()</code></td>
+<td><code>"A  "</code></td>
 </tr>
 <tr class="even">
-<td>rstrip()</td>
-<td>Returns a copy of the string with all trailing whitespace characters removed. Trailing whitespace characters are spaces, newlines(\n), and tabs (\t) that appear at the end of the string.</td>
+<td><code>"  A  ".rstrip()</code></td>
+<td><code>"  A"</code></td>
 </tr>
 <tr class="odd">
-<td>rstrip(<em>char</em>)</td>
-<td>The <em>char</em> argument is a string containing a character. The method returns a copy of the string with all instances of <em>char</em> that appear at the end of the string removed.</td>
+<td><code>"  A  ".strip()</code></td>
+<td><code>"A"</code></td>
 </tr>
 <tr class="even">
-<td>strip()</td>
-<td>Returns a copy of the string with all leading and trailing whitespace characters removed.</td>
+<td><code>"---A--".lstrip("-")</code></td>
+<td><code>"A--"</code></td>
 </tr>
 <tr class="odd">
-<td>strip(<em>char</em>)</td>
-<td>Returns a copy of the string with all instances of <em>char</em> that appear at the beginning and the end of the string removed.</td>
+<td><code>"---A--".rstrip("-")</code></td>
+<td><code>"---A"</code></td>
 </tr>
 <tr class="even">
-<td>upper()</td>
-<td>Returns a copy of the string with all alphabetic letters converted to uppercase. Any character that is already uppercase, or is not an alphabetic letter, is unchanged.</td>
+<td><code>"---A--".strip("-")</code></td>
+<td><code>"A"</code></td>
 </tr>
 </tbody>
 </table>
-<p>Programs commonly need to search for <strong>substrings</strong>, a smaller component of a string.</p>
-<p>There are several methods to accomplish this:</p>
+<p>With no argument, the stripping methods remove whitespace such as spaces, tabs, and newlines from the indicated ends. If we supply several characters, Python removes any of those characters at the specified ends. For example, <code>"_-A-_".strip("_-")</code> gives <code>"A"</code>.</p>
 </section>
-<section id="some-search-and-replace-methods" class="level3">
-<h3 class="anchored" data-anchor-id="some-search-and-replace-methods">Some Search and Replace Methods</h3>
+<section id="finding-and-replacing-text" class="level3">
+<h3 class="anchored" data-anchor-id="finding-and-replacing-text">Finding and replacing text</h3>
+<p>A <strong>substring</strong> is a consecutive portion of a string. Suppose <code>label = "Cart-03"</code>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Method</strong></th>
-<th><strong>Description</strong></th>
+<th>Expression</th>
+<th>Result</th>
+<th>Interpretation</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>endswith(<em>substring</em>)</td>
-<td>The <em>substring</em> argument is a string. The method returns True if the string ends with <em>substring</em>.</td>
+<td><code>label.startswith("Cart")</code></td>
+<td><code>True</code></td>
+<td>The prefix matches.</td>
 </tr>
 <tr class="even">
-<td>find (<em>substring</em>)</td>
-<td>The <em>substring</em> argument is a string. The method returns the lowest index in the string where <em>substring</em> is found. If <em>substring</em> is not found, the method returns negative 1</td>
+<td><code>label.endswith("03")</code></td>
+<td><code>True</code></td>
+<td>The suffix matches.</td>
 </tr>
 <tr class="odd">
-<td>replace(<em>old, new</em>)</td>
-<td>The <em>old</em> and <em>new</em> arguments are both strings. The method returns a copy of the string with all instances of <em>old</em> replaced by <em>new</em>.</td>
+<td><code>label.find("-")</code></td>
+<td><code>4</code></td>
+<td>The first match begins at index 4.</td>
 </tr>
 <tr class="even">
-<td>startswith (<em>substring</em>)</td>
-<td>The <em>substring</em> argument is a string. The method returns True if the string starts with <em>substring.</em></td>
+<td><code>label.find("cart")</code></td>
+<td><code>-1</code></td>
+<td>No match with that capitalization.</td>
+</tr>
+<tr class="odd">
+<td><code>label.replace("Cart", "Run")</code></td>
+<td><code>"Run-03"</code></td>
+<td>Replace all occurrences of the specified text.</td>
 </tr>
 </tbody>
 </table>
+<div class="note-box">
+<p>The result <code>-1</code> from <code>find()</code> means the search failed. As an index, <code>-1</code> refers to the last character. If you use an unsuccessful search result directly as an index, the program may silently retrieve the wrong character.</p>
+</div>
 </section>
-</section>
-<section id="the-repetition-operator" class="level2">
-<h2 class="anchored" data-anchor-id="the-repetition-operator">The Repetition Operator</h2>
-<p>The repetition operator <code>*</code> makes multiple copies of a string and joins them together. This is only applicable when the operands are a string (on the left) and an integer (on the right).</p>
-<p>General format: <code>string_to_copy * n</code></p>
-<p>The output references a new string which contains multiple copies of the original string.</p>
-</section>
-<section id="string-tokens" class="level2">
-<h2 class="anchored" data-anchor-id="string-tokens">String Tokens</h2>
-<p>Sometimes a string contains substrings that are separated by a special character.</p>
-<ul>
-<li>Example: <code>'peach raspberry strawberry vanilla'</code></li>
-</ul>
-<p>This example contains the substrings <strong>peach</strong>, <strong>raspberry</strong>, <strong>strawberry</strong>, and <strong>vanilla</strong> if we choose the space to be our separator.</p>
-<p>The substrings are separated by the space character and the substrings are known as <strong>tokens</strong> with separating character being the <strong>delimiter</strong></p>
-<ul>
-<li>The string <code>'17;92;81;12;46;5'</code> contains the tokens 17, 92, 81, 12, 46, and 5 if we choose the delimiter to be the ; character.</li>
-</ul>
-<p><strong>Tokenizing</strong> is the process of breaking a string into tokens. When you tokenize a string, you extract the tokens and store them as individual items.</p>
-<p>In Python you can use the <code>split</code> method to tokenize a string.</p>
-<section id="splitting-a-string" class="level3">
-<h3 class="anchored" data-anchor-id="splitting-a-string">Splitting a String</h3>
-<p>The <code>split</code> method returns a list containing the tokens in the string.</p>
-<p>By default, the <code>split</code> method uses the space as separator to define what these tokens are. We can specify a different separator by passing it as an argument to the <code>split</code> method.</p>
-<div id="fa8e8d78" class="cell" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="bu">str</span> <span class="op">=</span> <span class="st">'peach raspberry strawberry vanilla'</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>tokens <span class="op">=</span> <span class="bu">str</span>.split()</span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tokens)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="string-tokens" class="level3">
+<h3 class="anchored" data-anchor-id="string-tokens">Splitting a string into tokens</h3>
+<p>Sometimes we receive several values as one string. The individual pieces are called <strong>tokens</strong>, and the separator between them is a <strong>delimiter</strong>. The method <code>split()</code> returns a list of strings.</p>
+<p>With no argument, <code>split()</code> treats runs of whitespace as separators and ignores whitespace at the ends.</p>
+<div id="bc04b0de" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="bu">str</span> <span class="op">=</span> <span class="st">'peach raspberry strawberry vanilla'</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>tokens <span class="op">=</span> <span class="bu">str</span>.split()</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tokens)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['peach', 'raspberry', 'strawberry', 'vanilla']</code></pre>
 </div>
 </div>
-<div id="66fa9c6a" class="cell" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>my_address <span class="op">=</span> <span class="st">'www.example.com'</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>tokens <span class="op">=</span> my_address.split(<span class="st">'.'</span>)</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tokens)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The preceding example uses <code>str</code> as a variable name. That temporarily hides the built-in <code>str()</code> function. In your own code, a descriptive name such as <code>flavors</code> leaves the function available.</p>
+<p>We can specify a delimiter explicitly. For a web address we might split at each period.</p>
+<div id="8cd8c235" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>my_address <span class="op">=</span> <span class="st">'www.example.com'</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>tokens <span class="op">=</span> my_address.split(<span class="st">'.'</span>)</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tokens)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['www', 'example', 'com']</code></pre>
 </div>
 </div>
-<div id="2139fe84" class="cell" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>my_string <span class="op">=</span> <span class="st">'1/2/3/4/5'</span></span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>number_list <span class="op">=</span> my_string.split(<span class="st">'/'</span>)</span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(number_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What type of data do we get if all the tokens look like numbers?</p>
+<div id="caf8bfd9" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>my_string <span class="op">=</span> <span class="st">'1/2/3/4/5'</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>number_list <span class="op">=</span> my_string.split(<span class="st">'/'</span>)</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(number_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['1', '2', '3', '4', '5']</code></pre>
 </div>
 </div>
+<p>Look at the quotation marks around each element in the output. Splitting separates the fields. We still have to convert the individual strings before using them as numbers.</p>
+<div class="example-box">
+<p><strong>Reading a trial record</strong></p>
+<p>Suppose a measuring device produces one line of text containing the trial identifier, distance in meters, and elapsed time in seconds, separated by commas.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>record <span class="op">=</span> <span class="st">"Cart-03,12.5,2.5"</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>fields <span class="op">=</span> record.split(<span class="st">","</span>)</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>distance_m <span class="op">=</span> <span class="bu">float</span>(fields[<span class="dv">1</span>])</span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>time_s <span class="op">=</span> <span class="bu">float</span>(fields[<span class="dv">2</span>])</span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>speed <span class="op">=</span> distance_m <span class="op">/</span> time_s</span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>fields[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> averaged </span><span class="sc">{</span>speed<span class="sc">:.2f}</span><span class="ss"> m/s"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Cart-03 averaged 5.00 m/s</code></pre>
+<p>The first field stays as text so we keep the leading zero in the identifier. We convert the other fields because we need to divide them. The calculation assumes that the elapsed time is positive.</p>
+</div>
 </section>
 </section>
-</section>
-<section id="tuples" class="level1">
-<h1>Tuples</h1>
-<p>A <strong>tuple</strong> is an immutable sequence.</p>
-<p>Similar to a list in that it is ordered and can hold multiple objects of different types. But once a tuple is created new elements cannot be added to the tuple and existing elements cannot be removed from the tuple.</p>
-<p>Creating a tuple is just like creating a list except we use parenthesis instead of square brackets.</p>
-<ul>
-<li>Format: <code>my_tuple= (item1, item2)</code></li>
-</ul>
-<div id="5e00bc7e" class="cell" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> (<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>)</span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="tuples" class="level2">
+<h2 class="anchored" data-anchor-id="tuples">Tuples</h2>
+<p>Suppose we want to keep the distance and time for one trial together in a fixed order. We can use a <strong>tuple</strong>, an ordered sequence whose entries cannot be replaced, added, or removed after creation.</p>
+<div id="0418609f" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> (<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>)</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;class 'tuple'&gt;</code></pre>
 </div>
 </div>
-<p>Note that since a tuple is immutable, once it is created it cannot be altered. You need to specify all the items you want inside the tuple at the time of its creation.</p>
-<p>Tuples support many list operations:</p>
-<ul>
-<li>Subscript indexing for retrieving elements</li>
-<li>Methods such as index</li>
-<li>Built in functions such as <code>len</code>, <code>min</code>, <code>max</code></li>
-<li>Slicing expressions</li>
-<li>The <code>in</code>, <code>+</code>, and <code>*</code> operators (the latter two operators create new tuples)</li>
-</ul>
-<p>We can also convert back and forth from lists to tuples. This can be useful when we need to adjust the values within a tuple.</p>
-<ul>
-<li><p><code>list()</code> function: converts tuple to a list</p></li>
-<li><p><code>tuple()</code> function: converts list to a tuple</p></li>
-</ul>
-<p>Since tuples are immutable they do not support the methods:</p>
-<ul>
-<li><code>append</code></li>
-<li><code>remove</code></li>
-<li><code>insert</code></li>
-<li><code>reverse</code></li>
-<li><code>sort</code></li>
-</ul>
-<p>Why use tuples at all if they are more restrictive than lists?</p>
-<ul>
-<li>Processing tuples is faster than processing lists</li>
-<li>Tuples provide safety:
-<ul>
-<li>no elements can be added to or deleted from a tuple</li>
-<li>once a tuple is created, the elements of the tuple will always refer to the same objects</li>
-</ul></li>
-<li>Some operations in Python require use of tuples</li>
-</ul>
-<section id="storing-mutable-objects-in-a-tuple" class="level2">
-<h2 class="anchored" data-anchor-id="storing-mutable-objects-in-a-tuple">Storing Mutable Objects in a Tuple</h2>
-<p>Although tuples are immutable, you can store mutable objects in a tuple. This is one of the stranger aspects of Python.</p>
-<p>For example, the following statement creates a tuple that contains a list as its 3rd element: <code>t = (10, 20, [97, 98, 99])</code></p>
-<p>When a tuple element refers to a mutable object, that object’s data can be changed.</p>
-<div id="7ab5dc61" class="cell" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (<span class="dv">10</span>, <span class="dv">20</span>, [<span class="dv">97</span>, <span class="dv">98</span>, <span class="dv">99</span>])</span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We usually write tuples with parentheses. For a tuple containing just one element, the comma is essential. The expression <code>(2.5)</code> is a number, while <code>(2.5,)</code> is a tuple. The empty tuple is <code>()</code>.</p>
+<section id="choosing-a-list-or-a-tuple" class="level3">
+<h3 class="anchored" data-anchor-id="choosing-a-list-or-a-tuple">Choosing a list or a tuple</h3>
+<p>A list is convenient when we expect to append new measurements. A tuple is useful when each position has a fixed role, such as the two coordinates of a point. We can combine these ideas by keeping a list of trials, each represented by a tuple.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> [(<span class="fl">12.5</span>, <span class="fl">2.5</span>), (<span class="fl">12.5</span>, <span class="fl">2.7</span>)]</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>trials.append((<span class="fl">12.5</span>, <span class="fl">2.5</span>))</span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(trials[<span class="dv">1</span>][<span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read the indices from left to right. The first selects the second trial, <code>(12.5, 2.7)</code>. The next selects its distance, <code>12.5</code>.</p>
+<p>Tuples support indexing, slicing, <code>len()</code>, membership tests with <code>in</code>, and methods such as <code>index()</code>. We can use <code>min()</code> and <code>max()</code> when the elements can be compared. Concatenation and repetition produce tuple results. Methods that change a list in place, such as <code>append()</code>, <code>insert()</code>, <code>remove()</code>, <code>sort()</code>, and <code>reverse()</code>, are unavailable on tuples.</p>
+<p>If we need a list from a tuple, we can use <code>list()</code>. To build a tuple from a list, use <code>tuple()</code>. Neither conversion changes the original sequence.</p>
+</section>
+<section id="storing-mutable-objects-in-a-tuple" class="level3">
+<h3 class="anchored" data-anchor-id="storing-mutable-objects-in-a-tuple">Storing mutable objects in a tuple</h3>
+<p>The last example brings us back to the distinction between changing an object and replacing a reference to it. What is the third element of this tuple?</p>
+<div id="b65c5c91" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (<span class="dv">10</span>, <span class="dv">20</span>, [<span class="dv">97</span>, <span class="dv">98</span>, <span class="dv">99</span>])</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(10, 20, [97, 98, 99])</code></pre>
 </div>
 </div>
-<div id="e2cad3fa" class="cell" data-execution_count="27">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a> t[<span class="dv">2</span>].append(<span class="dv">100</span>) <span class="co"># Since the list inside the tuple t is mutable, we can change parts of the list.</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a> <span class="bu">print</span>(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The expression <code>t[2]</code> retrieves a list. Can we append an item to that list?</p>
+<div id="d30c72b7" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a> t[<span class="dv">2</span>].append(<span class="dv">100</span>) <span class="co"># Since the list inside the tuple t is mutable, we can change parts of the list.</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a> <span class="bu">print</span>(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(10, 20, [97, 98, 99, 100])</code></pre>
 </div>
 </div>
-<p>So, we can change the values inside the list that is within the tuple (because the list is mutable) but we cannot change the location of the list (or any other elements) in the tuple since those are immutable.</p>
-
-
+<div class="core-box">
+<p>The tuple still contains three elements. Its third element still refers to the same list. That list now contains four integers.</p>
+<p>The operation <code>t[2].append(100)</code> changes the list. An assignment such as <code>t[2] = [100]</code> would try to replace an entry in the tuple and would raise a <code>TypeError</code>.</p>
+</div>
 </section>
+</section>
+<section id="sequence-quick-reference" class="level2">
+<h2 class="anchored" data-anchor-id="sequence-quick-reference">Sequence quick reference</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>List</th>
+<th>String</th>
+<th>Tuple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How do we write one?</td>
+<td><code>[1, 2]</code></td>
+<td><code>"12"</code></td>
+<td><code>(1, 2)</code></td>
+</tr>
+<tr class="even">
+<td>What does <code>s[0]</code> give us for these examples?</td>
+<td><code>1</code></td>
+<td><code>"1"</code></td>
+<td><code>1</code></td>
+</tr>
+<tr class="odd">
+<td>What does <code>s[:1]</code> give us?</td>
+<td><code>[1]</code></td>
+<td><code>"1"</code></td>
+<td><code>(1,)</code></td>
+</tr>
+<tr class="even">
+<td>Can we replace <code>s[0]</code>?</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Can we append in place?</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>When reading an unfamiliar expression, first identify the object you’re working with. Then ask whether the operation selects an item, produces a new value, or changes an existing object. As <code>pop()</code> illustrates, an operation can do more than one of these things.</p>
+
+
 </section>
 
 </main> <!-- /main -->
