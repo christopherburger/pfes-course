@@ -335,29 +335,13 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section"></a></li>
-  <li><a href="#matrices-and-2d-arrays" id="toc-matrices-and-2d-arrays" class="nav-link" data-scroll-target="#matrices-and-2d-arrays">Matrices and 2d Arrays</a></li>
-  <li><a href="#creating-matrices-in-numpy" id="toc-creating-matrices-in-numpy" class="nav-link" data-scroll-target="#creating-matrices-in-numpy">Creating Matrices in NumPy</a></li>
-  <li><a href="#dimensions" id="toc-dimensions" class="nav-link" data-scroll-target="#dimensions">Dimensions</a></li>
-  <li><a href="#accessing-elements" id="toc-accessing-elements" class="nav-link" data-scroll-target="#accessing-elements">Accessing Elements</a></li>
-  <li><a href="#row-and-column-operations" id="toc-row-and-column-operations" class="nav-link" data-scroll-target="#row-and-column-operations">Row and Column Operations</a></li>
-  <li><a href="#scalar-addition" id="toc-scalar-addition" class="nav-link" data-scroll-target="#scalar-addition">Scalar Addition</a></li>
-  <li><a href="#scalar-multiplication" id="toc-scalar-multiplication" class="nav-link" data-scroll-target="#scalar-multiplication">Scalar Multiplication</a></li>
-  <li><a href="#the-transpose-of-a-matrix" id="toc-the-transpose-of-a-matrix" class="nav-link" data-scroll-target="#the-transpose-of-a-matrix">The Transpose of a Matrix</a></li>
-  <li><a href="#matrix-addition" id="toc-matrix-addition" class="nav-link" data-scroll-target="#matrix-addition">Matrix Addition</a></li>
-  <li><a href="#matrix-multiplication" id="toc-matrix-multiplication" class="nav-link" data-scroll-target="#matrix-multiplication">Matrix Multiplication</a>
   <ul class="collapse">
-  <li><a href="#the-hadamard-product" id="toc-the-hadamard-product" class="nav-link" data-scroll-target="#the-hadamard-product">The Hadamard Product</a></li>
-  <li><a href="#matrix-vector-multiplication" id="toc-matrix-vector-multiplication" class="nav-link" data-scroll-target="#matrix-vector-multiplication">Matrix-Vector Multiplication</a></li>
-  <li><a href="#matrix-matrix-multiplication" id="toc-matrix-matrix-multiplication" class="nav-link" data-scroll-target="#matrix-matrix-multiplication">Matrix-Matrix Multiplication</a></li>
-  <li><a href="#dimension-rules" id="toc-dimension-rules" class="nav-link" data-scroll-target="#dimension-rules">Dimension Rules</a></li>
-  </ul></li>
-  <li><a href="#rotation-matrices" id="toc-rotation-matrices" class="nav-link" data-scroll-target="#rotation-matrices">Rotation Matrices</a>
-  <ul class="collapse">
-  <li><a href="#basis-vectors" id="toc-basis-vectors" class="nav-link" data-scroll-target="#basis-vectors">Basis Vectors</a></li>
-  <li><a href="#floating-point-approximations" id="toc-floating-point-approximations" class="nav-link" data-scroll-target="#floating-point-approximations">Floating Point Approximations</a></li>
-  </ul></li>
+  <li><a href="#matrices-and-2d-arrays" id="toc-matrices-and-2d-arrays" class="nav-link active" data-scroll-target="#matrices-and-2d-arrays">Matrices and two-dimensional arrays</a></li>
+  <li><a href="#operations-on-arrays" id="toc-operations-on-arrays" class="nav-link" data-scroll-target="#operations-on-arrays">Operations on arrays</a></li>
+  <li><a href="#matrix-vector-multiplication" id="toc-matrix-vector-multiplication" class="nav-link" data-scroll-target="#matrix-vector-multiplication">Matrix-vector multiplication</a></li>
+  <li><a href="#matrix-multiplication" id="toc-matrix-multiplication" class="nav-link" data-scroll-target="#matrix-multiplication">Matrix-matrix multiplication</a></li>
+  <li><a href="#rotation-matrices" id="toc-rotation-matrices" class="nav-link" data-scroll-target="#rotation-matrices">Rotation matrices</a></li>
+  <li><a href="#numpy-quick-reference" id="toc-numpy-quick-reference" class="nav-link" data-scroll-target="#numpy-quick-reference">NumPy quick reference</a></li>
   </ul>
 </nav>
     </div>
@@ -383,52 +367,49 @@ window.Quarto = {
 </header>
 
 
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section"></h2>
-</section>
-<section id="matrices-and-2d-arrays" class="level2">
-<h2 class="anchored" data-anchor-id="matrices-and-2d-arrays">Matrices and 2d Arrays</h2>
-<p>So far, we have stored one list of numbers:</p>
-<ul>
-<li>[82, 91, 77, 95]</li>
-</ul>
-<p>But what if we have several lists?</p>
-<ul>
-<li>Alice 82 91 77 95<br>
-Bob 74 83 89 88<br>
-Carol 90 97 92 99</li>
-</ul>
-<p>Now our data naturally forms a table.</p>
+<p>Suppose we have four exam scores for each of three students. We could store each student’s scores in a separate list. But what if we want to look at everyone’s score on the second exam? What if we want to calculate a weighted average for each student?</p>
 <table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Student</th>
+<th style="text-align: right;">Exam 1</th>
+<th style="text-align: right;">Exam 2</th>
+<th style="text-align: right;">Exam 3</th>
+<th style="text-align: right;">Exam 4</th>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td>Alice</td>
-<td>82</td>
-<td>91</td>
-<td>77</td>
-<td>95</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">95</td>
 </tr>
 <tr class="even">
 <td>Bob</td>
-<td>74</td>
-<td>83</td>
-<td>89</td>
-<td>88</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">88</td>
 </tr>
 <tr class="odd">
 <td>Carol</td>
-<td>90</td>
-<td>97</td>
-<td>92</td>
-<td>99</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">99</td>
 </tr>
 </tbody>
 </table>
-<p>A NumPy matrix is a way to store this table efficiently and let us perform mathematical operations on its contents.</p>
-</section>
-<section id="creating-matrices-in-numpy" class="level2">
-<h2 class="anchored" data-anchor-id="creating-matrices-in-numpy">Creating Matrices in NumPy</h2>
-<div id="7eb9df20" class="cell" data-execution_count="1">
+<p>The table lets us read across a row for one student or down a column for one exam. We’ll use these two ways of looking at the same data to understand how matrix multiplication works.</p>
+<section id="matrices-and-2d-arrays" class="level2">
+<h2 class="anchored" data-anchor-id="matrices-and-2d-arrays">Matrices and two-dimensional arrays</h2>
+<p>A <strong>matrix</strong> is a rectangular arrangement of values in rows and columns. In our table, the scores form the matrix. The student names and exam labels help us interpret its entries.</p>
+<section id="creating-matrices-in-numpy" class="level3">
+<h3 class="anchored" data-anchor-id="creating-matrices-in-numpy">Creating a matrix in NumPy</h3>
+<p>We’ll use a two-dimensional NumPy array to represent a matrix. Let’s start with a smaller example so that we can check our calculations by hand.</p>
+<div id="27fc32d6" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([</span>
@@ -442,18 +423,21 @@ Carol 90 97 92 99</li>
  [4 5 6]]</code></pre>
 </div>
 </div>
-<p>Note that every inner list becomes one row.</p>
+<p>Each inner list becomes one row. Compare the arrangement of the output with the way we write the same matrix mathematically.</p>
+<p><span class="math display">
+A = \begin{bmatrix}
+1 &amp; 2 &amp; 3 \\
+4 &amp; 5 &amp; 6
+\end{bmatrix}
+</span></p>
 </section>
-<section id="dimensions" class="level2">
-<h2 class="anchored" data-anchor-id="dimensions">Dimensions</h2>
-<p>An important property of matrices is its <strong>dimensions</strong>, which are the number of rows and the number of columns. Knowing the dimensions of your matrices is necessary to see if certain operations on them are defined at all.</p>
-<p>Matrix multiplication is unlike scalar multiplication which is commutative (order does not matter). Multiplication of two matrices is defined only if both have a relation between their dimensions. Specifically, the first matrix must have the same number of columns as the second matrix has rows.</p>
-<p>In NumPy we can use the <code>shape</code> attribute to find the dimensions of a matrix.</p>
-<p><code>A.shape</code> here returns <strong>(2,3)</strong></p>
-<ul>
-<li>Two rows, three columns</li>
-</ul>
-<div id="a722d4c6" class="cell" data-execution_count="2">
+<section id="dimensions" class="level3">
+<h3 class="anchored" data-anchor-id="dimensions">Dimensions</h3>
+<div class="core-box">
+<p>We give the <strong>dimensions</strong> of a matrix in the order <em>rows, then columns</em>. An <span class="math inline">m \times n</span> matrix has <span class="math inline">m</span> rows and <span class="math inline">n</span> columns. In NumPy, <code>A.shape</code> gives us the pair <code>(m, n)</code> for a two-dimensional array.</p>
+</div>
+<p>Our scores form a <span class="math inline">3 \times 4</span> matrix. What shape should we expect for <code>A</code>?</p>
+<div id="eb77712f" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>[<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
@@ -464,18 +448,12 @@ Carol 90 97 92 99</li>
 <pre><code>(2, 3)</code></pre>
 </div>
 </div>
-<p>These conventions are the same as in linear algebra.</p>
-<ul>
-<li><p>Rows run horizontally</p></li>
-<li><p>Columns run vertically</p></li>
-</ul>
-<p>A <span class="math inline">2\times 3</span> matrix is understood to have <span class="math inline">2</span> rows and <span class="math inline">3</span> columns.</p>
+<p>The output <code>(2, 3)</code> tells us that we have two rows of three entries each. We can just as easily think of <span class="math inline">A</span> as three columns, each containing two entries.</p>
 </section>
-<section id="accessing-elements" class="level2">
-<h2 class="anchored" data-anchor-id="accessing-elements">Accessing Elements</h2>
-<p>In our matrix <span class="math inline">A</span>, if we use standard mathematical conventions the element 5 is located at <span class="math inline">(2,2)</span> or equivalent <span class="math inline">A_{2,2}</span> .</p>
-<p>But with NumPy, we are in Python and indexing is based off of zero. The element 5 is located at <span class="math inline">(1,1)</span>.</p>
-<div id="da259c84" class="cell" data-execution_count="3">
+<section id="accessing-elements" class="level3">
+<h3 class="anchored" data-anchor-id="accessing-elements">Accessing elements</h3>
+<p>The value <span class="math inline">5</span> is in the second row and second column. In the mathematical notation we’ll use here, we write <span class="math inline">A_{2,2} = 5</span>. What happens if we use those same indices in Python?</p>
+<div id="a6137148" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>[<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
@@ -489,91 +467,75 @@ Carol 90 97 92 99</li>
 <pre><code>index 2 is out of bounds for axis 0 with size 2</code></pre>
 </div>
 </div>
-<div id="41e4d9b4" class="cell" data-execution_count="4">
+<p>The <code>try</code> and <code>except</code> statements let us display the error and continue with the lecture. We’ll study them later. For now, look at the row index in the error message. Python starts counting at zero, so a matrix with two rows has row indices <code>0</code> and <code>1</code>. We asked for a third row.</p>
+<div id="be56f3d9" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A[<span class="dv">1</span>,<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>5</code></pre>
 </div>
 </div>
-<p>Be careful with off-by-one errors, it is a common mistake.</p>
-<p>Here is a table of <span class="math inline">A</span> converted to Python’s indexing:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th><strong>Row</strong></th>
-<th><strong>Column</strong></th>
-<th><strong>Value</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>0</td>
-<td>0</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td>0</td>
-<td>1</td>
-<td>2</td>
-</tr>
-<tr class="odd">
-<td>0</td>
-<td>2</td>
-<td>3</td>
-</tr>
-<tr class="even">
-<td>1</td>
-<td>0</td>
-<td>4</td>
-</tr>
-<tr class="odd">
-<td>1</td>
-<td>1</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>1</td>
-<td>2</td>
-<td>6</td>
-</tr>
-</tbody>
-</table>
+<div class="note-box">
+<p>An indexing error can also give us a perfectly valid result from the wrong location. For instance, <span class="math inline">A_{1,1}</span> is the first entry, <span class="math inline">1</span>, while <code>A[1, 1]</code> gives us <span class="math inline">5</span>. Check the indexing convention even when the code runs.</p>
+</div>
 </section>
-<section id="row-and-column-operations" class="level2">
-<h2 class="anchored" data-anchor-id="row-and-column-operations">Row and Column Operations</h2>
-<p>A matrix can be viewed as a collection of column vectors. This is a good idea to keep in mind for many future operations on matrices.</p>
-<p>We can select a row in the matrix by using just the first digit of the shape tuple.</p>
-<ul>
-<li><code>A[0]</code> selects the first row</li>
-<li>For our matrix <span class="math inline">A</span>, this is <code>[1 2 3]</code></li>
-</ul>
-<div id="e479d8f7" class="cell" data-execution_count="5">
+<section id="row-and-column-operations" class="level3">
+<h3 class="anchored" data-anchor-id="row-and-column-operations">Selecting rows and columns</h3>
+<p>When we supply only the row index, NumPy gives us the whole row.</p>
+<div id="d6bf5388" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A[<span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1 2 3]</code></pre>
 </div>
 </div>
-<p>We can select a column in the matrix by using the colon as the first digit of the shape tuple and specifying the column number.</p>
-<ul>
-<li><code>A[:,0]</code> selects the first column</li>
-<li>For our matrix <span class="math inline">A</span>, this is <code>[1 4]</code></li>
-<li><code>:</code> means “all rows”
-<ul>
-<li><code>A[:,0]</code> is all rows, column 0</li>
-</ul></li>
-</ul>
-<div id="1bf50f63" class="cell" data-execution_count="6">
+<p>To select a column, we still have to say which rows we want. The colon in <code>A[:, 0]</code> means <em>all rows</em>.</p>
+<div id="c57ad399" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A[:,<span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1 4]</code></pre>
 </div>
 </div>
+<div class="reference-box">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Selection</th>
+<th>NumPy</th>
+<th>Result for this <span class="math inline">A</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Second row, third column</td>
+<td><code>A[1, 2]</code></td>
+<td><code>6</code></td>
+</tr>
+<tr class="even">
+<td>First row</td>
+<td><code>A[0]</code> or <code>A[0, :]</code></td>
+<td><code>[1 2 3]</code></td>
+</tr>
+<tr class="odd">
+<td>First column</td>
+<td><code>A[:, 0]</code></td>
+<td><code>[1 4]</code></td>
+</tr>
+<tr class="even">
+<td>Second column</td>
+<td><code>A[:, 1]</code></td>
+<td><code>[2 5]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If the array of exam scores is called <code>scores</code>, then <code>scores[:, 1]</code> answers our first question. The second exam scores are 91, 83, and 97.</p>
 </section>
-<section id="scalar-addition" class="level2">
-<h2 class="anchored" data-anchor-id="scalar-addition">Scalar Addition</h2>
-<p>Adding a scalar value to a matrix is defined by adding the scalar value to each element of the matrix.</p>
-<p><span class="math display">A + s \begin{bmatrix} a_{0,0}+ s &amp; ... &amp; a_{0,n} + s \\ ... &amp; &amp; ... \\ a_{m,0} + s &amp; ... &amp; a_{m,n} + s \end{bmatrix}</span></p>
-<div id="02603146" class="cell" data-execution_count="7">
+</section>
+<section id="operations-on-arrays" class="level2">
+<h2 class="anchored" data-anchor-id="operations-on-arrays">Operations on arrays</h2>
+<section id="scalar-addition" class="level3">
+<h3 class="anchored" data-anchor-id="scalar-addition">Scalar addition</h3>
+<p>Suppose we add two points to every exam score. We want the same adjustment at every position. NumPy handles this directly when we add a <strong>scalar</strong>, a single number, to an array. Let’s see what happens with our smaller array.</p>
+<div id="9f91ad08" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A = </span><span class="sc">{</span>A<span class="sc">}</span><span class="ch">\n</span><span class="ss">'</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A+2 = </span><span class="sc">{</span>A<span class="op">+</span><span class="dv">2</span><span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -585,12 +547,12 @@ A+2 = [[3 4 5]
  [6 7 8]]</code></pre>
 </div>
 </div>
+<p>The entry in the second row and first column changes from <span class="math inline">4</span> to <span class="math inline">6</span>. Where should we look for the original <span class="math inline">4</span>? The expression <code>A + 2</code> produces a new array, so <code>A</code> still contains the original values.</p>
 </section>
-<section id="scalar-multiplication" class="level2">
-<h2 class="anchored" data-anchor-id="scalar-multiplication">Scalar Multiplication</h2>
-<p>Multiplying a matrix by a scalar value is defined by multiplying the scalar value with each element of the matrix.</p>
-<p><span class="math display">A \times s = \begin{bmatrix} a_{0,0}\times s &amp; ... &amp; a_{0,n} \times s \\ ... &amp; &amp; ... \\ a_{m,0} \times s &amp; ... &amp; a_{m,n} \times s \end{bmatrix}</span></p>
-<div id="cd321a33" class="cell" data-execution_count="8">
+<section id="scalar-multiplication" class="level3">
+<h3 class="anchored" data-anchor-id="scalar-multiplication">Scalar multiplication</h3>
+<p>Multiplying by a scalar scales every entry. Before looking at the output, predict the second row of <span class="math inline">2A</span>.</p>
+<div id="738328ae" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A = </span><span class="sc">{</span>A<span class="sc">}</span><span class="ch">\n</span><span class="ss">'</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'2A = </span><span class="sc">{</span><span class="dv">2</span><span class="op">*</span>A<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -602,12 +564,19 @@ A+2 = [[3 4 5]
  [ 8 10 12]]</code></pre>
 </div>
 </div>
+<p>The second row becomes <code>[8 10 12]</code>. The shape stays the same for both scalar operations.</p>
 </section>
-<section id="the-transpose-of-a-matrix" class="level2">
-<h2 class="anchored" data-anchor-id="the-transpose-of-a-matrix">The Transpose of a Matrix</h2>
-<p>The transpose operation on a matrix turns all rows to columns and all columns to rows.</p>
-<p>In NumPy, we use the syntax <code>A.T</code> to take the transpose of matrix <span class="math inline">A</span>.</p>
-<div id="c9e01d01" class="cell" data-execution_count="9">
+<section id="the-transpose-of-a-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="the-transpose-of-a-matrix">The transpose of a matrix</h3>
+<p>The <strong>transpose</strong> exchanges rows and columns. The first row of <span class="math inline">A</span> becomes the first column of <span class="math inline">A^T</span>.</p>
+<p><span class="math display">
+A^T = \begin{bmatrix}
+1 &amp; 4 \\
+2 &amp; 5 \\
+3 &amp; 6
+\end{bmatrix}
+</span></p>
+<div id="050b4502" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A = </span><span class="sc">{</span>A<span class="sc">}</span><span class="ch">\n</span><span class="ss">'</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A.T = </span><span class="sc">{</span>A<span class="sc">.</span>T<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -620,11 +589,12 @@ A.T = [[1 4]
  [3 6]]</code></pre>
 </div>
 </div>
+<p>The shape changes from <code>(2, 3)</code> to <code>(3, 2)</code>. If we transpose our table of scores, each row now represents an exam. We have exactly the same measurements, organized differently.</p>
 </section>
-<section id="matrix-addition" class="level2">
-<h2 class="anchored" data-anchor-id="matrix-addition">Matrix Addition</h2>
-<p>Matrix addition is defined similarly to vector addition where each paired element is added together. Note that we need a pairing, and so the matrices must be of identical dimensions.</p>
-<div id="443acfd2" class="cell" data-execution_count="10">
+<section id="matrix-addition" class="level3">
+<h3 class="anchored" data-anchor-id="matrix-addition">Matrix addition</h3>
+<p>To add two matrices, we add entries in corresponding positions. The matrices must have the same dimensions for this pairing. What earlier calculation should give the same result as <span class="math inline">A + A</span>?</p>
+<div id="b30e1031" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A = </span><span class="sc">{</span>A<span class="sc">}</span><span class="ch">\n</span><span class="ss">'</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A + A = </span><span class="sc">{</span>A<span class="op">+</span>A<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -636,18 +606,12 @@ A + A = [[ 2  4  6]
  [ 8 10 12]]</code></pre>
 </div>
 </div>
+<p>Each entry is added to itself, so <span class="math inline">A + A = 2A</span>. We can verify this by comparing the two outputs.</p>
 </section>
-<section id="matrix-multiplication" class="level2">
-<h2 class="anchored" data-anchor-id="matrix-multiplication">Matrix Multiplication</h2>
-<p>When it comes to “multiplication” of matrices, we need to define what multiplication means. Without prior knowledge, most people would define matrix multiplication similarly to scalar multiplication. That is, element-wise multiplication.</p>
-<p>This kind of multiplication is the Hadamard product which we have seen with vectors. And this is not generally what people mean when they say matrix multiplication.</p>
-<p>In NumPy, the Hadamard product is computed using the asterisk.</p>
 <section id="the-hadamard-product" class="level3">
-<h3 class="anchored" data-anchor-id="the-hadamard-product">The Hadamard Product</h3>
-<ul>
-<li>It is a very common beginner’s mistake to use the Hadamard product when you instead needed standard matrix multiplication.</li>
-</ul>
-<div id="d1369e67" class="cell" data-execution_count="11">
+<h3 class="anchored" data-anchor-id="the-hadamard-product">The Hadamard product</h3>
+<p>If we multiply entries in corresponding positions, we get the <strong>Hadamard product</strong>. As with the vectors we saw earlier, NumPy uses <code>*</code> for this operation.</p>
+<div id="389fdb51" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>[<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
@@ -659,35 +623,38 @@ A + A = [[ 2  4  6]
  [16 25 36]]</code></pre>
 </div>
 </div>
+<p>Each entry is squared. The result still has two rows and three columns. Keep this example in mind when we look at the dimensions required for matrix multiplication.</p>
+<div class="note-box">
+<p>For NumPy arrays, <code>A * B</code> multiplies element by element and <code>A @ B</code> performs matrix multiplication. Both expressions can run successfully and give different answers. Decide which calculation you want before choosing the operator.</p>
+</div>
 </section>
-<section id="matrix-vector-multiplication" class="level3">
-<h3 class="anchored" data-anchor-id="matrix-vector-multiplication">Matrix-Vector Multiplication</h3>
-<p>Let a matrix <span class="math inline">A</span> be defined by</p>
-<p><span class="math display">A =
-\begin{bmatrix}
-1 &amp; 3 \\
-2 &amp; 1
-\end{bmatrix}</span></p>
-<p>Let a vector <span class="math inline">x</span> be defined by</p>
-<p><span class="math display">x =
-\begin{bmatrix}
-2  \\
-5
-\end{bmatrix}</span></p>
-<p>Then we have</p>
-<p><span class="math display">Ax = 2
-\begin{bmatrix}
-1  \\
-2
-\end{bmatrix}
-+
-5
-\begin{bmatrix}
-3  \\
-1
-\end{bmatrix}</span></p>
-<p>What we have here is just an extension of scalar multiplication and vector addition. We can say that the matrix <span class="math inline">A</span> is just storing column vectors and that the vector <span class="math inline">x</span> tells us how much of each column to combine.</p>
-<div id="4ebb0bee" class="cell" data-execution_count="12">
+</section>
+<section id="matrix-vector-multiplication" class="level2">
+<h2 class="anchored" data-anchor-id="matrix-vector-multiplication">Matrix-vector multiplication</h2>
+<section id="combining-columns" class="level3">
+<h3 class="anchored" data-anchor-id="combining-columns">Combining columns</h3>
+<p>Let’s use a new matrix <span class="math inline">A</span> with two columns and a vector <span class="math inline">x</span> with two entries.</p>
+<p><span class="math display">
+A = \begin{bmatrix}1 &amp; 3 \\ 2 &amp; 1\end{bmatrix},
+\qquad
+x = \begin{bmatrix}2 \\ 5\end{bmatrix}
+</span></p>
+<div class="core-box">
+<p>The product <span class="math inline">Ax</span> is a <strong>linear combination</strong> of the columns of <span class="math inline">A</span>. Each entry of <span class="math inline">x</span> tells us how much of the corresponding column to use. Multiply each column by its weight, then add the resulting vectors.</p>
+</div>
+<p>The first weight is <span class="math inline">2</span> and the second is <span class="math inline">5</span>. We already know how to perform both of the operations we need.</p>
+<p><span class="math display">
+\begin{aligned}
+Ax
+&amp;= 2\begin{bmatrix}1 \\ 2\end{bmatrix}
++ 5\begin{bmatrix}3 \\ 1\end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix}2 \\ 4\end{bmatrix}
++ \begin{bmatrix}15 \\ 5\end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix}17 \\ 9\end{bmatrix}.
+\end{aligned}
+</span></p>
+<p>The first call to <code>print()</code> below uses matrix multiplication. The second selects the columns explicitly and repeats our hand calculation.</p>
+<div id="601cfdda" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>[<span class="dv">1</span>,<span class="dv">3</span>],</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>[<span class="dv">2</span>,<span class="dv">1</span>]</span>
@@ -703,199 +670,244 @@ A + A = [[ 2  4  6]
 [17  9]</code></pre>
 </div>
 </div>
-<p>Why not define multiplication some other way? Matrix multiplication was not invented to multiply tables of numbers. It was invented as a compact way to describe transformations of vectors. The chosen definition turns matrices into machines (or rules) that transform vectors.</p>
-<p>Suppose an object has position <span class="math inline">(x,y)</span> and you want to stretch the <span class="math inline">x</span>-coordinate by <span class="math inline">2</span> while leaving <span class="math inline">y</span> unchanged.</p>
-<p>What you want is a transformation that performs the following</p>
-<p><span class="math display">\begin{bmatrix}
-x  \\
-y
-\end{bmatrix}
-\rightarrow
-\begin{bmatrix}
-2x  \\
-y
-\end{bmatrix}</span></p>
-<p>We can go and write one operation that works for any values inside the vector. All we need to do is put the coefficients into a matrix.</p>
-<p><span class="math display">\begin{bmatrix}
-2 &amp; 0 \\
-0 &amp; 1
-\end{bmatrix}
-\begin{bmatrix}
-x  \\
-y
-\end{bmatrix}
+<p>In general, if we call the two columns <span class="math inline">c_1</span> and <span class="math inline">c_2</span>, we can write the same rule for any weights <span class="math inline">a</span> and <span class="math inline">b</span>.</p>
+<p><span class="math display">
+A = \begin{bmatrix}c_1 &amp; c_2\end{bmatrix},
+\qquad
+A\begin{bmatrix}a \\ b\end{bmatrix} = ac_1 + bc_2.
+</span></p>
+</section>
+<section id="reading-the-result-one-row-at-a-time" class="level3">
+<h3 class="anchored" data-anchor-id="reading-the-result-one-row-at-a-time">Reading the result one row at a time</h3>
+<p>Where did the <span class="math inline">17</span> come from? We used the first entry of each column. Together those entries form the first row of <span class="math inline">A</span>. The calculation is the <strong>dot product</strong> of that row with <span class="math inline">x</span>.</p>
+<p><span class="math display">
+\begin{aligned}
+\text{First row:}\quad &amp;1(2) + 3(5) = 17, \\
+\text{Second row:}\quad &amp;2(2) + 1(5) = 9.
+\end{aligned}
+</span></p>
+<p>Combining columns gives us the entire output vector. Taking a dot product with one row gives us one entry of that same vector.</p>
+<div class="example-box">
+<p><strong>A weighted average for each student</strong></p>
+<p>Return to the four exams. Suppose they count for 10%, 20%, 30%, and 40% of the grade, respectively. Each exam contributes a weighted column of scores. To check Alice’s result alone, we can use just her row.</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;82(0.1) + 91(0.2) \\
+&amp;\quad + 77(0.3) + 95(0.4) \\
+&amp;= 87.5
+\end{aligned}
+</span></p>
+<p>We can calculate all three weighted averages at once.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> np.array([[<span class="dv">82</span>, <span class="dv">91</span>, <span class="dv">77</span>, <span class="dv">95</span>],</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">74</span>, <span class="dv">83</span>, <span class="dv">89</span>, <span class="dv">88</span>],</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">90</span>, <span class="dv">97</span>, <span class="dv">92</span>, <span class="dv">99</span>]])</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> np.array([<span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span>])</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(scores <span class="op">@</span> weights)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[87.5 85.9 95.6]</code></pre>
+<p>We supplied one weight per exam and got one result per student. Changing the order of the exam columns would require us to rearrange the weights to match.</p>
+</div>
+</section>
+<section id="transforming-a-vector" class="level3">
+<h3 class="anchored" data-anchor-id="transforming-a-vector">Transforming a vector</h3>
+<p>Suppose we want to stretch a horizontal coordinate by a factor of two while leaving the vertical coordinate alone. We can specify the entire rule with one matrix.</p>
+<p><span class="math display">
+\begin{bmatrix}2 &amp; 0 \\ 0 &amp; 1\end{bmatrix}
+\begin{bmatrix}x \\ y\end{bmatrix}
 =
-\begin{bmatrix}
-2x  \\
-y
-\end{bmatrix}</span></p>
-<p>Using NumPy, we can verify this for chosen values of <span class="math inline">x</span> and <span class="math inline">y</span> .</p>
-<div id="2844e877" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>vec <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>]) <span class="co">#x = 1 and y = 2, so our scaled vector should be (2,2) if successful</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>mat <span class="op">=</span> np.array([[<span class="dv">2</span>,<span class="dv">0</span>],</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">0</span>,<span class="dv">1</span>]])</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(mat<span class="op">@</span>vec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+\begin{bmatrix}2x \\ y\end{bmatrix}
+</span></p>
+<p>The first row tells us how to calculate the new horizontal coordinate. The second tells us how to calculate the new vertical coordinate.</p>
+<div id="7d6ef8fa" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>vec <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>]) <span class="co">#x = 1 and y = 2, so our scaled vector should be (2,2) if successful</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>mat <span class="op">=</span> np.array([[<span class="dv">2</span>,<span class="dv">0</span>],</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">0</span>,<span class="dv">1</span>]])</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(mat<span class="op">@</span>vec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[2 2]</code></pre>
 </div>
 </div>
-<p>Remember that a matrix a rule that we define whose purpose is to transform vectors.</p>
-<p>We will reuse the matrix <span class="math inline">A</span> defined earlier:</p>
-<p><span class="math display">A =
-\begin{bmatrix}
-1 &amp; 3 \\
-2 &amp; 1
-\end{bmatrix}</span></p>
-<p>And we will define vector <span class="math inline">x</span> to be</p>
-<p><span class="math display">x =
-\begin{bmatrix}
-a  \\
-b
-\end{bmatrix}</span></p>
-<p>Let us rewrite <span class="math inline">A</span> using the substitutions</p>
-<p><span class="math display">c_1 =
-\begin{bmatrix}
-1  \\
-2
-\end{bmatrix}
-,\;
-c_2 =
-\begin{bmatrix}
-3  \\
-1
-\end{bmatrix}</span></p>
-<p>So we have</p>
-<p><span class="math display">A =  
-\begin{bmatrix}
-c_1  &amp; c_2
-\end{bmatrix}</span></p>
-<p>Then</p>
-<p><span class="math display">Ax = ac_1 + bc_2</span></p>
-<p>Note that the vector <span class="math inline">x</span> tells us how much of each column to use. This is the meaning of matrix-vector multiplication, the matrix stores vectors and the input vector provides the weights.</p>
-<p>Matrix columns can be viewed as directions or features, the entries of our vector is how much of each feature to use, and the output is the resulting combination.</p>
-<p>This is very useful because many problems are linear combinations or can at least be approximated by linear combinations.</p>
+<div class="practice-box">
+<p><strong>1. Check the stretch by hand</strong></p>
+<p>Use the two rows of <code>mat</code> to verify the output for <code>vec</code>. Which entries of the matrix ensure that changing <span class="math inline">x</span> has no effect on the new vertical coordinate and changing <span class="math inline">y</span> has no effect on the new horizontal coordinate?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p><span class="math display">
+\begin{aligned}
+x' &amp;= 2(1) + 0(2) = 2, \\
+y' &amp;= 0(1) + 1(2) = 2.
+\end{aligned}
+</span></p>
+<p>The result is <span class="math inline">(2,2)</span>. The two zeros off the diagonal prevent either input coordinate from contributing to the other output coordinate.</p>
+</details>
+</div>
 </section>
-<section id="matrix-matrix-multiplication" class="level3">
-<h3 class="anchored" data-anchor-id="matrix-matrix-multiplication">Matrix-Matrix Multiplication</h3>
-<p>If one matrix transforms vectors, what should happen when we apply two transformations in sequence?</p>
-<p>Suppose that the matrix <span class="math inline">B</span> rotates a vector <span class="math inline">x</span> , then matrix <span class="math inline">A</span> stretches it. We would like to have a single matrix that performs both operations at once, that is</p>
-<p><span class="math display">A(Bx) = (AB)x</span></p>
-<p>This requirement determines how matrix multiplication must work. Matrix multiplication is defined so that composing transformations works as expected.</p>
-<p>If matrix <span class="math inline">C</span> has columns <span class="math inline">C = \begin{bmatrix} c_1  &amp; c_2 &amp; c_3 \end{bmatrix}</span> then multiplying <span class="math inline">C</span> by matrix <span class="math inline">D</span> gives us <span class="math inline">DC =\begin{bmatrix}Dc_1  &amp; Dc_2 &amp; Dc_3 \end{bmatrix}</span>.</p>
-<p>We can see that <span class="math inline">D</span> is applied to every column of <span class="math inline">C</span>. Matrix-matrix multiplication ultimately means we transform every column.</p>
-<p>Computing the output of matrix multiplication is usually taught as the “row-column” approach.</p>
-<p>For matrix</p>
-<p><span class="math display">A = \begin{bmatrix} a_{11}  &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix}</span></p>
-<p>and vector</p>
-<p><span class="math display">x = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}</span></p>
-<p>we have</p>
-<p><span class="math display">Ax = x_1 \begin{bmatrix} a_{11} \\ a_{21} \end{bmatrix} + x_2 \begin{bmatrix} a_{12} \\ a_{22} \end{bmatrix} = \begin{bmatrix} x_1a_{11} + x_2a_{12} \\ x_1a_{21} + x_2a_{22} \end{bmatrix}</span></p>
-<p>Note that we are using what amounts to the dot product here.</p>
-<p>For matrix</p>
+</section>
+<section id="matrix-multiplication" class="level2">
+<h2 class="anchored" data-anchor-id="matrix-multiplication">Matrix-matrix multiplication</h2>
+<section id="applying-two-transformations-in-sequence" class="level3">
+<h3 class="anchored" data-anchor-id="applying-two-transformations-in-sequence">Applying two transformations in sequence</h3>
+<p>Suppose <span class="math inline">B</span> rotates a vector and <span class="math inline">A</span> stretches it horizontally. We first calculate <span class="math inline">Bx</span>, then apply <span class="math inline">A</span> to that result. Can we find a single matrix that performs both operations?</p>
+<div class="core-box">
+<p>Matrix multiplication combines transformations so that</p>
 <p><span class="math display">
-B = \begin{bmatrix} 1  &amp; 2 \\ 3 &amp; 4 \end{bmatrix} </span></p>
-<p>and</p>
+A(Bx) = (AB)x.
+</span></p>
+<p>Read the transformations from right to left. In <span class="math inline">ABx</span>, the matrix <span class="math inline">B</span> acts on <span class="math inline">x</span> first.</p>
+</div>
+<p>If we know how to multiply a matrix by one vector, we already know how to multiply it by a collection of column vectors. For example, if <span class="math inline">C</span> has three columns, then</p>
 <p><span class="math display">
-C = \begin{bmatrix} 5  &amp; 6 \\ 7 &amp; 8 \end{bmatrix} </span></p>
-<p><span class="math display">BC =
-\begin{bmatrix}
-\begin{bmatrix} 1 &amp; 2 \end{bmatrix} \begin{bmatrix} 5 \\ 7 \end{bmatrix} &amp; \begin{bmatrix} 1 &amp; 2 \end{bmatrix} \begin{bmatrix} 6 \\ 8 \end{bmatrix}
-\\
-\begin{bmatrix} 3 &amp; 4 \end{bmatrix} \begin{bmatrix} 5 \\ 7 \end{bmatrix} &amp; \begin{bmatrix} 3 &amp; 4 \end{bmatrix} \begin{bmatrix} 6 \\ 8 \end{bmatrix}
-\end{bmatrix}
-=
-\begin{bmatrix} 1 \times 5 + 2 \times 7 &amp; 3 \times 5 + 4 \times 7 \\ 1 \times 6 + 2 \times 8 &amp; 3 \times 6 + 4 \times 8 \end{bmatrix}
-=
-\begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}</span></p>
-<div class="practice-box">
-<p>Confirm that for matrices <span class="math inline">B</span> and <span class="math inline">C</span> above that <span class="math inline">BC \neq CB</span>.</p>
-</div>
-<div class="practice-box">
-<p>Confirm by hand that the result of the matrix vector product in the Python example in the matrix-vector product subsection is in fact just the <span class="math inline">x</span> value scaled by <span class="math inline">2</span>.</p>
-</div>
+\begin{aligned}
+C &amp;= \begin{bmatrix}c_1 &amp; c_2 &amp; c_3\end{bmatrix}, \\
+DC &amp;= \begin{bmatrix}Dc_1 &amp; Dc_2 &amp; Dc_3\end{bmatrix}.
+\end{aligned}
+</span></p>
+<p>Each column of the product is the result of applying <span class="math inline">D</span> to one column of <span class="math inline">C</span>.</p>
 </section>
 <section id="dimension-rules" class="level3">
-<h3 class="anchored" data-anchor-id="dimension-rules">Dimension Rules</h3>
-<p>Matrix multiplication is not defined for any two arbitrary sized matrices.</p>
-<p>An <span class="math inline">n \times p</span> matrix takes a <span class="math inline">p</span>-dimensional vector and produces an <span class="math inline">n</span>-dimensional vector. Now, if we have an <span class="math inline">m \times n</span> matix, this takes an <span class="math inline">n</span>-dimensional vector and produces an <span class="math inline">m</span>-dimensional vector.</p>
-<p>If we have two transformations, the output dimension of the first transformation must equal the input dimension of the second transformation. We need to connect compatible transformations to have matrix multiplication defined. Looking at our matrices we have the <span class="math inline">m \times n</span> matrix applied to the <span class="math inline">n \times p</span> matrix. Writing this as <span class="math inline">(m \times n)(n \times p)</span> we can see that the “inner” dimensions are equal here, and this is the requirement when it comes to matrix multiplication. The size of the output will be the “outer dimension” <span class="math inline">(m \times p)</span>.</p>
+<h3 class="anchored" data-anchor-id="dimension-rules">Dimension rules</h3>
+<p>An <span class="math inline">n \times p</span> matrix takes a vector with <span class="math inline">p</span> entries and returns one with <span class="math inline">n</span> entries. If the next matrix has <span class="math inline">m</span> rows, each with <span class="math inline">n</span> entries, it can use that result to produce a vector with <span class="math inline">m</span> entries.</p>
+<p><span class="math display">
+(m \times n)\,(n \times p) \longrightarrow m \times p
+</span></p>
+<p>The <strong>inner dimensions</strong> must agree. The <strong>outer dimensions</strong> give the shape of the product.</p>
+<p>Recall our original <span class="math inline">2 \times 3</span> array. We could calculate <code>A * A</code>, but <code>A @ A</code> would require us to take a dot product of a row with three entries and a column with only two. We could calculate <code>A @ A.T</code> because the transpose has three rows. The result would have shape <code>(2, 2)</code>.</p>
+</section>
+<section id="computing-a-product-by-hand" class="level3">
+<h3 class="anchored" data-anchor-id="computing-a-product-by-hand">Computing a product by hand</h3>
+<p>Consider two new matrices.</p>
+<p><span class="math display">
+B = \begin{bmatrix}1 &amp; 2 \\ 3 &amp; 4\end{bmatrix},
+\qquad
+C = \begin{bmatrix}5 &amp; 6 \\ 7 &amp; 8\end{bmatrix}
+</span></p>
+<p>To find the entry in row <span class="math inline">i</span>, column <span class="math inline">j</span> of <span class="math inline">BC</span>, take the dot product of <strong>row</strong> <span class="math inline">i</span> of <span class="math inline">B</span> with <strong>column</strong> <span class="math inline">j</span> of <span class="math inline">C</span>. For instance, the upper-right entry uses the first row of <span class="math inline">B</span> and the second column of <span class="math inline">C</span>.</p>
+<p><span class="math display">
+\begin{aligned}
+(BC)_{1,1} &amp;= 1(5) + 2(7) = 19, \\
+(BC)_{1,2} &amp;= 1(6) + 2(8) = 22, \\
+(BC)_{2,1} &amp;= 3(5) + 4(7) = 43, \\
+(BC)_{2,2} &amp;= 3(6) + 4(8) = 50.
+\end{aligned}
+</span></p>
+<p>Putting each result in its corresponding position gives us</p>
+<p><span class="math display">
+BC = \begin{bmatrix}19 &amp; 22 \\ 43 &amp; 50\end{bmatrix}.
+</span></p>
+<div class="practice-box">
+<p><strong>2. Does order matter?</strong></p>
+<p>Using the same matrices, confirm that <span class="math inline">BC \ne CB</span>. How many entries do you need to calculate to establish that the two products differ?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The upper-left entry of <span class="math inline">CB</span> is <span class="math inline">5(1) + 6(3) = 23</span>. We already know that the upper-left entry of <span class="math inline">BC</span> is <span class="math inline">19</span>. One unequal pair is enough. The full product is</p>
+<p><span class="math display">
+CB = \begin{bmatrix}23 &amp; 34 \\ 31 &amp; 46\end{bmatrix}.
+</span></p>
+<p>You can check both orders in NumPy.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>]])</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([[<span class="dv">5</span>, <span class="dv">6</span>], [<span class="dv">7</span>, <span class="dv">8</span>]])</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B <span class="op">@</span> C)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C <span class="op">@</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Matrix multiplication is generally <strong>noncommutative</strong>. Even when both products are defined and have the same shape, their entries can differ.</p>
+</details>
+</div>
 </section>
 </section>
 <section id="rotation-matrices" class="level2">
-<h2 class="anchored" data-anchor-id="rotation-matrices">Rotation Matrices</h2>
-<p>A rotation matrix turns every vector by the same angle. To keep things simple, we will restrict ourselves to 2 dimensions.</p>
-<p>The following matrix can rotate every point in our 2D space:</p>
-<p><span class="math display">\begin{bmatrix} \cos(\theta) &amp; -sin(\theta) \\ \sin(\theta) &amp; \cos(\theta) \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix}</span></p>
-<p>The simplicity of representing this transformation is one reason why graphics libraries use matrices everywhere.</p>
-<div id="ccdbd859" class="cell" data-execution_count="14">
+<h2 class="anchored" data-anchor-id="rotation-matrices">Rotation matrices</h2>
+<section id="rotating-a-vector-in-the-plane" class="level3">
+<h3 class="anchored" data-anchor-id="rotating-a-vector-in-the-plane">Rotating a vector in the plane</h3>
+<p>A rotation about the origin changes the direction of a nonzero vector while preserving its length. In the usual coordinate system, a positive angle <span class="math inline">\theta</span> gives a counterclockwise rotation.</p>
+<p><span class="math display">
+R(\theta) =
+\begin{bmatrix}
+\cos\theta &amp; -\sin\theta \\
+\sin\theta &amp; \cos\theta
+\end{bmatrix}
+</span></p>
+<p>For a quarter turn, <span class="math inline">\theta = \pi/2</span> radians. Substituting the sine and cosine values gives us a simple rule.</p>
+<p><span class="math display">
+\begin{bmatrix}0 &amp; -1 \\ 1 &amp; 0\end{bmatrix}
+\begin{bmatrix}x \\ y\end{bmatrix}
+=
+\begin{bmatrix}-y \\ x\end{bmatrix}
+</span></p>
+<p>Starting at <span class="math inline">(1,2)</span>, we expect to end at <span class="math inline">(-2,1)</span>. The function below constructs the matrix for the requested angle and applies it to our vector.</p>
+<div id="860d1b80" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Show Python plotting code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rotate(theta,vector):</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  rotation_matrix <span class="op">=</span> np.array([</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>                    [np.cos(theta), <span class="op">-</span><span class="dv">1</span><span class="op">*</span>np.sin(theta)],</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>                    [np.sin(theta), np.cos(theta)]</span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>                    ])</span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> rotation_matrix <span class="op">@</span> vector</span>
-<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>vector <span class="op">=</span> [<span class="dv">1</span>,<span class="dv">2</span>]</span>
-<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.pi <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rotate(theta,vector))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rotate(theta,vector):</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  rotation_matrix <span class="op">=</span> np.array([</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>                    [np.cos(theta), <span class="op">-</span><span class="dv">1</span><span class="op">*</span>np.sin(theta)],</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>                    [np.sin(theta), np.cos(theta)]</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>                    ])</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> rotation_matrix <span class="op">@</span> vector</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>vector <span class="op">=</span> [<span class="dv">1</span>,<span class="dv">2</span>]</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.pi <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rotate(theta,vector))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[-2.  1.]</code></pre>
 </div>
 </div>
-<p>We can visualize the initial vector and its transformed version to confirm that our rotation matrix is working correctly.</p>
-<div id="cede25de" class="cell" data-execution_count="15">
+</section>
+<section id="reading-the-figures" class="level3">
+<h3 class="anchored" data-anchor-id="reading-the-figures">Reading the figures</h3>
+<p>Start with the original vector. The dashed segments show how to reach its tip by moving one unit to the right and two units up.</p>
+<div id="f9d13fa8" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Show Python plotting code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> setup_axes(ax, lim<span class="op">=</span><span class="dv">3</span>):</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Create a consistent coordinate system."""</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="op">-</span>lim, lim)</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="op">-</span>lim, lim)</span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    ax.set_aspect(<span class="st">'equal'</span>)</span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Draw coordinate axes</span></span>
-<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>    ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>    ax.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
-<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"y"</span>)</span>
-<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>])</span>
-<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
-<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a>setup_axes(ax)</span>
-<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Vector</span></span>
-<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,v[<span class="dv">0</span>],v[<span class="dv">1</span>],</span>
-<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>          scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>          scale<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Components</span></span>
-<span id="cb29-32"><a href="#cb29-32" aria-hidden="true" tabindex="-1"></a>ax.plot([<span class="dv">0</span>,v[<span class="dv">0</span>]],[<span class="dv">0</span>,<span class="dv">0</span>],<span class="st">'--'</span>)</span>
-<span id="cb29-33"><a href="#cb29-33" aria-hidden="true" tabindex="-1"></a>ax.plot([v[<span class="dv">0</span>],v[<span class="dv">0</span>]],[<span class="dv">0</span>,v[<span class="dv">1</span>]],<span class="st">'--'</span>)</span>
-<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-35"><a href="#cb29-35" aria-hidden="true" tabindex="-1"></a>ax.text(v[<span class="dv">0</span>]<span class="op">+</span><span class="fl">0.1</span>,v[<span class="dv">1</span>]<span class="op">+</span><span class="fl">0.1</span>,<span class="st">"v = (1,2)"</span>)</span>
-<span id="cb29-36"><a href="#cb29-36" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> setup_axes(ax, lim<span class="op">=</span><span class="dv">3</span>):</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Create a consistent coordinate system."""</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="op">-</span>lim, lim)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="op">-</span>lim, lim)</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    ax.set_aspect(<span class="st">'equal'</span>)</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Draw coordinate axes</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>    ax.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"y"</span>)</span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>])</span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
+<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a>setup_axes(ax)</span>
+<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Vector</span></span>
+<span id="cb32-26"><a href="#cb32-26" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,v[<span class="dv">0</span>],v[<span class="dv">1</span>],</span>
+<span id="cb32-27"><a href="#cb32-27" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb32-28"><a href="#cb32-28" aria-hidden="true" tabindex="-1"></a>          scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb32-29"><a href="#cb32-29" aria-hidden="true" tabindex="-1"></a>          scale<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb32-30"><a href="#cb32-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-31"><a href="#cb32-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Components</span></span>
+<span id="cb32-32"><a href="#cb32-32" aria-hidden="true" tabindex="-1"></a>ax.plot([<span class="dv">0</span>,v[<span class="dv">0</span>]],[<span class="dv">0</span>,<span class="dv">0</span>],<span class="st">'--'</span>)</span>
+<span id="cb32-33"><a href="#cb32-33" aria-hidden="true" tabindex="-1"></a>ax.plot([v[<span class="dv">0</span>],v[<span class="dv">0</span>]],[<span class="dv">0</span>,v[<span class="dv">1</span>]],<span class="st">'--'</span>)</span>
+<span id="cb32-34"><a href="#cb32-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-35"><a href="#cb32-35" aria-hidden="true" tabindex="-1"></a>ax.text(v[<span class="dv">0</span>]<span class="op">+</span><span class="fl">0.1</span>,v[<span class="dv">1</span>]<span class="op">+</span><span class="fl">0.1</span>,<span class="st">"v = (1,2)"</span>)</span>
+<span id="cb32-36"><a href="#cb32-36" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -905,42 +917,43 @@ C = \begin{bmatrix} 5  &amp; 6 \\ 7 &amp; 8 \end{bmatrix} </span></p>
 </div>
 </div>
 </div>
-<div id="3c0a248f" class="cell" data-execution_count="16">
+<p>Now compare the original vector in blue with the rotated vector in red. A quarter turn sends the horizontal component upward and the vertical component to the left.</p>
+<div id="8d6eae83" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Show Python plotting code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>setup_axes(ax)</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>])</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>angles <span class="op">=</span> np.linspace(<span class="dv">0</span>,np.pi<span class="op">/</span><span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> theta <span class="kw">in</span> angles:</span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>    R <span class="op">=</span> np.array([</span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>        [np.cos(theta),<span class="op">-</span>np.sin(theta)],</span>
-<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>        [np.sin(theta), np.cos(theta)]</span>
-<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>    ])</span>
-<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>    vr <span class="op">=</span> R <span class="op">@</span> v</span>
-<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> theta <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>        color <span class="op">=</span> <span class="st">'blue'</span></span>
-<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>        color <span class="op">=</span> <span class="st">'red'</span></span>
-<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>    ax.quiver(</span>
-<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span>,<span class="dv">0</span>,</span>
-<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>        vr[<span class="dv">0</span>],vr[<span class="dv">1</span>],</span>
-<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a>        angles<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>        scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a>        scale<span class="op">=</span><span class="dv">1</span>,</span>
-<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a>        alpha<span class="op">=</span><span class="fl">0.7</span>,</span>
-<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>color</span>
-<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>    )    </span>
-<span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>setup_axes(ax)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>])</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>angles <span class="op">=</span> np.linspace(<span class="dv">0</span>,np.pi<span class="op">/</span><span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> theta <span class="kw">in</span> angles:</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>    R <span class="op">=</span> np.array([</span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>        [np.cos(theta),<span class="op">-</span>np.sin(theta)],</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>        [np.sin(theta), np.cos(theta)]</span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>    ])</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>    vr <span class="op">=</span> R <span class="op">@</span> v</span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> theta <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a>        color <span class="op">=</span> <span class="st">'blue'</span></span>
+<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb33-23"><a href="#cb33-23" aria-hidden="true" tabindex="-1"></a>        color <span class="op">=</span> <span class="st">'red'</span></span>
+<span id="cb33-24"><a href="#cb33-24" aria-hidden="true" tabindex="-1"></a>    ax.quiver(</span>
+<span id="cb33-25"><a href="#cb33-25" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span>,<span class="dv">0</span>,</span>
+<span id="cb33-26"><a href="#cb33-26" aria-hidden="true" tabindex="-1"></a>        vr[<span class="dv">0</span>],vr[<span class="dv">1</span>],</span>
+<span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a>        angles<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a>        scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a>        scale<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb33-30"><a href="#cb33-30" aria-hidden="true" tabindex="-1"></a>        alpha<span class="op">=</span><span class="fl">0.7</span>,</span>
+<span id="cb33-31"><a href="#cb33-31" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>color</span>
+<span id="cb33-32"><a href="#cb33-32" aria-hidden="true" tabindex="-1"></a>    )    </span>
+<span id="cb33-33"><a href="#cb33-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -950,44 +963,51 @@ C = \begin{bmatrix} 5  &amp; 6 \\ 7 &amp; 8 \end{bmatrix} </span></p>
 </div>
 </div>
 </div>
+<p>We can check the length independently of the figure. The original vector has length <span class="math inline">\sqrt{1^2 + 2^2} = \sqrt{5}</span>. The rotated vector has length <span class="math inline">\sqrt{(-2)^2 + 1^2} = \sqrt{5}</span> as well.</p>
+</section>
 <section id="basis-vectors" class="level3">
-<h3 class="anchored" data-anchor-id="basis-vectors">Basis Vectors</h3>
-<p>We know we can decompose vectors into a representation based off of their constituent directions. For example, in 2D space we can use the <span class="math inline">x</span> and <span class="math inline">y</span> axes to fully describe any vector that lives in that space, that is, every vector in our space can be built from a linear combination of these directions. We then talk of the <span class="math inline">x</span> and <span class="math inline">y</span> components of the vector.</p>
-<p>These building-block vectors are called <strong>basis vectors</strong>.</p>
-<div id="889b3a97" class="cell" data-execution_count="17">
+<h3 class="anchored" data-anchor-id="basis-vectors">Basis vectors</h3>
+<p>The two unit vectors along the coordinate axes form the <strong>standard basis</strong> for the plane. We can write every vector in the plane in exactly one way as a linear combination of these two vectors.</p>
+<p><span class="math display">
+e_1 = \begin{bmatrix}1 \\ 0\end{bmatrix},
+\qquad
+e_2 = \begin{bmatrix}0 \\ 1\end{bmatrix}
+</span></p>
+<p>In the figure, look for the two short arrows along the axes. Our original vector is <span class="math inline">v = e_1 + 2e_2</span>.</p>
+<div id="a333b7c9" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Show Python plotting code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>setup_axes(ax)</span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>e1 <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">0</span>])</span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>e2 <span class="op">=</span> np.array([<span class="dv">0</span>,<span class="dv">1</span>])</span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">*</span>e1,</span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>          scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>          scale<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">*</span>e2,</span>
-<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>          scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a>          scale<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>])</span>
-<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">*</span>v,</span>
-<span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb31-24"><a href="#cb31-24" aria-hidden="true" tabindex="-1"></a>          scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb31-25"><a href="#cb31-25" aria-hidden="true" tabindex="-1"></a>          scale<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb31-26"><a href="#cb31-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-27"><a href="#cb31-27" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">1.05</span>,<span class="op">-</span><span class="fl">0.15</span>,<span class="st">"e₁"</span>)</span>
-<span id="cb31-28"><a href="#cb31-28" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="op">-</span><span class="fl">0.2</span>,<span class="fl">1.1</span>,<span class="st">"e₂"</span>)</span>
-<span id="cb31-29"><a href="#cb31-29" aria-hidden="true" tabindex="-1"></a>ax.text(v[<span class="dv">0</span>]<span class="op">+</span><span class="fl">0.1</span>,v[<span class="dv">1</span>],<span class="st">"v"</span>)</span>
-<span id="cb31-30"><a href="#cb31-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-31"><a href="#cb31-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>setup_axes(ax)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>e1 <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">0</span>])</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>e2 <span class="op">=</span> np.array([<span class="dv">0</span>,<span class="dv">1</span>])</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">*</span>e1,</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>          scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>          scale<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">*</span>e2,</span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>          scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>          scale<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>])</span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">*</span>v,</span>
+<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a>          scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a>          scale<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-27"><a href="#cb34-27" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">1.05</span>,<span class="op">-</span><span class="fl">0.15</span>,<span class="st">"e₁"</span>)</span>
+<span id="cb34-28"><a href="#cb34-28" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="op">-</span><span class="fl">0.2</span>,<span class="fl">1.1</span>,<span class="st">"e₂"</span>)</span>
+<span id="cb34-29"><a href="#cb34-29" aria-hidden="true" tabindex="-1"></a>ax.text(v[<span class="dv">0</span>]<span class="op">+</span><span class="fl">0.1</span>,v[<span class="dv">1</span>],<span class="st">"v"</span>)</span>
+<span id="cb34-30"><a href="#cb34-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-31"><a href="#cb34-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -997,41 +1017,103 @@ C = \begin{bmatrix} 5  &amp; 6 \\ 7 &amp; 8 \end{bmatrix} </span></p>
 </div>
 </div>
 </div>
-<p>The vector <span class="math inline">v</span> in the plot can be viewed as <span class="math inline">1e_1 + 2e_2</span>.</p>
+<p>Why are these two vectors useful? Multiplying a matrix by <span class="math inline">e_1</span> selects its first column. Multiplying by <span class="math inline">e_2</span> selects its second. The columns of a two-dimensional rotation matrix therefore tell us where the two basis vectors go.</p>
+<p>For a quarter turn, <span class="math inline">e_1</span> goes to <span class="math inline">(0,1)</span> and <span class="math inline">e_2</span> goes to <span class="math inline">(-1,0)</span>. Combining one copy of the first result with two copies of the second gives us <span class="math inline">(-2,1)</span> again.</p>
 </section>
 <section id="floating-point-approximations" class="level3">
-<h3 class="anchored" data-anchor-id="floating-point-approximations">Floating Point Approximations</h3>
-<p>Suppose we use our rotation matrix on the vector <span class="math inline">[1,0]</span> where we rotate by <span class="math inline">\frac{\pi}{2}</span>.</p>
-<p>We would expect our output to be exactly <span class="math inline">[0,1]</span> but sometimes we may see a slightly different answer.</p>
-<div id="59330d71" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>vector <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">0</span>])</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.pi<span class="op">/</span><span class="dv">2</span></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> np.array([</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>[np.cos(theta), <span class="op">-</span>np.sin(theta)],</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>[np.sin(theta), np.cos(theta)]</span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>])</span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(R <span class="op">@</span> vector)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="floating-point-approximations">Floating-point approximations</h3>
+<p>Let’s rotate just <span class="math inline">e_1</span> through a quarter turn. We expect <span class="math inline">(0,1)</span>. Look closely at the first coordinate in the output.</p>
+<div id="930ddbab" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>vector <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">0</span>])</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.pi<span class="op">/</span><span class="dv">2</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> np.array([</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>[np.cos(theta), <span class="op">-</span>np.sin(theta)],</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>[np.sin(theta), np.cos(theta)]</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(R <span class="op">@</span> vector)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[6.123234e-17 1.000000e+00]</code></pre>
 </div>
 </div>
-<p>Because computers cannot store most real numbers exactly, they need to approximate them. This leads to small errors in the result. But, if we know that this is possible, we can work to control it.</p>
-<p>For this example, we can clean up our answer using the <code>round()</code> method in NumPy.</p>
-<ul>
-<li><code>np.round()</code> takes in a NumPy array and an integer that controls the number of digits (the precision).</li>
-</ul>
-<div id="f3057103" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(R <span class="op">@</span> vector, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="note-box">
+<p>The first coordinate is about <span class="math inline">6.12 \times 10^{-17}</span>. NumPy uses a floating-point approximation to <span class="math inline">\pi/2</span>, so the computed cosine can differ slightly from zero. The mathematical result is still exactly zero.</p>
+</div>
+<p>For display, we can round the coordinates to ten decimal places.</p>
+<div id="b7e36535" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(R <span class="op">@</span> vector, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[0. 1.]</code></pre>
 </div>
 </div>
-<p>Here, we set the precision to 10 digits, which are all zeroes and so our rounded result is zero.</p>
-
-
+<p>Rounding makes the expected result easier to read. If we’re going to use the vector in another calculation, we can keep the original values and round only when we display them.</p>
 </section>
+</section>
+<section id="numpy-quick-reference" class="level2">
+<h2 class="anchored" data-anchor-id="numpy-quick-reference">NumPy quick reference</h2>
+<div class="reference-box">
+<p>Assume <code>A</code> has shape <code>(m, n)</code>, <code>B</code> has shape <code>(m, n)</code>, <code>C</code> has shape <code>(n, p)</code>, <code>x</code> has shape <code>(n,)</code>, and <code>s</code> is a scalar.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Calculation</th>
+<th>NumPy</th>
+<th>Result shape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Select row <code>i</code></td>
+<td><code>A[i, :]</code></td>
+<td><code>(n,)</code></td>
+</tr>
+<tr class="even">
+<td>Select column <code>j</code></td>
+<td><code>A[:, j]</code></td>
+<td><code>(m,)</code></td>
+</tr>
+<tr class="odd">
+<td>Add a scalar</td>
+<td><code>A + s</code></td>
+<td><code>(m, n)</code></td>
+</tr>
+<tr class="even">
+<td>Scale all entries</td>
+<td><code>s * A</code></td>
+<td><code>(m, n)</code></td>
+</tr>
+<tr class="odd">
+<td>Transpose</td>
+<td><code>A.T</code></td>
+<td><code>(n, m)</code></td>
+</tr>
+<tr class="even">
+<td>Add matrices</td>
+<td><code>A + B</code></td>
+<td><code>(m, n)</code></td>
+</tr>
+<tr class="odd">
+<td>Hadamard product</td>
+<td><code>A * B</code></td>
+<td><code>(m, n)</code></td>
+</tr>
+<tr class="even">
+<td>Matrix-vector product</td>
+<td><code>A @ x</code></td>
+<td><code>(m,)</code></td>
+</tr>
+<tr class="odd">
+<td>Matrix-matrix product</td>
+<td><code>A @ C</code></td>
+<td><code>(m, p)</code></td>
+</tr>
+</tbody>
+</table>
+<p>A one-dimensional array with <code>n</code> entries has shape <code>(n,)</code>. If we instead supply an explicit column with shape <code>(n, 1)</code>, the product <code>A @ x</code> has shape <code>(m, 1)</code>.</p>
+</div>
+
+
 </section>
 
 </main> <!-- /main -->
