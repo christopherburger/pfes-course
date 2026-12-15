@@ -1,55 +1,54 @@
 ---
 title: "2: Variables, Arithmetic and Basic I/O"
 format: html
+toc-depth: 2
 ---
 
-# Variables
+Suppose we time a cart as it travels along a track. To calculate its average speed, we need the distance it traveled and the elapsed time. If we repeat the experiment, those measurements will change. How can we write the calculation once and use it for each trial?
 
-A **variable** is a name that represents a value stored in memory. Variables are used to access and manipulate data stored in these memory locations.
+We will start by giving values names. Then we'll see how to read measurements from the keyboard, use them in a calculation, and display the result.
 
-## Assignment
+## Variables and assignment {#variables}
 
-An **assignment** is the process that is used to create a variable and make it reference data (or reference different data if the variable already exists).
+A **variable** is a name we use to refer to an object. Giving a measurement a name lets us refer to it throughout a program.
 
-The general format of an assignment statement is:
+### Assignment
 
 ::: core-box
-The general format for assignment is:
+In an **assignment**, Python evaluates the expression on the right of `=` first. It then makes the name on the left refer to the result.
 
-```         
+``` text
 variable_name = expression
 ```
 :::
 
-For example:
+For example, suppose we measure the mass of the cart in grams.
 
 ```{python}
 mass = 50
 ```
 
-This sets the variable *`mass`* to the value *`50`*.
+The name `mass` now refers to the integer `50`. Python has no way to tell from this statement that we measured mass in grams. If the units might be unclear, we could use the name `mass_g`.
 
-Be careful not to confuse the assignment operator `=` with the equals sign. In Python, this symbol is used for assignment. When we reach conditional statements in the future, we will see that the equality operator (which asks the questions are two objects equal) is the double equals sign `==`.
+The order of evaluation explains why the following statement makes sense in Python.
 
-Note that in our examples, the variable receiving the value is always on the left side. This is a general rule in Python, the variable that takes on the value must be on the left.
-
-We also can only use a variable if there is a value actually assigned to it.
-
-```         
-number = 
+``` python
+mass = mass + 5
 ```
 
-The code above here is broken, as the variable named *number* is not assigned to anything. This will cause a syntax error.
+If `mass` was `50`, Python evaluates `50 + 5` and then assigns `55` to `mass`. The two sides of the statement certainly aren't equal! We'll use `==` later when we want to *test* for equality.
 
-### Multiple Assignment
+We have to assign a value to `mass` before we can use it on the right. We also need a complete expression on the right. Writing `number =` by itself produces a syntax error.
 
-You can also assign values to multiple variables in a single statement. This is known as multiple assignment.
+### Multiple assignment
 
-The following code blocks are functionally equivalent:
+We can assign several values in a single statement. Read the names and values in corresponding order.
 
 ```{python}
 x, y, z = 0, 1, 2
 ```
+
+For this example, we get the same result with three separate statements.
 
 ```{python}
 x = 0
@@ -57,27 +56,39 @@ y = 1
 z = 2
 ```
 
-## Data Types
+### Variable naming rules
 
-The purpose of data types is to categorize the value located in memory.
+For the names we'll use in this course, start with a letter or an underscore. After that, we can use letters, digits, and underscores. Spaces and Python keywords are off limits.
 
-The major types in Python are:
+| Name         | Can we use it?                               |
+|--------------|----------------------------------------------|
+| `trial_2`    | Yes. A digit can follow the first character. |
+| `2nd_trial`  | No. The first character is a digit.          |
+| `trial time` | No. Use `trial_time` instead.                |
+| `class`      | No. Python reserves this keyword.            |
 
-- `int` for integer
+Names are case sensitive. Python treats `mass` and `Mass` as two different names. Short names like `i` and `j` are common in some calculations. When in doubt, choose a name that will still make sense when you return to your code next week.
 
-- `float` for a real number
+## Data types and conversion {#data-types}
 
-- `str` for sequences of characters called strings
+What should `2 + 3` produce? Now consider `"2" + "3"`. The quotation marks change what we're asking Python to do.
 
-  - These can be any kind of symbol from letters to numbers to punctuation and more
+::: core-box
+An object's **data type** determines which operations we can perform and what they mean. With numbers, `+` performs addition. With two strings, it joins them in order, an operation called **concatenation**.
 
-- `bool` for Boolean values (`True` or `False`)
+The first expression gives us `5`. The second gives us `"23"`.
+:::
 
-Some operations behave differently depending on the data type (or may not even be defined at all). For example, the `+` operator performs standard addition when used on integers and floats but instead performs concatenation when used with two strings.
+| Type | What it represents | Examples |
+|------------------------|------------------------|------------------------|
+| `int` | An integer | `50`, `-3` |
+| `float` | A floating-point approximation to a real number | `3.14`, `2.0` |
+| `str` | A sequence of characters, including digits and punctuation | `"50"`, `"Trial 2!"` |
+| `bool` | A Boolean value | `True`, `False` |
 
-## Copying by Value and Copying by Reference
+### What happens when we reassign a name? {#copying-by-value-and-copying-by-reference}
 
-This example demonstrates the idea of copying by value.
+Before reading the output, decide whether you expect `y` to be `7` or `10`.
 
 ```{python}
 x = 7
@@ -86,130 +97,85 @@ x = 10
 print(y)
 ```
 
-- `y` gets the value of `x` at the time of assignment
-- Changing `x` later does not change `y`
-- `y` still prints 7
+| After this statement | `x` refers to | `y` refers to     |
+|----------------------|---------------|-------------------|
+| `x = 7`              | `7`           | No assignment yet |
+| `y = x`              | `7`           | `7`               |
+| `x = 10`             | `10`          | `7`               |
 
-For simple data types (numbers, strings, Booleans), assignment behaves like copying a value.
+At the second step, both names refer to the same integer. The last assignment changes which object `x` refers to. It leaves `y` alone, so we see `7`.
 
-With more complex data types (like lists which will be introduced soon), variables behave differently.
+::: note-box
+Assignment doesn't automatically make a separate copy of an object. Integers, floats, strings, and Booleans are **immutable**, meaning we cannot change the object itself. In the next lecture we'll see how two names can refer to the same list and how changing that list affects what we see through either name.
+:::
 
-The assignment shares access to the same data. The variable names point to a location that holds a single instance of the data. If you change the data through one variable, it will be reflected to all the other variables that point at the same underlying data.
+### Reassigning a name to a different type {#reassigning-variables-to-a-different-type}
 
-- For simple types (`int`, `float`, `str`, `bool`) assignment copies the value.
+Python lets us assign `mass = "50"` even if `mass` previously referred to an integer. The assignment succeeds. The problem arises later if we try to evaluate `mass + 5`. Python can't add a string and an integer, so it raises a `TypeError`.
 
-- For complex types (lists and many others which will be seen in the future) assignment shares access to the same data.
+Python manages memory for us. We generally don't need to delete old values when we're finished using them.
 
-## Variable Naming Rules
+### Casting
 
-Python has a set of rules for naming variables. Most of these if ignored will result in a syntax error.
+**Casting** converts a value from one type to another. For instance, `int("50")` gives us an integer we can use in our calculation.
 
-- Variable name cannot be a Python keyword
-- Variable name cannot contain spaces
-- First character must be a letter or an underscore
-- After first character may use letters, digits, or underscores
-- Variable names are case sensitive
+::: reference-box
+| Function  | Expression      | Result  |
+|-----------|-----------------|---------|
+| `int()`   | `int(3.8)`      | `3`     |
+| `int()`   | `int("4")`      | `4`     |
+| `float()` | `float(3)`      | `3.0`   |
+| `float()` | `float("3.14")` | `3.14`  |
+| `str()`   | `str(100)`      | `"100"` |
+| `bool()`  | `bool(1)`       | `True`  |
+| `bool()`  | `bool("")`      | `False` |
 
-In general, a variable's name should reflect its use. This makes finding and fixing problems in your code much easier. Note that it is common for certain variables to have very simple names (`i`, `j`, `k`, etc.) when they are used for certain common operations. When starting out, you may want to use a more descriptive name to help your understanding.
+For a floating-point input, `int()` truncates toward zero. For example, `int(-3.8)` gives `-3`.
+:::
 
-## Reassigning Variables to a Different Type
+Why does `int(98.6)` work while `int("98.6")` fails? In the first case we already have a number. In the second, `int()` expects text representing an integer. Both `int("98.6")` and `int("apple")` raise a `ValueError`. To preserve the fractional part of the measurement, use `float("98.6")`.
 
-We know that variables can reference different values while program is running. This is another way of saying we can reassign variables.
+### Avoiding magic numbers
 
-Howver, Python does not check to see if your variable’s type is valid for what you are trying to do (this differs from some other programming languages). If you reassign a variable to a different type, you could break code that was previously working.
+What does the following statement calculate?
 
-Also, in Python, you do not need to worry about deleting variables after they have been used (like some other programming languages). Values that are no longer referenced by variables are automatically removed by Python’s garbage collector.
-
-## Casting
-
-Casting is the process of converting on type of data to another. In Python this is accomplished by a set of functions that is built directly into the language.
-
-| Function | Description | Example | Output |
-|------------------|-------------------|------------------|------------------|
-| int() | Converts to an integer. Truncates floats towards zero. | int(3.8)<br>int("4") | 3<br>4 |
-| float() | Converts to a floating-point number. | float(3)<br>float("3.14") | 3<br>3.14 |
-| str() | Converts almost any object into its string representation. | str(100) | "100" |
-| bool() | Converts to a boolean (True or False). | bool(1)<br>bool("") | True<br>False |
-
-There are certain restrictions on casting in Python that will cause a runtime error if ignored.
-
-- Non-Numeric Strings to Numeric Types
-
-  - Attempting to cast a string that does not look like a number will raise a ValueError.
-
-    - `int("apple")`
-
-- Casting Float-like Strings to Integers
-
-  - Python cannot directly cast a string containing a decimal point straight into an integer.
-
-    - `score = int("98.6")`
-
-## Avoiding Magic Numbers
-
-A **magic number** is an unexplained numeric value that appears in a program's code.
-
-For example:
-
-```         
+``` python
 amount = balance * 0.065
 ```
 
-The value *`0.065`* is not specified as to what it actually is. It could be an interest rate, or a fee percentage, or many other possible things. Only the person who wrote the code knows for sure (assuming they remember).
+We know we're taking 6.5% of a balance. Is that interest, a fee, or something else? An unexplained value like `0.065` is often called a **magic number**.
 
-If a magic number is used in many places in a program it can take substantial effort to find and change the number in each location. You take the risk of making a mistake each type you type the magic number the program's code. This can be the source of difficult to find and frustrating errors.
-
-### Named Constants
-
-Rather than using magic numbers, you should used a variable whose purpose is to represent the value. This variable is not intended to be changed during the program and so is called a *constant*. In practice, Python will allow you to change the value, so it is important to remember that this variable is supposed to be static. The common convention in Python is to use all caps to indicate a constant variable.
+Suppose the amount is interest and the rate has changed to 5.1%. We can give the rate a name and specify it in one place.
 
 ```{python}
 INTEREST_RATE = 0.051
 ```
 
-## The None Type
+``` python
+amount = balance * INTEREST_RATE
+```
 
-`None` is a special Python value that represents no value assigned yet. Note that `None` is a value (not an error). Its data type is a unique `NoneType`.
+We call a value we intend to keep fixed during the calculation a **constant**. By convention we use capital letters for its name. Python will still allow us to reassign it. If the rate changes again, we know exactly where to make the change.
 
-`None` is used as a placeholder when a value is unknown or not available.
+### Missing values and `None` {#the-none-type}
 
-`None` is not the same as:
+Suppose we haven't started the timer. Recording a time of zero would suggest we had a measurement. Instead, we can write
 
-- `0` (a number)
+``` python
+elapsed_time = None
+```
 
-- `""` (an empty string)
+`None` is a value of type `NoneType`. We can use it as a placeholder for a missing measurement or a result we haven't calculated yet. It is distinct from `0`, the empty string `""`, and `False`. The name now exists, but we still need a numeric value before we can divide by the elapsed time.
 
-- `False` (a Boolean)
+## Input, processing and output {#input-processing-and-output}
 
-We use `None` to:
+For our cart experiment, the **input** consists of two measurements. We **process** them by dividing distance by elapsed time. The **output** is the average speed. We'll start with output so we can inspect each step as we go.
 
-- Initialize a variable before it has a real value
+### Displaying values with `print()` {#the-print-function}
 
-- Represent missing or unknown information
+We first used `print()` in *Hello World*. It's also useful for debugging. Displaying a variable before and after a calculation lets us check where a result first differs from what we expected.
 
-- Indicate that a result has not been computed yet
-
-Rule to remember: Do not perform math or string operations on `None`. Any of these operations causes an error.
-
-# Input, Processing and Output
-
-Typically, a computer performs a three-step process:
-
-- Receive input
-  - Input: any data that the program receives while it is running
-- Perform some process on the input
-  - Example: mathematical calculation
-- Produce output
-
-## The `print` Function
-
-We have already seen the `print` function in the *Hello World* example. The `print` function will be one of the most commonly used functions throughout this course. It is extremely useful when trying to debug code, as you can see the contents of variables as your program progresses through its instructions.
-
-### Program Execution Order
-
-In general, statements execute in the order that they appear. Specifically, the go from top (first) to bottom (last). In the future we will see ways of repeating or skipping sections of code.
-
-The output of the following example is '`one`' then '`two`' then '`three`'.
+Python normally executes statements from top to bottom. Later we'll see ways to repeat or skip statements.
 
 ```{python}
 print('one')
@@ -217,23 +183,17 @@ print('two')
 print('three')
 ```
 
-### Displaying Multiple Items with the Print Function
-
-Python allows one to display multiple items with a single call to print.
-
-- Items are separated by commas when passed as arguments.
-
-- Arguments displayed in the order they are passed to the function.
-
-- Items are automatically separated by a space when displayed on screen.
+Each call ends with a newline. Compare that output with a single call containing three arguments.
 
 ```{python}
 print('one', 'two', 'three')
 ```
 
-Based off the previous examples we can see that successive print statements place their value(s) on different lines. This is because the print function puts a newline character at the end of printed data. We can change this default newline to a value of our choice using the special argument *end*.
+The commas separate the arguments in our code. Python displays the arguments in order with a space between them.
 
-The following example changes the default newline to a space.
+### Controlling the spacing
+
+Can we get those three words on one line with three separate calls? We can use `end` to put a space after each word, including the last one.
 
 ```{python}
 print('one',end=' ')
@@ -241,25 +201,22 @@ print('two',end=' ')
 print('three',end=' ')
 ```
 
-Similarly, for multiple items displayed on the same line, we can use the separator argument *sep* to change the default space to something else.
-
-The following example changes the default space to a dash.
+If we want dashes *between* the words in a single call, we can change `sep` instead.
 
 ```{python}
 print('one', 'two', 'three',sep='-')
 ```
 
-Both of these options can be useful to help format printed values to make reading their output easier.
+::: reference-box
+| To control                                 | Use   | Default           |
+|--------------------------------------------|-------|-------------------|
+| What appears between arguments in one call | `sep` | A space, `" "`    |
+| What appears after the last argument       | `end` | A newline, `"\n"` |
+:::
 
-### Newlines and Tabs
+### Newlines and tabs
 
-Certain special characters are preceded by a backslash `\`.
-
-These characters are treated as commands inside a string.
-
-To create a newline, we use the character `\n`.
-
-Note the extra new line in the following example.
+Inside a string, a backslash can begin an **escape sequence**. For example, `\n` represents a newline. How many newlines occur before the second greeting?
 
 ```{python}
 print('Hello world\n')
@@ -267,116 +224,114 @@ print('Hello world')
 
 ```
 
-To create a tab, we use `\t`.
+One comes from the string itself and one comes from the default value of `end`. Together they leave a blank line.
 
-Note the increased whitespace (the tab character) between the words *Hello* and *world*.
+The sequence `\t` inserts a horizontal tab. Compare the spacing in the next two outputs.
 
 ```{python}
 print('Hello\tworld')
 
 ```
 
-We can also see that there is no additional space here in the string *`Hello\tworld`* and yet the tab is still correctly placed. If we included space between the tab and the other parts of the string like:
-
 ```{python}
 print('Hello \t world')
 
 ```
 
-We see that there is additional space in the printed output. This is an important feature of printing strings in that anything inside the string is printed exactly as it is written. By adding the spaces to make things easier for us to read inside the string, we altered the output.
+In the second string we added spaces on either side of the tab. Those spaces are part of the string. The exact width of a tab depends on where the next tab stop falls.
 
-## The `input` Function
+### Reading text with `input()` {#the-input-function}
 
-Many programs need to read input from the user. While many kinds of data can be used as input, we will largely be dealing with the simple input function and working with text data. More complicated kinds of input tend to require more effort to both read and process, so we will avoid these in an introductory course.
+The `input()` function displays an optional prompt and waits for the user to type a response and press Enter.
 
-The input function displays an optional prompt and then reads input from the keyboard.
+``` python
+name = input("What is your name? ")
+```
+
+The space at the end of the prompt separates the question from the response on the screen. Python assigns the response to `name`.
 
 ::: core-box
-```         
-variable_name = input("Your Prompt Here")
-```
+`input()` returns a **string**, even when we type only digits. If we intend to calculate with the response, we need to convert it to an appropriate numeric type.
 :::
 
-Note that the input function always returns the data as a *string*. The prompt is typically a string instructing user to enter a value.
+### Reading numbers
 
-Note that the input function also does not automatically display a space after the prompt.
-
-For example:
-
-```         
-name = input("What is your name?  ")
+``` python
+number = int(input("Enter a whole number: "))
 ```
 
-The above does the following:
+Read this expression from the inside out. If we enter `12`, `input()` returns `"12"`. Then `int()` converts that string to the integer `12`. Finally, Python assigns the integer to `number`.
 
-- Displays the string 'What is your name? '
-- Reads input, as a string, from the keyboard
-- Assigns the string that was read from the keyboard to the name variable
+What if we expect a measurement like `12.5`? We'll use `float()` in the cart experiment so that we can enter fractional values.
 
-### Reading Numbers with the `input` Function
+## Arithmetic calculations
 
-Since the `input` function always returns a string, if we want to use the input as a number in calculations we will need to cast the string to the appropriate numerical type.
+An **expression** produces a value. In the following assignment, the expression on the right is `1 + y`.
 
-```         
-number = int(input('Enter a number: '))
-```
-
-The above does the following:
-
-- Displays the string *'Enter a number: '*
-- Reads input, as a string, from the keyboard
-- Converts the input to an int
-- Assigns the resulting int to the number *variable*
-
-# Arithmetic Calculations
-
-A **math expression** is a statement that performs a calculation and results in a value.
-
-A **math operator** is a symbol that represents a specific type mathematical operation.
-
-**Operands** are the values associated with an operator. In Python, variables can be operands.
-
-In general, the resulting value of a math expression is typically assigned to a variable.
-
-The following expression has *+* as the operator with the operands of *1* and *y*.
-
-```         
+``` python
 x = 1 + y
 ```
 
-## Common Math Operators
+The **operator** `+` specifies the operation. Its **operands** are `1` and the value of `y`. If `y` is still `7`, Python assigns `8` to `x`.
 
-| Symbol | Operation | Description |
-|------------------|-------------------------|-----------------------------|
-| \+ | Addition | Standard Arithmetic Addition |
-| \- | Subtraction | Standard Arithmetic Subtraction |
-| \* | Multiplication | Standard Arithmetic Multiplication |
-| / | Division | Floating Point Division |
-| // | Integer Division | Division that returns only a whole number (no remainder) |
-| \% | Remainder (Modulus) | Division that returns only the remainder |
-| \*\* | Exponentiation | Raises number to a power |
+### Common math operators
 
-## Operator Precedence
+::: reference-box
+| Operation           | Expression | Result |
+|---------------------|------------|--------|
+| Addition            | `7 + 2`    | `9`    |
+| Subtraction         | `7 - 2`    | `5`    |
+| Multiplication      | `7 * 2`    | `14`   |
+| Division            | `7 / 2`    | `3.5`  |
+| Floor division      | `7 // 2`   | `3`    |
+| Remainder (modulus) | `7 % 2`    | `1`    |
+| Exponentiation      | `7 ** 2`   | `49`   |
+:::
 
-Python has rules for operator precedence that are very close to that of normal arithmetic. Higher precedence operators are performed first and operators with the same precedence execute from left to right.
+If we have seven samples and need pairs, `7 // 2` tells us how many complete pairs we can form. The remainder `7 % 2` tells us how many samples are left over. Floor division rounds the quotient down, so `-7 // 2` gives `-4`.
 
-1.  Operations enclosed in parenthesis.
-2.  Exponentiation.
-3.  Multiplication, Floating Point Division, Integer Division, Remainder.
-4.  Addition, Subtraction
+### Operator precedence
 
-## Converting Math Formulas into Python
+Which calculation does Python perform first in `2 + 3 * 4`? Multiplication has higher **precedence** than addition, so we get `14`. Writing `(2 + 3) * 4` changes the result to `20`.
 
-In Python, an operator is required for any mathematical operation.
+For the binary operators above, work through the following order.
 
-Standard mathematical notation like $xy$ where it is implicitly understood that $x$ and $y$ are multiplied together is not allowed in Python. Any mathematical operation needs to be explicitly defined using operators.
+1.  Evaluate expressions inside parentheses.
+2.  Evaluate powers using `**`.
+3.  Perform `*`, `/`, `//`, and `%`.
+4.  Perform `+` and `-`.
 
-In general, converting math formulas into Python tends to require adding multiplication operators and the insertion of parentheses.
+Work from left to right within the last two groups. Repeated powers group from the right, so `2 ** 3 ** 2` means `2 ** (3 ** 2)`.
 
-### Mixed-Type Expressions and Automatic Type Conversion
+### Mixed-type expressions and automatic conversion
 
-The data type resulting from mathematical operations depends on the type of operands.
+For addition, subtraction, and multiplication, two integers give an integer. If either operand is a float, the result is a float. Compare `3 * 2` with `3 * 2.0`. They give `6` and `6.0` respectively.
 
-- Two `int` operands results in another `int`
-- Two `float` operands results in another `float`
-- One `int` operands and one `float` operand results in a `float`
+Division with `/` gives a float even when two integers divide evenly. For example, `6 / 2` gives `3.0`.
+
+### Converting math formulas into Python
+
+In mathematical notation we can write $xy$ for a product. Python reads `xy` as a single name, so we have to write `x * y`. We also have to express the grouping implied by a fraction bar. For example, the mean of two readings $a$ and $b$ is $(a+b)/2$. In Python we write `(a + b) / 2`.
+
+::: example-box
+**Average speed of a cart**
+
+Suppose the cart travels 12.5 meters in 2.5 seconds. We want the average speed in meters per second. We'll assume the elapsed time is positive.
+
+``` python
+distance_m = float(input("Distance in meters: "))
+time_s = float(input("Elapsed time in seconds: "))
+speed = distance_m / time_s
+print("Average speed:", speed, "m/s")
+```
+
+A sample run looks like this.
+
+``` text
+Distance in meters: 12.5
+Elapsed time in seconds: 2.5
+Average speed: 5.0 m/s
+```
+
+At that average speed, the cart covers 5 meters per second. Multiplying by 2.5 seconds gives us the original 12.5 meters. For another trial, we can enter new measurements and leave the calculation unchanged.
+:::

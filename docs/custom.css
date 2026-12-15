@@ -80,51 +80,12 @@
 .practice-box::before { content: "Practice"; }
 
 .example-box {
-  --box-accent: #d43636;
-  --box-background: #f4e5e5;
-  --box-border: #d3c4c4;
+  --box-accent: #895000;
+  --box-background: #fff9ed;
+  --box-border: #e1c99a;
   border-left-width: 5px;
 }
 .example-box::before { content: "Example"; }
-
-/*
- * Dark palette. The media query supports ordinary dark-mode pages;
- * Quarto's .quarto-light/.quarto-dark classes take precedence when the
- * site's theme toggle differs from the operating-system preference.
- */
-@media (prefers-color-scheme: dark) {
-  body:not(.quarto-light) .core-box {
-    --box-accent: #a2c9f8;
-    --box-background: #203146;
-    --box-border: #3b5470;
-  }
-  body:not(.quarto-light) .reference-box {
-    --box-accent: #89d9cf;
-    --box-background: #1d3534;
-    --box-border: #38605d;
-  }
-  body:not(.quarto-light) .note-box {
-    --box-accent: #c6d1dd;
-    --box-background: #2a323c;
-    --box-border: #46515d;
-  }
-  body:not(.quarto-light) .extended-box {
-    --box-accent: #d2b5ee;
-    --box-background: #32283f;
-    --box-border: #58466c;
-  }
-  body:not(.quarto-light) .practice-box {
-    --box-accent: #9bdab0;
-    --box-background: #21392c;
-    --box-border: #41634a;
-  }
-    body:not(.quarto-light) .example-box {
-   --box-accent: #d43636;
-  --box-background: #f4e5e5;
-  --box-border: #d3c4c4;
-
-  }
-}
 
 /* Quarto can be switched to dark mode even with a light system theme. */
 body.quarto-dark .core-box {
@@ -153,9 +114,9 @@ body.quarto-dark .practice-box {
   --box-border: #41634a;
 }
 body.quarto-dark .example-box {
-   --box-accent: #d43636;
-  --box-background: #f4e5e5;
-  --box-border: #d3c4c4;
+  --box-accent: #ffd38a;
+  --box-background: #382e1e;
+  --box-border: #78613d;
 }
 
 @media print {
@@ -165,4 +126,39 @@ body.quarto-dark .example-box {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+}
+
+/* Keep the active Quarto theme in control of contrast. */
+.example-box {
+  background: transparent;
+  border: 0;
+  border-left: 4px solid var(--box-accent);
+  border-radius: 0;
+  padding: .3rem 0 .3rem 1rem;
+  break-inside: auto;
+}
+.example-box::before {
+  border: 0;
+  padding: 0;
+  break-after: avoid;
+}
+.practice-box details { margin-top: .85rem; }
+.practice-box summary {
+  color: var(--box-accent);
+  font-weight: 600;
+  cursor: pointer;
+  padding-block: .35rem;
+}
+.practice-box summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.practice-box details[open] summary { margin-bottom: .5rem; }
+:is(.reference-box, .practice-box) table { --bs-table-bg: transparent; }
+@media (max-width: 36rem) {
+  :is(.core-box,.reference-box,.note-box,.practice-box,.extended-box,.example-box) {
+    padding-inline: .7rem;
+  }
+  .reference-box table { font-size: .9rem; }
+  .reference-box :is(td,th) { padding-inline: .25rem; }
 }

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.10.20">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -74,10 +77,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6388ad00bb6ecaefa25b9a98db1edf18.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7f2fd26b669c19c010417720255ddf26.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -332,46 +335,11 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#variables" id="toc-variables" class="nav-link active" data-scroll-target="#variables">Variables</a>
   <ul class="collapse">
-  <li><a href="#assignment" id="toc-assignment" class="nav-link" data-scroll-target="#assignment">Assignment</a>
-  <ul class="collapse">
-  <li><a href="#multiple-assignment" id="toc-multiple-assignment" class="nav-link" data-scroll-target="#multiple-assignment">Multiple Assignment</a></li>
-  </ul></li>
-  <li><a href="#data-types" id="toc-data-types" class="nav-link" data-scroll-target="#data-types">Data Types</a></li>
-  <li><a href="#copying-by-value-and-copying-by-reference" id="toc-copying-by-value-and-copying-by-reference" class="nav-link" data-scroll-target="#copying-by-value-and-copying-by-reference">Copying by Value and Copying by Reference</a></li>
-  <li><a href="#variable-naming-rules" id="toc-variable-naming-rules" class="nav-link" data-scroll-target="#variable-naming-rules">Variable Naming Rules</a></li>
-  <li><a href="#reassigning-variables-to-a-different-type" id="toc-reassigning-variables-to-a-different-type" class="nav-link" data-scroll-target="#reassigning-variables-to-a-different-type">Reassigning Variables to a Different Type</a></li>
-  <li><a href="#casting" id="toc-casting" class="nav-link" data-scroll-target="#casting">Casting</a></li>
-  <li><a href="#avoiding-magic-numbers" id="toc-avoiding-magic-numbers" class="nav-link" data-scroll-target="#avoiding-magic-numbers">Avoiding Magic Numbers</a>
-  <ul class="collapse">
-  <li><a href="#named-constants" id="toc-named-constants" class="nav-link" data-scroll-target="#named-constants">Named Constants</a></li>
-  </ul></li>
-  <li><a href="#the-none-type" id="toc-the-none-type" class="nav-link" data-scroll-target="#the-none-type">The None Type</a></li>
-  </ul></li>
-  <li><a href="#input-processing-and-output" id="toc-input-processing-and-output" class="nav-link" data-scroll-target="#input-processing-and-output">Input, Processing and Output</a>
-  <ul class="collapse">
-  <li><a href="#the-print-function" id="toc-the-print-function" class="nav-link" data-scroll-target="#the-print-function">The <code>print</code> Function</a>
-  <ul class="collapse">
-  <li><a href="#program-execution-order" id="toc-program-execution-order" class="nav-link" data-scroll-target="#program-execution-order">Program Execution Order</a></li>
-  <li><a href="#displaying-multiple-items-with-the-print-function" id="toc-displaying-multiple-items-with-the-print-function" class="nav-link" data-scroll-target="#displaying-multiple-items-with-the-print-function">Displaying Multiple Items with the Print Function</a></li>
-  <li><a href="#newlines-and-tabs" id="toc-newlines-and-tabs" class="nav-link" data-scroll-target="#newlines-and-tabs">Newlines and Tabs</a></li>
-  </ul></li>
-  <li><a href="#the-input-function" id="toc-the-input-function" class="nav-link" data-scroll-target="#the-input-function">The <code>input</code> Function</a>
-  <ul class="collapse">
-  <li><a href="#reading-numbers-with-the-input-function" id="toc-reading-numbers-with-the-input-function" class="nav-link" data-scroll-target="#reading-numbers-with-the-input-function">Reading Numbers with the <code>input</code> Function</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#arithmetic-calculations" id="toc-arithmetic-calculations" class="nav-link" data-scroll-target="#arithmetic-calculations">Arithmetic Calculations</a>
-  <ul class="collapse">
-  <li><a href="#common-math-operators" id="toc-common-math-operators" class="nav-link" data-scroll-target="#common-math-operators">Common Math Operators</a></li>
-  <li><a href="#operator-precedence" id="toc-operator-precedence" class="nav-link" data-scroll-target="#operator-precedence">Operator Precedence</a></li>
-  <li><a href="#converting-math-formulas-into-python" id="toc-converting-math-formulas-into-python" class="nav-link" data-scroll-target="#converting-math-formulas-into-python">Converting Math Formulas into Python</a>
-  <ul class="collapse">
-  <li><a href="#mixed-type-expressions-and-automatic-type-conversion" id="toc-mixed-type-expressions-and-automatic-type-conversion" class="nav-link" data-scroll-target="#mixed-type-expressions-and-automatic-type-conversion">Mixed-Type Expressions and Automatic Type Conversion</a></li>
-  </ul></li>
-  </ul></li>
+  <li><a href="#variables" id="toc-variables" class="nav-link active" data-scroll-target="#variables">Variables and assignment</a></li>
+  <li><a href="#data-types" id="toc-data-types" class="nav-link" data-scroll-target="#data-types">Data types and conversion</a></li>
+  <li><a href="#input-processing-and-output" id="toc-input-processing-and-output" class="nav-link" data-scroll-target="#input-processing-and-output">Input, processing and output</a></li>
+  <li><a href="#arithmetic-calculations" id="toc-arithmetic-calculations" class="nav-link" data-scroll-target="#arithmetic-calculations">Arithmetic calculations</a></li>
   </ul>
 </nav>
     </div>
@@ -397,60 +365,119 @@ window.Quarto = {
 </header>
 
 
-<section id="variables" class="level1">
-<h1>Variables</h1>
-<p>A <strong>variable</strong> is a name that represents a value stored in memory. Variables are used to access and manipulate data stored in these memory locations.</p>
-<section id="assignment" class="level2">
-<h2 class="anchored" data-anchor-id="assignment">Assignment</h2>
-<p>An <strong>assignment</strong> is the process that is used to create a variable and make it reference data (or reference different data if the variable already exists).</p>
-<p>The general format of an assignment statement is:</p>
+<p>Suppose we time a cart as it travels along a track. To calculate its average speed, we need the distance it traveled and the elapsed time. If we repeat the experiment, those measurements will change. How can we write the calculation once and use it for each trial?</p>
+<p>We will start by giving values names. Then we’ll see how to read measurements from the keyboard, use them in a calculation, and display the result.</p>
+<section id="variables" class="level2">
+<h2 class="anchored" data-anchor-id="variables">Variables and assignment</h2>
+<p>A <strong>variable</strong> is a name we use to refer to an object. Giving a measurement a name lets us refer to it throughout a program.</p>
+<section id="assignment" class="level3">
+<h3 class="anchored" data-anchor-id="assignment">Assignment</h3>
 <div class="core-box">
-<p>The general format for assignment is:</p>
-<pre><code>variable_name = expression</code></pre>
+<p>In an <strong>assignment</strong>, Python evaluates the expression on the right of <code>=</code> first. It then makes the name on the left refer to the result.</p>
+<pre class="text"><code>variable_name = expression</code></pre>
 </div>
-<p>For example:</p>
-<div id="4b6c1b70" class="cell" data-execution_count="1">
+<p>For example, suppose we measure the mass of the cart in grams.</p>
+<div id="efec2b70" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mass <span class="op">=</span> <span class="dv">50</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This sets the variable <em><code>mass</code></em> to the value <em><code>50</code></em>.</p>
-<p>Be careful not to confuse the assignment operator <code>=</code> with the equals sign. In Python, this symbol is used for assignment. When we reach conditional statements in the future, we will see that the equality operator (which asks the questions are two objects equal) is the double equals sign <code>==</code>.</p>
-<p>Note that in our examples, the variable receiving the value is always on the left side. This is a general rule in Python, the variable that takes on the value must be on the left.</p>
-<p>We also can only use a variable if there is a value actually assigned to it.</p>
-<pre><code>number = </code></pre>
-<p>The code above here is broken, as the variable named <em>number</em> is not assigned to anything. This will cause a syntax error.</p>
+<p>The name <code>mass</code> now refers to the integer <code>50</code>. Python has no way to tell from this statement that we measured mass in grams. If the units might be unclear, we could use the name <code>mass_g</code>.</p>
+<p>The order of evaluation explains why the following statement makes sense in Python.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mass <span class="op">=</span> mass <span class="op">+</span> <span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If <code>mass</code> was <code>50</code>, Python evaluates <code>50 + 5</code> and then assigns <code>55</code> to <code>mass</code>. The two sides of the statement certainly aren’t equal! We’ll use <code>==</code> later when we want to <em>test</em> for equality.</p>
+<p>We have to assign a value to <code>mass</code> before we can use it on the right. We also need a complete expression on the right. Writing <code>number =</code> by itself produces a syntax error.</p>
+</section>
 <section id="multiple-assignment" class="level3">
-<h3 class="anchored" data-anchor-id="multiple-assignment">Multiple Assignment</h3>
-<p>You can also assign values to multiple variables in a single statement. This is known as multiple assignment.</p>
-<p>The following code blocks are functionally equivalent:</p>
-<div id="83679f13" class="cell" data-execution_count="2">
+<h3 class="anchored" data-anchor-id="multiple-assignment">Multiple assignment</h3>
+<p>We can assign several values in a single statement. Read the names and values in corresponding order.</p>
+<div id="e9bbbc56" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>x, y, z <span class="op">=</span> <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="372bb153" class="cell" data-execution_count="3">
+<p>For this example, we get the same result with three separate statements.</p>
+<div id="35b1ebf8" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
+<section id="variable-naming-rules" class="level3">
+<h3 class="anchored" data-anchor-id="variable-naming-rules">Variable naming rules</h3>
+<p>For the names we’ll use in this course, start with a letter or an underscore. After that, we can use letters, digits, and underscores. Spaces and Python keywords are off limits.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Can we use it?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>trial_2</code></td>
+<td>Yes. A digit can follow the first character.</td>
+</tr>
+<tr class="even">
+<td><code>2nd_trial</code></td>
+<td>No.&nbsp;The first character is a digit.</td>
+</tr>
+<tr class="odd">
+<td><code>trial time</code></td>
+<td>No.&nbsp;Use <code>trial_time</code> instead.</td>
+</tr>
+<tr class="even">
+<td><code>class</code></td>
+<td>No.&nbsp;Python reserves this keyword.</td>
+</tr>
+</tbody>
+</table>
+<p>Names are case sensitive. Python treats <code>mass</code> and <code>Mass</code> as two different names. Short names like <code>i</code> and <code>j</code> are common in some calculations. When in doubt, choose a name that will still make sense when you return to your code next week.</p>
+</section>
 </section>
 <section id="data-types" class="level2">
-<h2 class="anchored" data-anchor-id="data-types">Data Types</h2>
-<p>The purpose of data types is to categorize the value located in memory.</p>
-<p>The major types in Python are:</p>
-<ul>
-<li><p><code>int</code> for integer</p></li>
-<li><p><code>float</code> for a real number</p></li>
-<li><p><code>str</code> for sequences of characters called strings</p>
-<ul>
-<li>These can be any kind of symbol from letters to numbers to punctuation and more</li>
-</ul></li>
-<li><p><code>bool</code> for Boolean values (<code>True</code> or <code>False</code>)</p></li>
-</ul>
-<p>Some operations behave differently depending on the data type (or may not even be defined at all). For example, the <code>+</code> operator performs standard addition when used on integers and floats but instead performs concatenation when used with two strings.</p>
-</section>
-<section id="copying-by-value-and-copying-by-reference" class="level2">
-<h2 class="anchored" data-anchor-id="copying-by-value-and-copying-by-reference">Copying by Value and Copying by Reference</h2>
-<p>This example demonstrates the idea of copying by value.</p>
-<div id="65a6d6c8" class="cell" data-execution_count="4">
+<h2 class="anchored" data-anchor-id="data-types">Data types and conversion</h2>
+<p>What should <code>2 + 3</code> produce? Now consider <code>"2" + "3"</code>. The quotation marks change what we’re asking Python to do.</p>
+<div class="core-box">
+<p>An object’s <strong>data type</strong> determines which operations we can perform and what they mean. With numbers, <code>+</code> performs addition. With two strings, it joins them in order, an operation called <strong>concatenation</strong>.</p>
+<p>The first expression gives us <code>5</code>. The second gives us <code>"23"</code>.</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>What it represents</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int</code></td>
+<td>An integer</td>
+<td><code>50</code>, <code>-3</code></td>
+</tr>
+<tr class="even">
+<td><code>float</code></td>
+<td>A floating-point approximation to a real number</td>
+<td><code>3.14</code>, <code>2.0</code></td>
+</tr>
+<tr class="odd">
+<td><code>str</code></td>
+<td>A sequence of characters, including digits and punctuation</td>
+<td><code>"50"</code>, <code>"Trial 2!"</code></td>
+</tr>
+<tr class="even">
+<td><code>bool</code></td>
+<td>A Boolean value</td>
+<td><code>True</code>, <code>False</code></td>
+</tr>
+</tbody>
+</table>
+<section id="copying-by-value-and-copying-by-reference" class="level3">
+<h3 class="anchored" data-anchor-id="copying-by-value-and-copying-by-reference">What happens when we reassign a name?</h3>
+<p>Before reading the output, decide whether you expect <code>y</code> to be <code>7</code> or <code>10</code>.</p>
+<div id="928518d3" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">7</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
@@ -459,352 +486,324 @@ window.Quarto = {
 <pre><code>7</code></pre>
 </div>
 </div>
-<ul>
-<li><code>y</code> gets the value of <code>x</code> at the time of assignment</li>
-<li>Changing <code>x</code> later does not change <code>y</code></li>
-<li><code>y</code> still prints 7</li>
-</ul>
-<p>For simple data types (numbers, strings, Booleans), assignment behaves like copying a value.</p>
-<p>With more complex data types (like lists which will be introduced soon), variables behave differently.</p>
-<p>The assignment shares access to the same data. The variable names point to a location that holds a single instance of the data. If you change the data through one variable, it will be reflected to all the other variables that point at the same underlying data.</p>
-<ul>
-<li><p>For simple types (<code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>) assignment copies the value.</p></li>
-<li><p>For complex types (lists and many others which will be seen in the future) assignment shares access to the same data.</p></li>
-</ul>
-</section>
-<section id="variable-naming-rules" class="level2">
-<h2 class="anchored" data-anchor-id="variable-naming-rules">Variable Naming Rules</h2>
-<p>Python has a set of rules for naming variables. Most of these if ignored will result in a syntax error.</p>
-<ul>
-<li>Variable name cannot be a Python keyword</li>
-<li>Variable name cannot contain spaces</li>
-<li>First character must be a letter or an underscore</li>
-<li>After first character may use letters, digits, or underscores</li>
-<li>Variable names are case sensitive</li>
-</ul>
-<p>In general, a variable’s name should reflect its use. This makes finding and fixing problems in your code much easier. Note that it is common for certain variables to have very simple names (<code>i</code>, <code>j</code>, <code>k</code>, etc.) when they are used for certain common operations. When starting out, you may want to use a more descriptive name to help your understanding.</p>
-</section>
-<section id="reassigning-variables-to-a-different-type" class="level2">
-<h2 class="anchored" data-anchor-id="reassigning-variables-to-a-different-type">Reassigning Variables to a Different Type</h2>
-<p>We know that variables can reference different values while program is running. This is another way of saying we can reassign variables.</p>
-<p>Howver, Python does not check to see if your variable’s type is valid for what you are trying to do (this differs from some other programming languages). If you reassign a variable to a different type, you could break code that was previously working.</p>
-<p>Also, in Python, you do not need to worry about deleting variables after they have been used (like some other programming languages). Values that are no longer referenced by variables are automatically removed by Python’s garbage collector.</p>
-</section>
-<section id="casting" class="level2">
-<h2 class="anchored" data-anchor-id="casting">Casting</h2>
-<p>Casting is the process of converting on type of data to another. In Python this is accomplished by a set of functions that is built directly into the language.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 24%">
-<col style="width: 26%">
-<col style="width: 24%">
-<col style="width: 24%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Description</th>
-<th>Example</th>
-<th>Output</th>
+<th>After this statement</th>
+<th><code>x</code> refers to</th>
+<th><code>y</code> refers to</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>int()</td>
-<td>Converts to an integer. Truncates floats towards zero.</td>
-<td>int(3.8)<br>int(“4”)</td>
-<td>3<br>4</td>
+<td><code>x = 7</code></td>
+<td><code>7</code></td>
+<td>No assignment yet</td>
 </tr>
 <tr class="even">
-<td>float()</td>
-<td>Converts to a floating-point number.</td>
-<td>float(3)<br>float(“3.14”)</td>
-<td>3<br>3.14</td>
+<td><code>y = x</code></td>
+<td><code>7</code></td>
+<td><code>7</code></td>
 </tr>
 <tr class="odd">
-<td>str()</td>
-<td>Converts almost any object into its string representation.</td>
-<td>str(100)</td>
-<td>“100”</td>
-</tr>
-<tr class="even">
-<td>bool()</td>
-<td>Converts to a boolean (True or False).</td>
-<td>bool(1)<br>bool(““)</td>
-<td>True<br>False</td>
+<td><code>x = 10</code></td>
+<td><code>10</code></td>
+<td><code>7</code></td>
 </tr>
 </tbody>
 </table>
-<p>There are certain restrictions on casting in Python that will cause a runtime error if ignored.</p>
-<ul>
-<li><p>Non-Numeric Strings to Numeric Types</p>
-<ul>
-<li><p>Attempting to cast a string that does not look like a number will raise a ValueError.</p>
-<ul>
-<li><code>int("apple")</code></li>
-</ul></li>
-</ul></li>
-<li><p>Casting Float-like Strings to Integers</p>
-<ul>
-<li><p>Python cannot directly cast a string containing a decimal point straight into an integer.</p>
-<ul>
-<li><code>score = int("98.6")</code></li>
-</ul></li>
-</ul></li>
-</ul>
-</section>
-<section id="avoiding-magic-numbers" class="level2">
-<h2 class="anchored" data-anchor-id="avoiding-magic-numbers">Avoiding Magic Numbers</h2>
-<p>A <strong>magic number</strong> is an unexplained numeric value that appears in a program’s code.</p>
-<p>For example:</p>
-<pre><code>amount = balance * 0.065</code></pre>
-<p>The value <em><code>0.065</code></em> is not specified as to what it actually is. It could be an interest rate, or a fee percentage, or many other possible things. Only the person who wrote the code knows for sure (assuming they remember).</p>
-<p>If a magic number is used in many places in a program it can take substantial effort to find and change the number in each location. You take the risk of making a mistake each type you type the magic number the program’s code. This can be the source of difficult to find and frustrating errors.</p>
-<section id="named-constants" class="level3">
-<h3 class="anchored" data-anchor-id="named-constants">Named Constants</h3>
-<p>Rather than using magic numbers, you should used a variable whose purpose is to represent the value. This variable is not intended to be changed during the program and so is called a <em>constant</em>. In practice, Python will allow you to change the value, so it is important to remember that this variable is supposed to be static. The common convention in Python is to use all caps to indicate a constant variable.</p>
-<div id="a2987776" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>INTEREST_RATE <span class="op">=</span> <span class="fl">0.051</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>At the second step, both names refer to the same integer. The last assignment changes which object <code>x</code> refers to. It leaves <code>y</code> alone, so we see <code>7</code>.</p>
+<div class="note-box">
+<p>Assignment doesn’t automatically make a separate copy of an object. Integers, floats, strings, and Booleans are <strong>immutable</strong>, meaning we cannot change the object itself. In the next lecture we’ll see how two names can refer to the same list and how changing that list affects what we see through either name.</p>
 </div>
 </section>
+<section id="reassigning-variables-to-a-different-type" class="level3">
+<h3 class="anchored" data-anchor-id="reassigning-variables-to-a-different-type">Reassigning a name to a different type</h3>
+<p>Python lets us assign <code>mass = "50"</code> even if <code>mass</code> previously referred to an integer. The assignment succeeds. The problem arises later if we try to evaluate <code>mass + 5</code>. Python can’t add a string and an integer, so it raises a <code>TypeError</code>.</p>
+<p>Python manages memory for us. We generally don’t need to delete old values when we’re finished using them.</p>
 </section>
-<section id="the-none-type" class="level2">
-<h2 class="anchored" data-anchor-id="the-none-type">The None Type</h2>
-<p><code>None</code> is a special Python value that represents no value assigned yet. Note that <code>None</code> is a value (not an error). Its data type is a unique <code>NoneType</code>.</p>
-<p><code>None</code> is used as a placeholder when a value is unknown or not available.</p>
-<p><code>None</code> is not the same as:</p>
-<ul>
-<li><p><code>0</code> (a number)</p></li>
-<li><p><code>""</code> (an empty string)</p></li>
-<li><p><code>False</code> (a Boolean)</p></li>
-</ul>
-<p>We use <code>None</code> to:</p>
-<ul>
-<li><p>Initialize a variable before it has a real value</p></li>
-<li><p>Represent missing or unknown information</p></li>
-<li><p>Indicate that a result has not been computed yet</p></li>
-</ul>
-<p>Rule to remember: Do not perform math or string operations on <code>None</code>. Any of these operations causes an error.</p>
+<section id="casting" class="level3">
+<h3 class="anchored" data-anchor-id="casting">Casting</h3>
+<p><strong>Casting</strong> converts a value from one type to another. For instance, <code>int("50")</code> gives us an integer we can use in our calculation.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Expression</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int()</code></td>
+<td><code>int(3.8)</code></td>
+<td><code>3</code></td>
+</tr>
+<tr class="even">
+<td><code>int()</code></td>
+<td><code>int("4")</code></td>
+<td><code>4</code></td>
+</tr>
+<tr class="odd">
+<td><code>float()</code></td>
+<td><code>float(3)</code></td>
+<td><code>3.0</code></td>
+</tr>
+<tr class="even">
+<td><code>float()</code></td>
+<td><code>float("3.14")</code></td>
+<td><code>3.14</code></td>
+</tr>
+<tr class="odd">
+<td><code>str()</code></td>
+<td><code>str(100)</code></td>
+<td><code>"100"</code></td>
+</tr>
+<tr class="even">
+<td><code>bool()</code></td>
+<td><code>bool(1)</code></td>
+<td><code>True</code></td>
+</tr>
+<tr class="odd">
+<td><code>bool()</code></td>
+<td><code>bool("")</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>For a floating-point input, <code>int()</code> truncates toward zero. For example, <code>int(-3.8)</code> gives <code>-3</code>.</p>
+</div>
+<p>Why does <code>int(98.6)</code> work while <code>int("98.6")</code> fails? In the first case we already have a number. In the second, <code>int()</code> expects text representing an integer. Both <code>int("98.6")</code> and <code>int("apple")</code> raise a <code>ValueError</code>. To preserve the fractional part of the measurement, use <code>float("98.6")</code>.</p>
+</section>
+<section id="avoiding-magic-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="avoiding-magic-numbers">Avoiding magic numbers</h3>
+<p>What does the following statement calculate?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>amount <span class="op">=</span> balance <span class="op">*</span> <span class="fl">0.065</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We know we’re taking 6.5% of a balance. Is that interest, a fee, or something else? An unexplained value like <code>0.065</code> is often called a <strong>magic number</strong>.</p>
+<p>Suppose the amount is interest and the rate has changed to 5.1%. We can give the rate a name and specify it in one place.</p>
+<div id="ed096bdf" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>INTEREST_RATE <span class="op">=</span> <span class="fl">0.051</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>amount <span class="op">=</span> balance <span class="op">*</span> INTEREST_RATE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We call a value we intend to keep fixed during the calculation a <strong>constant</strong>. By convention we use capital letters for its name. Python will still allow us to reassign it. If the rate changes again, we know exactly where to make the change.</p>
+</section>
+<section id="the-none-type" class="level3">
+<h3 class="anchored" data-anchor-id="the-none-type">Missing values and <code>None</code></h3>
+<p>Suppose we haven’t started the timer. Recording a time of zero would suggest we had a measurement. Instead, we can write</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>elapsed_time <span class="op">=</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>None</code> is a value of type <code>NoneType</code>. We can use it as a placeholder for a missing measurement or a result we haven’t calculated yet. It is distinct from <code>0</code>, the empty string <code>""</code>, and <code>False</code>. The name now exists, but we still need a numeric value before we can divide by the elapsed time.</p>
 </section>
 </section>
-<section id="input-processing-and-output" class="level1">
-<h1>Input, Processing and Output</h1>
-<p>Typically, a computer performs a three-step process:</p>
-<ul>
-<li>Receive input
-<ul>
-<li>Input: any data that the program receives while it is running</li>
-</ul></li>
-<li>Perform some process on the input
-<ul>
-<li>Example: mathematical calculation</li>
-</ul></li>
-<li>Produce output</li>
-</ul>
-<section id="the-print-function" class="level2">
-<h2 class="anchored" data-anchor-id="the-print-function">The <code>print</code> Function</h2>
-<p>We have already seen the <code>print</code> function in the <em>Hello World</em> example. The <code>print</code> function will be one of the most commonly used functions throughout this course. It is extremely useful when trying to debug code, as you can see the contents of variables as your program progresses through its instructions.</p>
-<section id="program-execution-order" class="level3">
-<h3 class="anchored" data-anchor-id="program-execution-order">Program Execution Order</h3>
-<p>In general, statements execute in the order that they appear. Specifically, the go from top (first) to bottom (last). In the future we will see ways of repeating or skipping sections of code.</p>
-<p>The output of the following example is ‘<code>one</code>’ then ‘<code>two</code>’ then ‘<code>three</code>’.</p>
-<div id="8be321a8" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'one'</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'two'</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'three'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="input-processing-and-output" class="level2">
+<h2 class="anchored" data-anchor-id="input-processing-and-output">Input, processing and output</h2>
+<p>For our cart experiment, the <strong>input</strong> consists of two measurements. We <strong>process</strong> them by dividing distance by elapsed time. The <strong>output</strong> is the average speed. We’ll start with output so we can inspect each step as we go.</p>
+<section id="the-print-function" class="level3">
+<h3 class="anchored" data-anchor-id="the-print-function">Displaying values with <code>print()</code></h3>
+<p>We first used <code>print()</code> in <em>Hello World</em>. It’s also useful for debugging. Displaying a variable before and after a calculation lets us check where a result first differs from what we expected.</p>
+<p>Python normally executes statements from top to bottom. Later we’ll see ways to repeat or skip statements.</p>
+<div id="3ee1ee3a" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'one'</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'two'</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'three'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>one
 two
 three</code></pre>
 </div>
 </div>
-</section>
-<section id="displaying-multiple-items-with-the-print-function" class="level3">
-<h3 class="anchored" data-anchor-id="displaying-multiple-items-with-the-print-function">Displaying Multiple Items with the Print Function</h3>
-<p>Python allows one to display multiple items with a single call to print.</p>
-<ul>
-<li><p>Items are separated by commas when passed as arguments.</p></li>
-<li><p>Arguments displayed in the order they are passed to the function.</p></li>
-<li><p>Items are automatically separated by a space when displayed on screen.</p></li>
-</ul>
-<div id="fea09c77" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'one'</span>, <span class="st">'two'</span>, <span class="st">'three'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each call ends with a newline. Compare that output with a single call containing three arguments.</p>
+<div id="fca13b2e" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'one'</span>, <span class="st">'two'</span>, <span class="st">'three'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>one two three</code></pre>
 </div>
 </div>
-<p>Based off the previous examples we can see that successive print statements place their value(s) on different lines. This is because the print function puts a newline character at the end of printed data. We can change this default newline to a value of our choice using the special argument <em>end</em>.</p>
-<p>The following example changes the default newline to a space.</p>
-<div id="0d99d5d7" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'one'</span>,end<span class="op">=</span><span class="st">' '</span>)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'two'</span>,end<span class="op">=</span><span class="st">' '</span>)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'three'</span>,end<span class="op">=</span><span class="st">' '</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The commas separate the arguments in our code. Python displays the arguments in order with a space between them.</p>
+</section>
+<section id="controlling-the-spacing" class="level3">
+<h3 class="anchored" data-anchor-id="controlling-the-spacing">Controlling the spacing</h3>
+<p>Can we get those three words on one line with three separate calls? We can use <code>end</code> to put a space after each word, including the last one.</p>
+<div id="0eca5ff9" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'one'</span>,end<span class="op">=</span><span class="st">' '</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'two'</span>,end<span class="op">=</span><span class="st">' '</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'three'</span>,end<span class="op">=</span><span class="st">' '</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>one two three </code></pre>
 </div>
 </div>
-<p>Similarly, for multiple items displayed on the same line, we can use the separator argument <em>sep</em> to change the default space to something else.</p>
-<p>The following example changes the default space to a dash.</p>
-<div id="e4d4a213" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'one'</span>, <span class="st">'two'</span>, <span class="st">'three'</span>,sep<span class="op">=</span><span class="st">'-'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If we want dashes <em>between</em> the words in a single call, we can change <code>sep</code> instead.</p>
+<div id="b3ea0a2e" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'one'</span>, <span class="st">'two'</span>, <span class="st">'three'</span>,sep<span class="op">=</span><span class="st">'-'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>one-two-three</code></pre>
 </div>
 </div>
-<p>Both of these options can be useful to help format printed values to make reading their output easier.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 62%">
+<col style="width: 10%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>To control</th>
+<th>Use</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What appears between arguments in one call</td>
+<td><code>sep</code></td>
+<td>A space, <code>" "</code></td>
+</tr>
+<tr class="even">
+<td>What appears after the last argument</td>
+<td><code>end</code></td>
+<td>A newline, <code>"\n"</code></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="newlines-and-tabs" class="level3">
-<h3 class="anchored" data-anchor-id="newlines-and-tabs">Newlines and Tabs</h3>
-<p>Certain special characters are preceded by a backslash <code>\</code>.</p>
-<p>These characters are treated as commands inside a string.</p>
-<p>To create a newline, we use the character <code>\n</code>.</p>
-<p>Note the extra new line in the following example.</p>
-<div id="2a458887" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello world</span><span class="ch">\n</span><span class="st">'</span>)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="newlines-and-tabs">Newlines and tabs</h3>
+<p>Inside a string, a backslash can begin an <strong>escape sequence</strong>. For example, <code>\n</code> represents a newline. How many newlines occur before the second greeting?</p>
+<div id="df3c78da" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello world</span><span class="ch">\n</span><span class="st">'</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello world
 
 Hello world</code></pre>
 </div>
 </div>
-<p>To create a tab, we use <code>\t</code>.</p>
-<p>Note the increased whitespace (the tab character) between the words <em>Hello</em> and <em>world</em>.</p>
-<div id="10278169" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello</span><span class="ch">\t</span><span class="st">world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>One comes from the string itself and one comes from the default value of <code>end</code>. Together they leave a blank line.</p>
+<p>The sequence <code>\t</code> inserts a horizontal tab. Compare the spacing in the next two outputs.</p>
+<div id="20465079" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello</span><span class="ch">\t</span><span class="st">world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello   world</code></pre>
 </div>
 </div>
-<p>We can also see that there is no additional space here in the string <em><code>Hello\tworld</code></em> and yet the tab is still correctly placed. If we included space between the tab and the other parts of the string like:</p>
-<div id="26233f47" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello </span><span class="ch">\t</span><span class="st"> world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f5cedd98" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Hello </span><span class="ch">\t</span><span class="st"> world'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello    world</code></pre>
 </div>
 </div>
-<p>We see that there is additional space in the printed output. This is an important feature of printing strings in that anything inside the string is printed exactly as it is written. By adding the spaces to make things easier for us to read inside the string, we altered the output.</p>
+<p>In the second string we added spaces on either side of the tab. Those spaces are part of the string. The exact width of a tab depends on where the next tab stop falls.</p>
 </section>
-</section>
-<section id="the-input-function" class="level2">
-<h2 class="anchored" data-anchor-id="the-input-function">The <code>input</code> Function</h2>
-<p>Many programs need to read input from the user. While many kinds of data can be used as input, we will largely be dealing with the simple input function and working with text data. More complicated kinds of input tend to require more effort to both read and process, so we will avoid these in an introductory course.</p>
-<p>The input function displays an optional prompt and then reads input from the keyboard.</p>
+<section id="the-input-function" class="level3">
+<h3 class="anchored" data-anchor-id="the-input-function">Reading text with <code>input()</code></h3>
+<p>The <code>input()</code> function displays an optional prompt and waits for the user to type a response and press Enter.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"What is your name? "</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The space at the end of the prompt separates the question from the response on the screen. Python assigns the response to <code>name</code>.</p>
 <div class="core-box">
-<pre><code>variable_name = input("Your Prompt Here")</code></pre>
+<p><code>input()</code> returns a <strong>string</strong>, even when we type only digits. If we intend to calculate with the response, we need to convert it to an appropriate numeric type.</p>
 </div>
-<p>Note that the input function always returns the data as a <em>string</em>. The prompt is typically a string instructing user to enter a value.</p>
-<p>Note that the input function also does not automatically display a space after the prompt.</p>
-<p>For example:</p>
-<pre><code>name = input("What is your name?  ")</code></pre>
-<p>The above does the following:</p>
-<ul>
-<li>Displays the string ‘What is your name?’</li>
-<li>Reads input, as a string, from the keyboard</li>
-<li>Assigns the string that was read from the keyboard to the name variable</li>
-</ul>
-<section id="reading-numbers-with-the-input-function" class="level3">
-<h3 class="anchored" data-anchor-id="reading-numbers-with-the-input-function">Reading Numbers with the <code>input</code> Function</h3>
-<p>Since the <code>input</code> function always returns a string, if we want to use the input as a number in calculations we will need to cast the string to the appropriate numerical type.</p>
-<pre><code>number = int(input('Enter a number: '))</code></pre>
-<p>The above does the following:</p>
-<ul>
-<li>Displays the string <em>‘Enter a number:’</em></li>
-<li>Reads input, as a string, from the keyboard</li>
-<li>Converts the input to an int</li>
-<li>Assigns the resulting int to the number <em>variable</em></li>
-</ul>
+</section>
+<section id="reading-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="reading-numbers">Reading numbers</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a whole number: "</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read this expression from the inside out. If we enter <code>12</code>, <code>input()</code> returns <code>"12"</code>. Then <code>int()</code> converts that string to the integer <code>12</code>. Finally, Python assigns the integer to <code>number</code>.</p>
+<p>What if we expect a measurement like <code>12.5</code>? We’ll use <code>float()</code> in the cart experiment so that we can enter fractional values.</p>
 </section>
 </section>
-</section>
-<section id="arithmetic-calculations" class="level1">
-<h1>Arithmetic Calculations</h1>
-<p>A <strong>math expression</strong> is a statement that performs a calculation and results in a value.</p>
-<p>A <strong>math operator</strong> is a symbol that represents a specific type mathematical operation.</p>
-<p><strong>Operands</strong> are the values associated with an operator. In Python, variables can be operands.</p>
-<p>In general, the resulting value of a math expression is typically assigned to a variable.</p>
-<p>The following expression has <em>+</em> as the operator with the operands of <em>1</em> and <em>y</em>.</p>
-<pre><code>x = 1 + y</code></pre>
-<section id="common-math-operators" class="level2">
-<h2 class="anchored" data-anchor-id="common-math-operators">Common Math Operators</h2>
+<section id="arithmetic-calculations" class="level2">
+<h2 class="anchored" data-anchor-id="arithmetic-calculations">Arithmetic calculations</h2>
+<p>An <strong>expression</strong> produces a value. In the following assignment, the expression on the right is <code>1 + y</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <strong>operator</strong> <code>+</code> specifies the operation. Its <strong>operands</strong> are <code>1</code> and the value of <code>y</code>. If <code>y</code> is still <code>7</code>, Python assigns <code>8</code> to <code>x</code>.</p>
+<section id="common-math-operators" class="level3">
+<h3 class="anchored" data-anchor-id="common-math-operators">Common math operators</h3>
+<div class="reference-box">
 <table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 34%">
-<col style="width: 40%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Symbol</th>
 <th>Operation</th>
-<th>Description</th>
+<th>Expression</th>
+<th>Result</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>+</td>
 <td>Addition</td>
-<td>Standard Arithmetic Addition</td>
+<td><code>7 + 2</code></td>
+<td><code>9</code></td>
 </tr>
 <tr class="even">
-<td>-</td>
 <td>Subtraction</td>
-<td>Standard Arithmetic Subtraction</td>
+<td><code>7 - 2</code></td>
+<td><code>5</code></td>
 </tr>
 <tr class="odd">
-<td>*</td>
 <td>Multiplication</td>
-<td>Standard Arithmetic Multiplication</td>
+<td><code>7 * 2</code></td>
+<td><code>14</code></td>
 </tr>
 <tr class="even">
-<td>/</td>
 <td>Division</td>
-<td>Floating Point Division</td>
+<td><code>7 / 2</code></td>
+<td><code>3.5</code></td>
 </tr>
 <tr class="odd">
-<td>//</td>
-<td>Integer Division</td>
-<td>Division that returns only a whole number (no remainder)</td>
+<td>Floor division</td>
+<td><code>7 // 2</code></td>
+<td><code>3</code></td>
 </tr>
 <tr class="even">
-<td>%</td>
-<td>Remainder (Modulus)</td>
-<td>Division that returns only the remainder</td>
+<td>Remainder (modulus)</td>
+<td><code>7 % 2</code></td>
+<td><code>1</code></td>
 </tr>
 <tr class="odd">
-<td>**</td>
 <td>Exponentiation</td>
-<td>Raises number to a power</td>
+<td><code>7 ** 2</code></td>
+<td><code>49</code></td>
 </tr>
 </tbody>
 </table>
+</div>
+<p>If we have seven samples and need pairs, <code>7 // 2</code> tells us how many complete pairs we can form. The remainder <code>7 % 2</code> tells us how many samples are left over. Floor division rounds the quotient down, so <code>-7 // 2</code> gives <code>-4</code>.</p>
 </section>
-<section id="operator-precedence" class="level2">
-<h2 class="anchored" data-anchor-id="operator-precedence">Operator Precedence</h2>
-<p>Python has rules for operator precedence that are very close to that of normal arithmetic. Higher precedence operators are performed first and operators with the same precedence execute from left to right.</p>
+<section id="operator-precedence" class="level3">
+<h3 class="anchored" data-anchor-id="operator-precedence">Operator precedence</h3>
+<p>Which calculation does Python perform first in <code>2 + 3 * 4</code>? Multiplication has higher <strong>precedence</strong> than addition, so we get <code>14</code>. Writing <code>(2 + 3) * 4</code> changes the result to <code>20</code>.</p>
+<p>For the binary operators above, work through the following order.</p>
 <ol type="1">
-<li>Operations enclosed in parenthesis.</li>
-<li>Exponentiation.</li>
-<li>Multiplication, Floating Point Division, Integer Division, Remainder.</li>
-<li>Addition, Subtraction</li>
+<li>Evaluate expressions inside parentheses.</li>
+<li>Evaluate powers using <code>**</code>.</li>
+<li>Perform <code>*</code>, <code>/</code>, <code>//</code>, and <code>%</code>.</li>
+<li>Perform <code>+</code> and <code>-</code>.</li>
 </ol>
+<p>Work from left to right within the last two groups. Repeated powers group from the right, so <code>2 ** 3 ** 2</code> means <code>2 ** (3 ** 2)</code>.</p>
 </section>
-<section id="converting-math-formulas-into-python" class="level2">
-<h2 class="anchored" data-anchor-id="converting-math-formulas-into-python">Converting Math Formulas into Python</h2>
-<p>In Python, an operator is required for any mathematical operation.</p>
-<p>Standard mathematical notation like <span class="math inline">xy</span> where it is implicitly understood that <span class="math inline">x</span> and <span class="math inline">y</span> are multiplied together is not allowed in Python. Any mathematical operation needs to be explicitly defined using operators.</p>
-<p>In general, converting math formulas into Python tends to require adding multiplication operators and the insertion of parentheses.</p>
-<section id="mixed-type-expressions-and-automatic-type-conversion" class="level3">
-<h3 class="anchored" data-anchor-id="mixed-type-expressions-and-automatic-type-conversion">Mixed-Type Expressions and Automatic Type Conversion</h3>
-<p>The data type resulting from mathematical operations depends on the type of operands.</p>
-<ul>
-<li>Two <code>int</code> operands results in another <code>int</code></li>
-<li>Two <code>float</code> operands results in another <code>float</code></li>
-<li>One <code>int</code> operands and one <code>float</code> operand results in a <code>float</code></li>
-</ul>
+<section id="mixed-type-expressions-and-automatic-conversion" class="level3">
+<h3 class="anchored" data-anchor-id="mixed-type-expressions-and-automatic-conversion">Mixed-type expressions and automatic conversion</h3>
+<p>For addition, subtraction, and multiplication, two integers give an integer. If either operand is a float, the result is a float. Compare <code>3 * 2</code> with <code>3 * 2.0</code>. They give <code>6</code> and <code>6.0</code> respectively.</p>
+<p>Division with <code>/</code> gives a float even when two integers divide evenly. For example, <code>6 / 2</code> gives <code>3.0</code>.</p>
+</section>
+<section id="converting-math-formulas-into-python" class="level3">
+<h3 class="anchored" data-anchor-id="converting-math-formulas-into-python">Converting math formulas into Python</h3>
+<p>In mathematical notation we can write <span class="math inline">xy</span> for a product. Python reads <code>xy</code> as a single name, so we have to write <code>x * y</code>. We also have to express the grouping implied by a fraction bar. For example, the mean of two readings <span class="math inline">a</span> and <span class="math inline">b</span> is <span class="math inline">(a+b)/2</span>. In Python we write <code>(a + b) / 2</code>.</p>
+<div class="example-box">
+<p><strong>Average speed of a cart</strong></p>
+<p>Suppose the cart travels 12.5 meters in 2.5 seconds. We want the average speed in meters per second. We’ll assume the elapsed time is positive.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>distance_m <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Distance in meters: "</span>))</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>time_s <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Elapsed time in seconds: "</span>))</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>speed <span class="op">=</span> distance_m <span class="op">/</span> time_s</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Average speed:"</span>, speed, <span class="st">"m/s"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A sample run looks like this.</p>
+<pre class="text"><code>Distance in meters: 12.5
+Elapsed time in seconds: 2.5
+Average speed: 5.0 m/s</code></pre>
+<p>At that average speed, the cart covers 5 meters per second. Multiplying by 2.5 seconds gives us the original 12.5 meters. For another trial, we can enter new measurements and leave the calculation unchanged.</p>
+</div>
 
 
-</section>
 </section>
 </section>
 

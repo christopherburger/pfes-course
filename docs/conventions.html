@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.10.20">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -39,10 +42,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6388ad00bb6ecaefa25b9a98db1edf18.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7f2fd26b669c19c010417720255ddf26.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -285,6 +288,7 @@ ul.task-list li input[type="checkbox"] {
 
 <p>These labels indicate how to use the material in the course notes. They distinguish what you should study independently, what you may consult as a reference, and where you can explore or practice further.</p>
 <p>The labels are a guide, not a substitute for the course learning objectives or instructions for a particular assessment.</p>
+<p>Unboxed explanations and code are part of the lesson. A box draws attention to a particular idea or task. Only material labeled <strong>Further Exploration</strong> is explicitly optional under these conventions.</p>
 <section id="learning-expectations" class="level2">
 <h2 class="anchored" data-anchor-id="learning-expectations">Learning expectations</h2>
 <div class="core-box">
@@ -305,8 +309,11 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="applying-what-you-learn" class="level2">
 <h2 class="anchored" data-anchor-id="applying-what-you-learn">Applying what you learn</h2>
+<div class="example-box">
+<p>A worked application of a concept or method. Follow the reasoning, explain the purpose of each step, and consider what you would change for a similar problem. The particular values used in an example generally do not need to be memorized.</p>
+</div>
 <div class="practice-box">
-<p>Questions and small tasks that let you check your understanding and apply the ideas from nearby sections. Some ask for calculations; others ask you to explain a choice, interpret a result, or examine an assumption.</p>
+<p>Questions and small tasks that let you check your understanding and apply the ideas from nearby sections. Some ask for calculations; others ask you to explain a choice, interpret a result, or examine an assumption. When a solution is provided, try the task before opening it.</p>
 </div>
 
 

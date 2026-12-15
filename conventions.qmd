@@ -6,6 +6,8 @@ These labels indicate how to use the material in the course notes. They distingu
 
 The labels are a guide, not a substitute for the course learning objectives or instructions for a particular assessment.
 
+Unboxed explanations and code are part of the lesson. A box draws attention to a particular idea or task. Only material labeled **Further Exploration** is explicitly optional under these conventions.
+
 ## Learning expectations
 
 ::: {.core-box}
@@ -28,6 +30,10 @@ Optional connections, deeper explanations, and applications beyond the course's 
 
 ## Applying what you learn
 
+::: {.example-box}
+A worked application of a concept or method. Follow the reasoning, explain the purpose of each step, and consider what you would change for a similar problem. The particular values used in an example generally do not need to be memorized.
+:::
+
 ::: {.practice-box}
-Questions and small tasks that let you check your understanding and apply the ideas from nearby sections. Some ask for calculations; others ask you to explain a choice, interpret a result, or examine an assumption.
+Questions and small tasks that let you check your understanding and apply the ideas from nearby sections. Some ask for calculations; others ask you to explain a choice, interpret a result, or examine an assumption. When a solution is provided, try the task before opening it.
 :::
