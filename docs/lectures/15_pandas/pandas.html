@@ -109,6 +109,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../custom.css">
 </head>
@@ -292,53 +335,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#pandas" id="toc-pandas" class="nav-link active" data-scroll-target="#pandas">Pandas</a>
   <ul class="collapse">
-  <li><a href="#dataframes" id="toc-dataframes" class="nav-link" data-scroll-target="#dataframes">DataFrames</a>
-  <ul class="collapse">
-  <li><a href="#loading-data" id="toc-loading-data" class="nav-link" data-scroll-target="#loading-data">Loading Data</a></li>
-  <li><a href="#inspecting-data" id="toc-inspecting-data" class="nav-link" data-scroll-target="#inspecting-data">Inspecting Data</a></li>
-  </ul></li>
-  <li><a href="#extracting-and-manipulating-data" id="toc-extracting-and-manipulating-data" class="nav-link" data-scroll-target="#extracting-and-manipulating-data">Extracting and Manipulating Data</a>
-  <ul class="collapse">
-  <li><a href="#extracting-columns" id="toc-extracting-columns" class="nav-link" data-scroll-target="#extracting-columns">Extracting Columns</a></li>
-  <li><a href="#renaming-columns" id="toc-renaming-columns" class="nav-link" data-scroll-target="#renaming-columns">Renaming Columns</a></li>
-  <li><a href="#filtering-rows-boolean-masking" id="toc-filtering-rows-boolean-masking" class="nav-link" data-scroll-target="#filtering-rows-boolean-masking">Filtering Rows (Boolean Masking)</a></li>
-  <li><a href="#combining-logic-and-or" id="toc-combining-logic-and-or" class="nav-link" data-scroll-target="#combining-logic-and-or">Combining Logic (<code>and</code> / <code>or</code>)</a></li>
-  <li><a href="#sorting" id="toc-sorting" class="nav-link" data-scroll-target="#sorting">Sorting</a></li>
-  <li><a href="#handling-missing-data" id="toc-handling-missing-data" class="nav-link" data-scroll-target="#handling-missing-data">Handling Missing Data</a></li>
-  </ul></li>
-  <li><a href="#calculated-columns-pandas-vectorization" id="toc-calculated-columns-pandas-vectorization" class="nav-link" data-scroll-target="#calculated-columns-pandas-vectorization">Calculated Columns (Pandas Vectorization)</a></li>
-  <li><a href="#text-scrubbing" id="toc-text-scrubbing" class="nav-link" data-scroll-target="#text-scrubbing">Text Scrubbing</a></li>
-  <li><a href="#time-and-dates" id="toc-time-and-dates" class="nav-link" data-scroll-target="#time-and-dates">Time and Dates</a></li>
-  <li><a href="#aggregation" id="toc-aggregation" class="nav-link" data-scroll-target="#aggregation">Aggregation</a>
-  <ul class="collapse">
-  <li><a href="#useful-distinctions" id="toc-useful-distinctions" class="nav-link" data-scroll-target="#useful-distinctions">Useful Distinctions</a></li>
-  <li><a href="#performing-mathematics-on-dataframes" id="toc-performing-mathematics-on-dataframes" class="nav-link" data-scroll-target="#performing-mathematics-on-dataframes">Performing Mathematics on DataFrames</a></li>
-  <li><a href="#multiple-aggregations" id="toc-multiple-aggregations" class="nav-link" data-scroll-target="#multiple-aggregations">Multiple Aggregations</a></li>
-  <li><a href="#different-aggregations-for-different-columns" id="toc-different-aggregations-for-different-columns" class="nav-link" data-scroll-target="#different-aggregations-for-different-columns">Different Aggregations for Different Columns</a></li>
-  <li><a href="#named-aggregations" id="toc-named-aggregations" class="nav-link" data-scroll-target="#named-aggregations">Named Aggregations</a></li>
-  <li><a href="#several-statistics-for-several-columns" id="toc-several-statistics-for-several-columns" class="nav-link" data-scroll-target="#several-statistics-for-several-columns">Several Statistics for Several Columns</a></li>
-  <li><a href="#two-level-groupby-with-multiple-aggregations" id="toc-two-level-groupby-with-multiple-aggregations" class="nav-link" data-scroll-target="#two-level-groupby-with-multiple-aggregations">Two-level groupby with Multiple Aggregations</a></li>
-  </ul></li>
-  <li><a href="#reshaping" id="toc-reshaping" class="nav-link" data-scroll-target="#reshaping">Reshaping</a>
-  <ul class="collapse">
-  <li><a href="#pivot-tables" id="toc-pivot-tables" class="nav-link" data-scroll-target="#pivot-tables">Pivot Tables</a></li>
-  <li><a href="#melt" id="toc-melt" class="nav-link" data-scroll-target="#melt">Melt</a></li>
-  </ul></li>
-  <li><a href="#concatenation" id="toc-concatenation" class="nav-link" data-scroll-target="#concatenation">Concatenation</a></li>
-  <li><a href="#merging-joins" id="toc-merging-joins" class="nav-link" data-scroll-target="#merging-joins">Merging &amp; Joins</a>
-  <ul class="collapse">
-  <li><a href="#inner-join" id="toc-inner-join" class="nav-link" data-scroll-target="#inner-join">Inner Join</a></li>
-  <li><a href="#left-join" id="toc-left-join" class="nav-link" data-scroll-target="#left-join">Left Join</a></li>
-  <li><a href="#right-join" id="toc-right-join" class="nav-link" data-scroll-target="#right-join">Right Join</a></li>
-  <li><a href="#outer-join" id="toc-outer-join" class="nav-link" data-scroll-target="#outer-join">Outer Join</a></li>
-  <li><a href="#merging-on-different-column-names" id="toc-merging-on-different-column-names" class="nav-link" data-scroll-target="#merging-on-different-column-names">Merging on Different Column Names</a></li>
-  <li><a href="#multi-key-joins" id="toc-multi-key-joins" class="nav-link" data-scroll-target="#multi-key-joins">Multi-Key Joins</a></li>
-  <li><a href="#concatenation-is-different-from-merging" id="toc-concatenation-is-different-from-merging" class="nav-link" data-scroll-target="#concatenation-is-different-from-merging">Concatenation is Different from Merging</a></li>
-  </ul></li>
-  </ul></li>
+  <li><a href="#dataframes" id="toc-dataframes" class="nav-link active" data-scroll-target="#dataframes">Load and inspect a table</a></li>
+  <li><a href="#extracting-and-manipulating-data" id="toc-extracting-and-manipulating-data" class="nav-link" data-scroll-target="#extracting-and-manipulating-data">Select, filter, and sort records</a></li>
+  <li><a href="#handling-missing-data" id="toc-handling-missing-data" class="nav-link" data-scroll-target="#handling-missing-data">Prepare the data for calculations</a></li>
+  <li><a href="#aggregation" id="toc-aggregation" class="nav-link" data-scroll-target="#aggregation">Summarize observations by group</a></li>
+  <li><a href="#multiple-aggregations" id="toc-multiple-aggregations" class="nav-link" data-scroll-target="#multiple-aggregations">Build a summary table</a></li>
+  <li><a href="#reshaping" id="toc-reshaping" class="nav-link" data-scroll-target="#reshaping">Reshape a table</a></li>
+  <li><a href="#merging-joins" id="toc-merging-joins" class="nav-link" data-scroll-target="#merging-joins">Combine tables</a></li>
+  <li><a href="#quick-reference" id="toc-quick-reference" class="nav-link" data-scroll-target="#quick-reference">Quick reference</a></li>
   </ul>
 </nav>
     </div>
@@ -364,122 +369,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="pandas" class="level1">
-<h1>Pandas</h1>
-<p>We have seen that NumPy requires pure, homogeneous numbers. Remember that if we put a word into a NumPy array, it converts our numbers to text. But real data is messy, labeled, and heterogeneous.</p>
-<p>We need a solution to intake data, then prepare it for use with libraries that perform calculations (like NumPy). This solution is Pandas, which is an industry-standard library for data ingestion and cleaning.</p>
-<p>Pandas does not replace NumPy; they serve different roles.</p>
-<ul>
-<li><p>Pandas prepares the data.</p></li>
-<li><p>NumPy performs mathematics.</p></li>
-</ul>
-<p>As Pandas is an external library, we will need to import it to use it (and depending on your environment, it may need to be installed first).</p>
-<div id="d260cb45" class="cell" data-execution_count="1">
+<p>Suppose we want to know which product category generated the most profit in each region. We have a spreadsheet with thousands of rows. Before we start adding numbers, we need to answer a simpler question. <strong>What does one row represent?</strong></p>
+<p>We’ll work with Tableau’s Sample Superstore data from Blackboard. As we go, keep track of how the meaning of a row changes. We’ll start with individual items on an order and eventually produce a table with one row per region.</p>
+<p>NumPy arrays work well for calculations on values with a common data type. A sales record also contains names, dates, identifiers, and dollar amounts. Pandas lets us keep these together in a labeled table and work with each column according to its type. We’ll use both libraries in this lecture.</p>
+<div id="aac7e29f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="dataframes" class="level2">
-<h2 class="anchored" data-anchor-id="dataframes">DataFrames</h2>
-<p>The core component of Pandas is the <strong>DataFrame</strong> which is a 2D array (a matrix) with attached row and column labels. Each column can hold a <em>different</em> type of data without breaking the others.</p>
-<p>We load our data using one of the Pandas methods depending on our file type, and Pandas will do the work of figuring out what the datatypes of the individual columns should be.</p>
-<p>An example of the first few items in a DataFrame</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 6%">
-<col style="width: 10%">
-<col style="width: 20%">
-<col style="width: 15%">
-<col style="width: 6%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 14%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>Row ID</th>
-<th>Order ID</th>
-<th>Order Date</th>
-<th>…</th>
-<th>Quantity</th>
-<th>Discount</th>
-<th>Profit</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>0</td>
-<td>1</td>
-<td>CA-2017-152156</td>
-<td>11/8/2017</td>
-<td>…</td>
-<td>2.0</td>
-<td>0.00</td>
-<td>41.9136</td>
-</tr>
-<tr class="even">
-<td>1</td>
-<td>2</td>
-<td>CA-2017-152156</td>
-<td>11/8/2017</td>
-<td>…</td>
-<td>3.0</td>
-<td>0.00</td>
-<td>219.5820</td>
-</tr>
-<tr class="odd">
-<td>2</td>
-<td>3</td>
-<td>CA-2017-138688</td>
-<td>6/12/2017</td>
-<td>…</td>
-<td>2.0</td>
-<td>0.00</td>
-<td>6.8714</td>
-</tr>
-<tr class="even">
-<td>3</td>
-<td>4</td>
-<td>US-2016-108966</td>
-<td>10/11/2016</td>
-<td>…</td>
-<td>5.0</td>
-<td>0.45</td>
-<td>-383.0310</td>
-</tr>
-<tr class="odd">
-<td>4</td>
-<td>5</td>
-<td>US-2016-108966</td>
-<td>10/11/2016</td>
-<td>…</td>
-<td>2.0</td>
-<td>0.20</td>
-<td>2.5164</td>
-</tr>
-</tbody>
-</table>
+<h2 class="anchored" data-anchor-id="dataframes">Load and inspect a table</h2>
 <section id="loading-data" class="level3">
-<h3 class="anchored" data-anchor-id="loading-data">Loading Data</h3>
-<p>To load data into a DataFrame, we first need to know what file type we are working with. Commonly, this is a CSV file (Comma Separated Values)</p>
-<p>We then need to know where the file is located. This could be a file path on your computer or even a URL.</p>
-<pre><code>import pandas as pd
-
-url = "https://website/data.csv"
-
-df = pd.read_csv(url)</code></pre>
-<p>For many of our examples we will use a CSV file (Tableau’s Sample Superstore dataset) that can be found on Blackboard. Assuming we have named the file <code>superstore.csv</code> we can use the following code to load the data into a DataFrame named <code>df</code>.</p>
-<div id="0fcff30d" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'superstore.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="loading-data">Reading a CSV file</h3>
+<p>A <strong>DataFrame</strong> is a two-dimensional table with labels for its rows and columns. We call the collection of row labels the <strong>index</strong>. Each column can have its own data type.</p>
+<p>The function <code>pd.read_csv()</code> reads a comma-separated values file. We can supply a local path or a URL that points directly to a CSV file. For the examples below, place <code>superstore.csv</code> in the directory from which Python is reading files.</p>
+<div id="d65239de" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'superstore.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>We’ll use <code>df</code> throughout the lecture. If you’re following along in a notebook, keep in mind that we’ll replace <code>df</code> with a smaller table when we handle missing data.</p>
 </section>
 <section id="inspecting-data" class="level3">
-<h3 class="anchored" data-anchor-id="inspecting-data">Inspecting Data</h3>
-<p>The example DataFrame from earlier was from the superstore dataset and the data we saw was output from the <code>head()</code> method which returns (by default) the first 5 rows of the data in the DataFrame.</p>
-<p>The <code>head</code> method (and its counterpart, <code>tail</code>) are important first steps after you load data using Pandas. You should never trust unseen data, as there are often missing entries, mislabeled columns, wrong data values, etc.</p>
-<div id="3e9ec9f9" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="inspecting-data">What does one row represent?</h3>
+<p>The first thing I want to see after loading a file is a few actual records. By default, <code>head()</code> returns the first five rows and <code>tail()</code> returns the last five.</p>
+<div id="2d0c1cbe" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Row ID        Order ID  Order Date   Ship Date       Ship Mode Customer ID  \
 0      1  CA-2017-152156   11/8/2017  11/11/2017    Second Class    CG-12520   
@@ -519,95 +432,77 @@ df = pd.read_csv(url)</code></pre>
 [5 rows x 21 columns]</code></pre>
 </div>
 </div>
-<p>Even with this limited representation things can be quite cluttered. Also, not all of the columns are visible (…) due to display limitations.</p>
-<p>The table below is a cleaner but even more limited version of the output above.</p>
+<p>The ellipsis in the printed output means that some columns were omitted from the display. Here are just the columns we need for our first few questions.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 6%">
-<col style="width: 10%">
-<col style="width: 20%">
-<col style="width: 15%">
-<col style="width: 6%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 14%">
-</colgroup>
 <thead>
 <tr class="header">
-<th></th>
-<th>Row ID</th>
+<th style="text-align: right;">Index</th>
 <th>Order ID</th>
-<th>Order Date</th>
-<th>…</th>
-<th>Quantity</th>
-<th>Discount</th>
-<th>Profit</th>
+<th style="text-align: right;">Quantity</th>
+<th style="text-align: right;">Discount</th>
+<th style="text-align: right;">Profit</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>0</td>
-<td>1</td>
+<td style="text-align: right;">0</td>
 <td>CA-2017-152156</td>
-<td>11/8/2017</td>
-<td>…</td>
-<td>2.0</td>
-<td>0.00</td>
-<td>41.9136</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">41.9136</td>
 </tr>
 <tr class="even">
-<td>1</td>
-<td>2</td>
+<td style="text-align: right;">1</td>
 <td>CA-2017-152156</td>
-<td>11/8/2017</td>
-<td>…</td>
-<td>3.0</td>
-<td>0.00</td>
-<td>219.5820</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">219.5820</td>
 </tr>
 <tr class="odd">
-<td>2</td>
-<td>3</td>
+<td style="text-align: right;">2</td>
 <td>CA-2017-138688</td>
-<td>6/12/2017</td>
-<td>…</td>
-<td>2.0</td>
-<td>0.00</td>
-<td>6.8714</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">6.8714</td>
 </tr>
 <tr class="even">
-<td>3</td>
-<td>4</td>
+<td style="text-align: right;">3</td>
 <td>US-2016-108966</td>
-<td>10/11/2016</td>
-<td>…</td>
-<td>5.0</td>
-<td>0.45</td>
-<td>-383.0310</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">−383.0310</td>
 </tr>
 <tr class="odd">
-<td>4</td>
-<td>5</td>
+<td style="text-align: right;">4</td>
 <td>US-2016-108966</td>
-<td>10/11/2016</td>
-<td>…</td>
-<td>2.0</td>
-<td>0.20</td>
-<td>2.5164</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">2.5164</td>
 </tr>
 </tbody>
 </table>
-<p>The number of columns and rows displayed by <code>head</code> / <code>tail</code> can be adjusted using settings in Pandas. However, some datasets will be large enough that you will not have enough display space to visually inspect everything. The <code>head</code> and <code>tail</code> provides the total number of columns (even if they are not displayed) and the total number of currently displayed rows.</p>
-<p><code>[5 rows x 21 columns]</code></p>
-<p>While <code>head</code> / <code>tail</code> give us the total number of columns, they do not provide the total number of rows. We can use the <code>shape</code> attribute to return both the number of rows and number of columns.</p>
-<div id="72e934e0" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="core-box">
+<p>The first two rows have the same <code>Order ID</code>. Each records a different <strong>line item</strong> on that order. Together they represent two lines, one order, and five units.</p>
+<p>Counting rows, counting distinct order IDs, and summing quantities answer three different questions. The same distinction arises in a lab when we take several measurements from each specimen.</p>
+</div>
+</section>
+<section id="how-large-is-the-table" class="level3">
+<h3 class="anchored" data-anchor-id="how-large-is-the-table">How large is the table?</h3>
+<p>The dimensions printed below <code>df.head()</code> describe the preview. To find the dimensions of the entire DataFrame, use its <code>shape</code> attribute.</p>
+<div id="a4753e76" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(10800, 21)</code></pre>
 </div>
 </div>
-<p><code>dtypes</code> tells us the data type of each column:</p>
-<div id="88c68a77" class="cell" data-execution_count="5">
+<p>Our copy of the file gives us 10,800 rows and 21 columns. Does that mean we have 10,800 sales lines? Try looking at the other end of the file.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.tail())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The last few rows have <code>Yes</code> in the column labeled <code>Row ID</code>. That’s a good reason to inspect the source file before we trust a calculation.</p>
+</section>
+<section id="checking-types-and-plausible-values" class="level3">
+<h3 class="anchored" data-anchor-id="checking-types-and-plausible-values">Checking types and plausible values</h3>
+<p>Pandas infers column types as it reads the file. We can inspect those choices with <code>dtypes</code>.</p>
+<div id="52ad7d3d" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.dtypes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Row ID               str
@@ -634,12 +529,8 @@ Profit           float64
 dtype: object</code></pre>
 </div>
 </div>
-<ul>
-<li><p>Float64 specifies a floating-point number.</p></li>
-<li><p>Object is a general non-numeric type (often a string).</p></li>
-</ul>
-<p><code>describe()</code> gives us summary statistics on columns with a numeric data type:</p>
-<div id="ed113e56" class="cell" data-execution_count="6">
+<p>A type such as <code>float64</code> indicates floating-point values. Text may appear as <code>str</code>, <code>string</code>, or the more general <code>object</code> type. Notice which type Pandas assigned to <code>Postal Code</code>. Would it make sense to average those values?</p>
+<div id="af9c028d" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.describe())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        Postal Code         Sales     Quantity     Discount       Profit
@@ -653,34 +544,56 @@ min     1040.000000      0.444000     1.000000     0.000000 -6599.978000
 max    99301.000000  22638.480000    14.000000     0.800000  8399.976000</code></pre>
 </div>
 </div>
-<p>The statistics are:</p>
-<ul>
-<li><p>count (the number of non-empty cells)</p>
-<ul>
-<li>The values <code>None</code>, <code>NaN</code>, <code>NaT</code>, <code>pandas.NA</code> are considered “empty”</li>
-<li><code>NaN</code>: not a number, <code>NaT</code>: not a time</li>
-</ul></li>
-<li><p>mean</p>
-<ul>
-<li>The mean is the arithmetic mean, or what most people think of as the “average”</li>
-</ul></li>
-<li><p>standard deviation</p></li>
-<li><p>min (smallest value)</p></li>
-<li><p>The 25th, 50th and 75th percentiles</p></li>
-<li><p>max (largest value)</p></li>
-</ul>
-<p>Note that <code>describe()</code> gives us summary statistics on every column even if it does not make sense in context (the mean of the postal codes is meaningless).</p>
-<p><code>describe()</code> is very useful for finding impossible values. For example, assume we have a DataFrame of sensor readings with one of the columns being temperature in Kelvin. If we see negative values in the temperature column, we know the data is erroneous.</p>
+<p>For this mixed table, <code>describe()</code> summarizes the numeric columns by default. Start by comparing the counts with the number of rows. Then look at the smallest and largest values. If we were reviewing ordinary laboratory temperatures in kelvin, a negative minimum would prompt us to check the units and the instrument.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What do the first and last ten records look like?</td>
+<td><code>df.head(10)</code> and <code>df.tail(10)</code></td>
+</tr>
+<tr class="even">
+<td>How many rows and columns are there?</td>
+<td><code>df.shape</code></td>
+</tr>
+<tr class="odd">
+<td>What are the exact column labels?</td>
+<td><code>df.columns</code></td>
+</tr>
+<tr class="even">
+<td>What type did Pandas assign to each column?</td>
+<td><code>df.dtypes</code></td>
+</tr>
+<tr class="odd">
+<td>How many entries are present in each column?</td>
+<td><code>df.count()</code></td>
+</tr>
+<tr class="even">
+<td>How many are missing?</td>
+<td><code>df.isna().sum()</code></td>
+</tr>
+</tbody>
+</table>
+<p>In <code>describe()</code>, <code>count</code> excludes missing values. The mean and sample standard deviation (<code>std</code>) describe center and spread. The minimum, 25th percentile, median (<code>50%</code>), 75th percentile, and maximum show how the values are distributed.</p>
+</div>
 </section>
 </section>
 <section id="extracting-and-manipulating-data" class="level2">
-<h2 class="anchored" data-anchor-id="extracting-and-manipulating-data">Extracting and Manipulating Data</h2>
+<h2 class="anchored" data-anchor-id="extracting-and-manipulating-data">Select, filter, and sort records</h2>
 <section id="extracting-columns" class="level3">
-<h3 class="anchored" data-anchor-id="extracting-columns">Extracting Columns</h3>
-<p>We can extract a single column (1D Series) using one set of brackets: <code>[‘Column_Name’]</code></p>
-<p>And can extract a sub-matrix (2D DataFrame) using a list of columns: <code>[[‘Column_Name_1’, ‘Column_Name_2’]]</code></p>
-<p>Note that a DataFrame is a dictionary of column vectors, so case matters for the column names.</p>
-<div id="838d744b" class="cell" data-execution_count="7">
+<h3 class="anchored" data-anchor-id="extracting-columns">Selecting and renaming columns</h3>
+<p>A <strong>Series</strong> is a one-dimensional collection of values with an index. Selecting one column by name gives us a Series.</p>
+<div id="801c578b" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">'Discount'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0        0.00
@@ -697,37 +610,59 @@ max    99301.000000  22638.480000    14.000000     0.800000  8399.976000</code><
 Name: Discount, Length: 10800, dtype: float64</code></pre>
 </div>
 </div>
-</section>
-<section id="renaming-columns" class="level3">
-<h3 class="anchored" data-anchor-id="renaming-columns">Renaming Columns</h3>
-<p>Raw data often has terrible names (e.g., “Temp (C) - Sensor 1!”). We can use <code>.rename()</code> and a dictionary to fix them before writing any code that involves them.</p>
-<p>The syntax is: <code>columns={'old_name': 'new_name’}</code></p>
-<p>For example: <code>df = df.rename(columns={'Discount': 'Proportional Discount'})</code></p>
+<p>Compare the following selections. The inner brackets in the last two expressions create a Python list of column names.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>df['Discount']</code></td>
+<td>A Series</td>
+</tr>
+<tr class="even">
+<td><code>df[['Discount']]</code></td>
+<td>A DataFrame with one column</td>
+</tr>
+<tr class="odd">
+<td><code>df[['Discount', 'Profit']]</code></td>
+<td>A DataFrame with two columns</td>
+</tr>
+</tbody>
+</table>
+<p>Names are case sensitive. If a heading is awkward, we can supply a dictionary mapping old names to new ones. We’ll keep the original <code>df</code> for the remaining examples.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>renamed <span class="op">=</span> df.rename(columns<span class="op">=</span>{<span class="st">'Discount'</span>: <span class="st">'Proportional Discount'</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="filtering-rows-boolean-masking" class="level3">
-<h3 class="anchored" data-anchor-id="filtering-rows-boolean-masking">Filtering Rows (Boolean Masking)</h3>
-<p>We can apply the exact same relational logic we have seen and used before (<code>&gt;</code>, <code>&lt;</code>, <code>==</code>) to a Pandas column. This creates a “mask” of <code>True</code>/<code>False</code> values to filter the DataFrame.</p>
-<div id="f266e59a" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Find all rows where the discount is greater than 20%</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>discount_mask <span class="op">=</span> df[<span class="st">'Discount'</span>] <span class="op">&gt;</span> <span class="fl">0.2</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Apply the mask to the DataFrame</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>discount_data <span class="op">=</span> df[discount_mask]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="filtering-rows-boolean-masking">Filtering rows with a Boolean mask</h3>
+<p>Which items were discounted by more than 20%? The discounts are stored as proportions, so we compare each entry with <code>0.2</code>.</p>
+<div id="77c3a05e" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Find all rows where the discount is greater than 20%</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>discount_mask <span class="op">=</span> df[<span class="st">'Discount'</span>] <span class="op">&gt;</span> <span class="fl">0.2</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Apply the mask to the DataFrame</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>discount_data <span class="op">=</span> df[discount_mask]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>We can also do this all in a single line:</p>
-<div id="fb5117b5" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>discount_data <span class="op">=</span> df[df[<span class="st">'Discount'</span>] <span class="op">&gt;</span> <span class="fl">0.2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="core-box">
+<p>A <strong>Boolean mask</strong> records the result of a test for each row. Here <code>discount_mask</code> contains the answers to the question “Is this discount greater than 20%?” Applying the mask with <code>df[discount_mask]</code> keeps the rows where the answer is <code>True</code>.</p>
+</div>
+<p>Look back at the five-row preview. The row labeled <code>3</code> qualifies with a discount of 45%. The row labeled <code>4</code> has a discount of exactly 20%, so the strict inequality excludes it.</p>
+<p>Once we understand the two steps, we can put them together.</p>
+<div id="e915d196" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>discount_data <span class="op">=</span> df[df[<span class="st">'Discount'</span>] <span class="op">&gt;</span> <span class="fl">0.2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="combining-logic-and-or" class="level3">
-<h3 class="anchored" data-anchor-id="combining-logic-and-or">Combining Logic (<code>and</code> / <code>or</code>)</h3>
-<p>To find specific overlaps, use <code>&amp;</code> (<code>and</code>) and <code>|</code> (<code>or</code>).</p>
-<p><strong>Very Important:</strong> You <em>must</em> put parentheses around each condition.</p>
-<div id="b18b338f" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find Discounts AND Negative Profit</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>losses <span class="op">=</span> df[(df[<span class="st">'Discount'</span>] <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (df[<span class="st">'Profit'</span>] <span class="op">&lt;</span> <span class="dv">0</span>)]</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(losses.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="combining-conditions" class="level3">
+<h3 class="anchored" data-anchor-id="combining-conditions">Combining conditions</h3>
+<p>Now change the question. Which items received <em>any</em> discount and also lost money?</p>
+<div id="d3dfd496" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find Discounts AND Negative Profit</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>losses <span class="op">=</span> df[(df[<span class="st">'Discount'</span>] <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (df[<span class="st">'Profit'</span>] <span class="op">&lt;</span> <span class="dv">0</span>)]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(losses.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Row ID        Order ID  Order Date   Ship Date       Ship Mode Customer ID  \
 3       4  US-2016-108966  10/11/2016  10/18/2016  Standard Class    SO-20335   
@@ -767,21 +702,20 @@ Name: Discount, Length: 10800, dtype: float64</code></pre>
 [5 rows x 21 columns]</code></pre>
 </div>
 </div>
+<p>Read each comparison separately. The first asks whether the discount is positive. The second asks whether profit is negative. The <code>&amp;</code> requires both tests to succeed on the same row.</p>
+<div class="note-box">
+<p>When combining Series of Boolean values, use <code>&amp;</code> for <em>and</em>, <code>|</code> for <em>or</em>, and <code>~</code> for <em>not</em>. Put parentheses around each comparison so Python evaluates the comparisons before combining their results. The ordinary Python keywords <code>and</code> and <code>or</code> expect a single truth value from each operand.</p>
+</div>
 </section>
 <section id="sorting" class="level3">
-<h3 class="anchored" data-anchor-id="sorting">Sorting</h3>
-<p>Sorting data sequentially in Pandas is very simple.</p>
-<p><code>.sort_values()</code> orders the matrix by a specific column.</p>
-<ul>
-<li>The column is specified using the <strong>by</strong> parameter</li>
-<li>You can adjust sorting by ascending/descending order by setting the Boolean on the <strong>ascending</strong> parameter.</li>
-</ul>
-<div id="aa50955c" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sort from highest profit to lowest</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>sorted_data <span class="op">=</span> df.sort_values(by<span class="op">=</span><span class="st">'Profit'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># View the top 3 most profitable rows</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sorted_data.head(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="sorting">Sorting by a value</h3>
+<p>To find the three most profitable line items, put the largest profits first and inspect the first three rows.</p>
+<div id="07fd8342" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sort from highest profit to lowest</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sorted_data <span class="op">=</span> df.sort_values(by<span class="op">=</span><span class="st">'Profit'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># View the top 3 most profitable rows</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sorted_data.head(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     Row ID        Order ID  Order Date   Ship Date       Ship Mode  \
 6826   6827  CA-2017-118689   10/2/2017   10/9/2017  Standard Class   
@@ -811,24 +745,21 @@ Name: Discount, Length: 10800, dtype: float64</code></pre>
 [3 rows x 21 columns]</code></pre>
 </div>
 </div>
+<p><code>ascending=False</code> gives us descending order. The original index labels travel with the rows. The first row in the sorted output can therefore have a label other than zero. Also notice that we sorted <code>df</code>, so we’re searching the full table here, including items sold without a discount.</p>
 </section>
-<section id="handling-missing-data" class="level3">
-<h3 class="anchored" data-anchor-id="handling-missing-data">Handling Missing Data</h3>
-<p><code>NaN</code> stands for “Not a Number” (a blank cell in the CSV). We mentioned other versions earlier like <code>NaT</code> (Not a Time)</p>
-<p>In general, you cannot do mathematics with missing data.</p>
-<ul>
-<li>Calculations that involve <code>NaN</code> resolve to <code>NaN</code>.</li>
-<li>Calculations that involve <code>None</code> throw an exception.</li>
-</ul>
-<p><code>.dropna()</code> removes any row containing a <code>NaN</code>.</p>
-<p>The safest decision is to drop the corrupted observation entirely.</p>
-<p>There exist methods to interpolate the missing value(s), but these should be used cautiously.</p>
-<div id="8772fadf" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># See how many missing values exist</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isna().<span class="bu">sum</span>())</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop the corrupted rows permanently</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.dropna()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="handling-missing-data" class="level2">
+<h2 class="anchored" data-anchor-id="handling-missing-data">Prepare the data for calculations</h2>
+<section id="deciding-which-rows-to-keep" class="level3">
+<h3 class="anchored" data-anchor-id="deciding-which-rows-to-keep">Deciding which rows to keep</h3>
+<p>Pandas recognizes several ways of representing missing information, including <code>NaN</code> for missing numeric data, <code>NaT</code> for missing dates or times, <code>None</code>, and <code>pd.NA</code>. Each <code>True</code> from <code>isna()</code> contributes one to the corresponding column’s sum.</p>
+<p>Read the counts in the next example before deciding what the last line will remove.</p>
+<div id="dd376b83" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># See how many missing values exist</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isna().<span class="bu">sum</span>())</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop the corrupted rows permanently</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.dropna()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Row ID             0
 Order ID           0
@@ -854,19 +785,49 @@ Profit           806
 dtype: int64</code></pre>
 </div>
 </div>
+<div class="example-box">
+<p><strong>Where did the missing values come from?</strong></p>
+<p>Open the course CSV as text and look just after the final sales line. Two smaller tables follow it. One starts with <code>Person,Region</code> and the other with <code>Returned,Order ID</code>. Both have only two fields. Pandas reads those records under the original 21 column headings, leaving the remaining fields empty.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Records in this file</th>
+<th style="text-align: right;">Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sales lines</td>
+<td style="text-align: right;">9,994</td>
+</tr>
+<tr class="even">
+<td>Additional two-field rows, including headings</td>
+<td style="text-align: right;">806</td>
+</tr>
+<tr class="odd">
+<td>Total rows read</td>
+<td style="text-align: right;">10,800</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>Sales</code> column has 806 missing entries. The <code>Postal Code</code> column has 817. The difference tells us that <strong>11 sales lines are also missing a postal code</strong>.</p>
+<p>The example uses <code>df.dropna()</code>, which removes every row with at least one missing entry. That leaves 9,983 sales lines for the calculations below. Reassigning <code>df</code> changes our working table. The original CSV remains available.</p>
+</div>
+<p>Would we discard a valid sale because the postal code is missing if all we wanted was total sales by region? We have both pieces of information we need. We can choose the required columns explicitly.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> pd.read_csv(<span class="st">'superstore.csv'</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>regional_data <span class="op">=</span> raw.dropna(subset<span class="op">=</span>[<span class="st">'Region'</span>, <span class="st">'Sales'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This alternative keeps all 9,994 sales lines in this file. It uses a separate variable so the remaining examples still use the same 9,983 rows. Once we’ve removed rows from <code>df</code>, applying a narrower filter to it cannot bring those rows back.</p>
+<div class="note-box">
+<p>A missing reading and a reading of zero have different meanings. Arithmetic with a missing value often produces another missing value, while many Pandas summaries skip missing entries by default. Before reporting an average, check how many observations contributed. Filling or interpolating a gap also requires a reason to believe the replacement is appropriate.</p>
+</div>
 </section>
-</section>
-<section id="calculated-columns-pandas-vectorization" class="level2">
-<h2 class="anchored" data-anchor-id="calculated-columns-pandas-vectorization">Calculated Columns (Pandas Vectorization)</h2>
-<p>We can create brand new columns using the data we already have. Pandas handles the row-by-row iteration automatically (just like NumPy).</p>
-<pre><code># Calculate Power (P = V * I)
-
-df['Power_Watts'] = df['Voltage'] * df['Current']</code></pre>
-<p>Using calculated columns is much cleaner than writing a for loop to iterate through thousands of rows.</p>
-<div id="8d64b492" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'Profit_Per_Unit'</span>] <span class="op">=</span> df[<span class="st">'Profit'</span>] <span class="op">/</span> df[<span class="st">'Quantity'</span>]</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="calculated-columns-pandas-vectorization" class="level3">
+<h3 class="anchored" data-anchor-id="calculated-columns-pandas-vectorization">Calculating a new column</h3>
+<p>How much profit did we earn per unit on each line? Divide the line’s profit by its quantity. As with NumPy, we can express the calculation for an entire column without writing a loop.</p>
+<div id="250e597f" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'Profit_Per_Unit'</span>] <span class="op">=</span> df[<span class="st">'Profit'</span>] <span class="op">/</span> df[<span class="st">'Quantity'</span>]</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Row ID        Order ID  Order Date   Ship Date       Ship Mode Customer ID  \
 0      1  CA-2017-152156   11/8/2017  11/11/2017    Second Class    CG-12520   
@@ -906,53 +867,43 @@ df['Power_Watts'] = df['Voltage'] * df['Current']</code></pre>
 [5 rows x 22 columns]</code></pre>
 </div>
 </div>
+<p>For the first line, <span class="math inline">41.9136 / 2 = 20.9568</span> per unit. We still have one row per line item. We’ve added a measurement to each row. Before using this calculation on a new file, check for zero quantities.</p>
+<p>For a lab table called <code>readings</code> with voltage in volts and current in amperes, the same pattern gives us electrical power in watts.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>readings[<span class="st">'Power_Watts'</span>] <span class="op">=</span> readings[<span class="st">'Voltage'</span>] <span class="op">*</span> readings[<span class="st">'Current'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="text-scrubbing" class="level2">
-<h2 class="anchored" data-anchor-id="text-scrubbing">Text Scrubbing</h2>
-<p>Sometimes numbers are accidentally imported as strings because of symbols (e.g., “$1,000”).</p>
-<p>We use <code>.str</code> to access string methods, and <code>.astype()</code> to cast them back to numbers.</p>
-<pre><code>1. Replace the comma with nothing
-
-df['Cost'] = df['Cost'].str.replace(',', '')
-
-2. Strip accidental blank spaces
-
-df['Cost'] = df['Cost'].str.strip()
-
-3. Convert the clean text back into a float for math
-
-df['Cost'] = df['Cost'].astype(float) </code></pre>
+<section id="text-scrubbing" class="level3">
+<h3 class="anchored" data-anchor-id="text-scrubbing">Cleaning numeric text</h3>
+<p>A cost recorded as <code>"$1,000"</code> may arrive as text. Suppose <code>costs['Cost']</code> contains dollar amounts written with commas as thousands separators. We can use <code>.str</code> to apply string methods to each entry before converting the column.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> costs[<span class="st">'Cost'</span>].<span class="bu">str</span>.strip()</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> clean.<span class="bu">str</span>.replace(<span class="st">'$'</span>, <span class="st">''</span>, regex<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> clean.<span class="bu">str</span>.replace(<span class="st">','</span>, <span class="st">''</span>, regex<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>costs[<span class="st">'Cost'</span>] <span class="op">=</span> clean.astype(<span class="bu">float</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The intermediate text is <code>"1000"</code>. Only the last step converts it to a number. If the source uses a comma as a decimal separator, removing it would change the magnitude of the measurement.</p>
 </section>
-<section id="time-and-dates" class="level2">
-<h2 class="anchored" data-anchor-id="time-and-dates">Time and Dates</h2>
-<p>Python reads dates as “dumb” strings by default. <code>pd.to_datetime()</code> converts them into “smart” timestamps. The <code>.dt</code> accessor extracts specific features. (month, year, day of week).</p>
-<pre><code>1. Convert the string column to datetime objects
-
-df['Date'] = pd.to_datetime(df['Date_String'])
-
-2. Extract the month as a new numeric column (1-12)
-
-df['Month'] = df['Date'].dt.month `</code></pre>
+<section id="time-and-dates" class="level3">
+<h3 class="anchored" data-anchor-id="time-and-dates">Working with dates</h3>
+<p>The text <code>"11/8/2017"</code> could mean different dates depending on who recorded it. Our file uses month, day, and year. We can specify that order when we convert the text to timestamps.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>dates <span class="op">=</span> pd.to_datetime(df[<span class="st">'Order Date'</span>], <span class="bu">format</span><span class="op">=</span><span class="st">'%m/</span><span class="sc">%d</span><span class="st">/%Y'</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>months <span class="op">=</span> dates.dt.month</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>.dt</code> accessor gives us date components such as <code>.year</code>, <code>.month</code>, and <code>.dayofweek</code>. If we group by month number alone, January of every year goes into the same group. Keep the year as well if we want a chronological monthly record.</p>
+</section>
 </section>
 <section id="aggregation" class="level2">
-<h2 class="anchored" data-anchor-id="aggregation">Aggregation</h2>
-<p>How do we find the average profit per day?</p>
-<p>Or the postal code with the highest number of total sales?</p>
-<p>We can use the <code>groupby()</code> method, likely the most powerful single tool in Pandas<strong>.</strong></p>
-<p>The process has three steps:</p>
-<ol type="1">
-<li>Split the data into categories.</li>
-<li>Apply math.</li>
-<li>Combine the results.</li>
-</ol>
-<div id="f0de9b11" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop rows where the date column is NaT</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.dropna(subset<span class="op">=</span>[<span class="st">'Order Date'</span>])</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>appd <span class="op">=</span> df.groupby(<span class="st">'Order Date'</span>)[<span class="st">'Profit'</span>].mean() <span class="co">#average profit per day</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(appd.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="aggregation">Summarize observations by group</h2>
+<section id="choosing-what-to-average" class="level3">
+<h3 class="anchored" data-anchor-id="choosing-what-to-average">Choosing what to average</h3>
+<p>How much profit did we earn on a typical line item sold on a given day? We need a separate average for each order date.</p>
+<div class="core-box">
+<p>With <code>groupby()</code>, we specify which rows belong together. We then choose the values to summarize and the calculation to perform. Read <code>df.groupby('Order Date')['Profit'].mean()</code> as “for each order date, take the mean of the profit entries on that date.”</p>
+</div>
+<div id="2845d794" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop rows where the date column is NaT</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.dropna(subset<span class="op">=</span>[<span class="st">'Order Date'</span>])</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>appd <span class="op">=</span> df.groupby(<span class="st">'Order Date'</span>)[<span class="st">'Profit'</span>].mean() <span class="co">#average profit per day</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(appd.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Order Date
 1/1/2018     -18.14109
@@ -963,12 +914,51 @@ df['Month'] = df['Date'].dt.month `</code></pre>
 Name: Profit, dtype: float64</code></pre>
 </div>
 </div>
-<div id="1bd38001" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Find the top 3 area codes by total sales</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>appd <span class="op">=</span> df.groupby(<span class="st">'Postal Code'</span>)[<span class="st">'Sales'</span>].<span class="bu">sum</span>().nlargest(<span class="dv">3</span>)</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(appd.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first line checks for missing dates again. It removes no additional rows after the earlier <code>dropna()</code>. Grouping here uses the original date labels, so the first labels displayed need not be the earliest dates.</p>
+<div class="example-box">
+<p><strong>What does a daily average mean?</strong></p>
+<p>On November 8, 2017, our working table contains the two lines from the first order in the preview. Their profits are 41.9136 and 219.5820.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Calculation</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How much profit did the two lines generate together?</td>
+<td><code>41.9136 + 219.5820</code></td>
+<td style="text-align: right;">261.4956</td>
+</tr>
+<tr class="even">
+<td>What was the average profit per line that day?</td>
+<td><code>261.4956 / 2</code></td>
+<td style="text-align: right;">130.7478</td>
+</tr>
+</tbody>
+</table>
+<p>The second number is what the preceding code computes for that date. To find the average <strong>daily total</strong> across dates with sales, first calculate a total for each date, then average those totals.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>daily_profit <span class="op">=</span> df.groupby(<span class="st">'Order Date'</span>)[<span class="st">'Profit'</span>].<span class="bu">sum</span>()</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>average_daily_profit <span class="op">=</span> daily_profit.mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A day with no records has no group. Including such days in an average requires deciding which dates belong in the study.</p>
+</div>
+</section>
+<section id="ranking-groups-by-total-sales" class="level3">
+<h3 class="anchored" data-anchor-id="ranking-groups-by-total-sales">Ranking groups by total sales</h3>
+<p>Which three postal codes have the highest total sales? We have to add the sales within each postal code before ranking them. Ranking individual lines first would answer a different question.</p>
+<div id="7a03a472" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Find the top 3 area codes by total sales</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>appd <span class="op">=</span> df.groupby(<span class="st">'Postal Code'</span>)[<span class="st">'Sales'</span>].<span class="bu">sum</span>().nlargest(<span class="dv">3</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(appd.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Postal Code
 10024.0    78697.182
@@ -977,11 +967,11 @@ Name: Profit, dtype: float64</code></pre>
 Name: Sales, dtype: float64</code></pre>
 </div>
 </div>
-<p>We see that the Postal Codes here are floats. But these are an identifier and not a quantity, so it is a good idea to change the type. We can fix this using the <code>astype</code> method and casting as an integer.</p>
-<div id="0899525a" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'Postal Code'</span>] <span class="op">=</span> df[<span class="st">'Postal Code'</span>].astype(<span class="st">'Int64'</span>)</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">'Postal Code'</span>].head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The postal codes appear as floating-point numbers. The following conversion uses the nullable integer type <code>Int64</code> to remove the decimal part from whole-number codes.</p>
+<div id="b12de0c3" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'Postal Code'</span>] <span class="op">=</span> df[<span class="st">'Postal Code'</span>].astype(<span class="st">'Int64'</span>)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">'Postal Code'</span>].head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0    42420
 1    42420
@@ -991,66 +981,102 @@ Name: Sales, dtype: float64</code></pre>
 Name: Postal Code, dtype: Int64</code></pre>
 </div>
 </div>
-<pre><code>
-# Convert a string column to datetime objects
-
-df['Date'] = pd.to_datetime(df['Date_String'])
-
-# Extract the month as a new numeric column (1-12)
-
-df['Month'] = df['Date'].dt.month</code></pre>
+<p>Postal codes are identifiers. If leading zeros matter, preserve them when reading the original text, for example with <code>pd.read_csv('superstore.csv', dtype={'Postal Code': 'string'})</code>. Converting to integers cannot restore leading zeros already lost.</p>
+</section>
 <section id="useful-distinctions" class="level3">
-<h3 class="anchored" data-anchor-id="useful-distinctions">Useful Distinctions</h3>
-<p><strong>Aggregation</strong> (<code>sum()</code>, <code>mean()</code>, <code>count()</code>) computes one value per group.</p>
-<p><strong>Reduction</strong> (<code>max()</code>, <code>min()</code>) computes one value from the entire Series.</p>
-<ul>
-<li>A <strong>series</strong> can be viewed as a single column in the DataFrame.</li>
-</ul>
-<p><strong>Index retrieval</strong> (<code>idxmax()</code>, <code>idxmin()</code>) tells you <em>which label</em> produced that maximum or minimum.</p>
+<h3 class="anchored" data-anchor-id="useful-distinctions">Values, counts, and labels</h3>
+<div class="reference-box">
+<p>Suppose <code>s = df['Sales']</code> and <code>g = df.groupby('Region')['Sales']</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Expression</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What is the largest line sale overall?</td>
+<td><code>s.max()</code></td>
+</tr>
+<tr class="even">
+<td>Which index label has the first largest sale?</td>
+<td><code>s.idxmax()</code></td>
+</tr>
+<tr class="odd">
+<td>What is the smallest sale in each region?</td>
+<td><code>g.min()</code></td>
+</tr>
+<tr class="even">
+<td>Which label has the first smallest sale in each region?</td>
+<td><code>g.idxmin()</code></td>
+</tr>
+<tr class="odd">
+<td>How many sales values are present in each region?</td>
+<td><code>g.count()</code></td>
+</tr>
+<tr class="even">
+<td>How many rows are in each region?</td>
+<td><code>g.size()</code></td>
+</tr>
+<tr class="odd">
+<td>How many distinct orders are in the table?</td>
+<td><code>df['Order ID'].nunique()</code></td>
+</tr>
+</tbody>
+</table>
+<p>The same operation can summarize a whole Series or each group separately. Look at what comes before the method.</p>
+</div>
 </section>
 <section id="performing-mathematics-on-dataframes" class="level3">
-<h3 class="anchored" data-anchor-id="performing-mathematics-on-dataframes">Performing Mathematics on DataFrames</h3>
-<p>More complicated mathematical operations will require you to cast the DataFrame to a NumPy array. This is done using the <code>.to_numpy()</code> method.</p>
-<p>Note that there can be no text or <code>NaN</code> values in the columns that are cast into an array if you want to receive valid output.</p>
-<div id="8d35c6c6" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> df[<span class="st">'Sales'</span>].to_numpy()</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data.mean())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="performing-mathematics-on-dataframes">Comparing NumPy, Pandas, and a loop</h3>
+<p>Suppose we want the mean sale across all retained lines. If we need a NumPy array for another calculation, we can extract the values with <code>to_numpy()</code>. The resulting array no longer carries the Series index.</p>
+<div id="3fb8b516" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> df[<span class="st">'Sales'</span>].to_numpy()</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data.mean())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>229.21681761995393</code></pre>
 </div>
 </div>
-<p>Simple operations can be done on the DataFrame itself, especially a single series associated with it.</p>
-<div id="63bc8d5a" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"Sales"</span>].mean())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We can also ask the Series directly.</p>
+<div id="2f78f747" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"Sales"</span>].mean())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>229.21681761995393</code></pre>
 </div>
 </div>
-<p>We can also iterate through using the standard Python for loop syntax. However, Pandas specific operations are both shorter to write and more efficient.</p>
-<div id="987fe01a" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Also the mean of the sales series</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> df[<span class="st">'Sales'</span>]:</span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    s <span class="op">+=</span> i</span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s<span class="op">/</span><span class="bu">len</span>(df[<span class="st">'Sales'</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Finally, recall the accumulator from our lecture on loops.</p>
+<div id="ca609f03" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Also the mean of the sales series</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> df[<span class="st">'Sales'</span>]:</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    s <span class="op">+=</span> i</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s<span class="op">/</span><span class="bu">len</span>(df[<span class="st">'Sales'</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>229.21681761994947</code></pre>
 </div>
 </div>
+<p>All three use the same sales values here. The loop shows us precisely what goes into the numerator and denominator. If some sales were missing, the Pandas mean would normally skip them, while a NumPy mean on an array containing <code>NaN</code> would return <code>NaN</code>.</p>
 </section>
-<section id="multiple-aggregations" class="level3">
-<h3 class="anchored" data-anchor-id="multiple-aggregations">Multiple Aggregations</h3>
-<p>Often, we need different math for different columns at the same time. The <code>.agg()</code> method takes a dictionary: <code>{ 'ColumnName': 'math_operation' }</code>.</p>
-<p>This can complete enormous tasks in a single computational pass.</p>
-<div id="10988a90" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Find the total, average, maximum, and minimum sales by region.</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Region'</span>)[<span class="st">'Sales'</span>].agg([<span class="st">'sum'</span>, <span class="st">'mean'</span>, <span class="st">'max'</span>, <span class="st">'min'</span>]))</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="multiple-aggregations" class="level2">
+<h2 class="anchored" data-anchor-id="multiple-aggregations">Build a summary table</h2>
+<section id="several-statistics-for-one-column" class="level3">
+<h3 class="anchored" data-anchor-id="several-statistics-for-one-column">Several statistics for one column</h3>
+<p>Suppose we want to compare the total, average, largest, and smallest sales in each region. We can pass a list of operations to <code>agg()</code>.</p>
+<div id="52eace21" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Find the total, average, maximum, and minimum sales by region.</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Region'</span>)[<span class="st">'Sales'</span>].agg([<span class="st">'sum'</span>, <span class="st">'mean'</span>, <span class="st">'max'</span>, <span class="st">'min'</span>]))</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                 sum        mean        max    min
 Region                                            
@@ -1060,21 +1086,18 @@ South    391721.9050  241.803645  22638.480  1.167
 West     725457.8245  226.493233  13999.960  0.990</code></pre>
 </div>
 </div>
+<p>Each row now describes one region. We can compare a region’s largest sale with its mean without going back to the individual records.</p>
 </section>
 <section id="different-aggregations-for-different-columns" class="level3">
-<h3 class="anchored" data-anchor-id="different-aggregations-for-different-columns">Different Aggregations for Different Columns</h3>
-<p>We can run simultaneous aggregations by passing a dictionary into the <code>.agg</code> method.</p>
-<ul>
-<li>The key is the name of the column, and its value is the operation.</li>
-<li>Operations used must accept a series and return a single value.</li>
-</ul>
-<div id="909869c1" class="cell" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Region'</span>).agg({</span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>                        <span class="st">'Sales'</span>: <span class="st">'sum'</span>,</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>                        <span class="st">'Profit'</span>: <span class="st">'mean'</span>,</span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>                        <span class="st">'Discount'</span>: <span class="st">'max'</span>,</span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>                        <span class="st">'Quantity'</span>: <span class="st">'sum'</span>}))</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="different-aggregations-for-different-columns">A different calculation for each column</h3>
+<p>A dictionary lets us pair a column with the operation we want. In the next table, read the dictionary before interpreting the headings. Does <code>Profit</code> represent total profit or mean profit?</p>
+<div id="e9f4fd2d" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Region'</span>).agg({</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>                        <span class="st">'Sales'</span>: <span class="st">'sum'</span>,</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>                        <span class="st">'Profit'</span>: <span class="st">'mean'</span>,</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>                        <span class="st">'Discount'</span>: <span class="st">'max'</span>,</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>                        <span class="st">'Quantity'</span>: <span class="st">'sum'</span>}))</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>               Sales     Profit  Discount  Quantity
 Region                                             
@@ -1084,15 +1107,19 @@ South    391721.9050  28.857673       0.7    6209.0
 West     725457.8245  33.849032       0.7   12266.0</code></pre>
 </div>
 </div>
-<p>Note that you are not limited to pre-built aggregation functions. You can define operations yourself by creating a function that accepts a Pandas series and returns a single value.</p>
-<div id="eb860a2d" class="cell" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="bu">range</span>(series):</span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> series.<span class="bu">max</span>() <span class="op">-</span> series.<span class="bu">min</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here <code>Profit</code> is the mean per line, while <code>Sales</code> and <code>Quantity</code> are totals. The largest discount appears under <code>Discount</code>. The column names alone leave quite a bit for the reader to remember.</p>
+</section>
+<section id="supplying-a-function" class="level3">
+<h3 class="anchored" data-anchor-id="supplying-a-function">Supplying a function</h3>
+<p>We can also supply a function that takes a Series and returns one summary value. The statistical range measures the distance from the smallest observation to the largest.</p>
+<div id="4dbca727" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="bu">range</span>(series):</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> series.<span class="bu">max</span>() <span class="op">-</span> series.<span class="bu">min</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>We have an issue here is that “Sales” is ambiguous for what we are performing by the aggregation. To make our operations obvious, we can use named aggregations to rename the displayed column names.</p>
-<div id="3734b2f2" class="cell" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Region'</span>).agg({<span class="st">'Sales'</span>: <span class="bu">range</span>,}))</span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This definition reuses the name of Python’s built-in <code>range()</code>. In your own programs, a name like <code>sales_range</code> will keep the built-in available for loops. Here we pass the function itself so Pandas can call it on each group.</p>
+<div id="2681926a" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Region'</span>).agg({<span class="st">'Sales'</span>: <span class="bu">range</span>,}))</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             Sales
 Region            
@@ -1102,21 +1129,21 @@ South    22637.313
 West     13998.970</code></pre>
 </div>
 </div>
+<p>The heading still reads <code>Sales</code>, even though the entries are now differences between extremes. Let’s make the calculations visible in the headings.</p>
 </section>
 <section id="named-aggregations" class="level3">
-<h3 class="anchored" data-anchor-id="named-aggregations">Named Aggregations</h3>
-<p>We can rename the displayed column names using a variable assignment inside the aggregation.</p>
-<p>For <code>TotalSales=(”Sales”, sum)</code>the resulting column name of the sum of sales by category is <strong>TotalSales</strong>.</p>
-<div id="47a3c922" class="cell" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Category'</span>).agg(</span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>            TotalSales<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'sum'</span>),</span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>            AvgSale<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'mean'</span>),</span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>            TotalProfit<span class="op">=</span>(<span class="st">'Profit'</span>, <span class="st">'sum'</span>),</span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>            AvgProfit<span class="op">=</span>(<span class="st">'Profit'</span>, <span class="st">'mean'</span>),</span>
-<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>            Orders<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'count'</span>))</span>
-<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>          ).<span class="bu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="named-aggregations">Naming the results</h3>
+<p>In <code>TotalSales=('Sales', 'sum')</code>, the name on the left becomes the heading. The pair on the right specifies the source column and the operation.</p>
+<div id="1e983a72" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Category'</span>).agg(</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>            TotalSales<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'sum'</span>),</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>            AvgSale<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'mean'</span>),</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>            TotalProfit<span class="op">=</span>(<span class="st">'Profit'</span>, <span class="st">'sum'</span>),</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>            AvgProfit<span class="op">=</span>(<span class="st">'Profit'</span>, <span class="st">'mean'</span>),</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>            Orders<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'count'</span>))</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>          ).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                 TotalSales  AvgSale  TotalProfit  AvgProfit  Orders
 Category                                                            
@@ -1125,18 +1152,21 @@ Office Supplies   716837.52   119.08    121885.04      20.25    6020
 Technology        834554.27   452.58    145007.66      78.64    1844</code></pre>
 </div>
 </div>
+<div class="note-box">
+<p>The heading <code>Orders</code> deserves a closer look. The calculation <code>('Sales', 'count')</code> counts nonmissing sales entries. An order containing two lines in the same category contributes twice. To count distinct orders within each category, use <code>Orders=('Order ID', 'nunique')</code>. An order that spans categories can still appear in more than one category’s count.</p>
+</div>
 </section>
 <section id="several-statistics-for-several-columns" class="level3">
-<h3 class="anchored" data-anchor-id="several-statistics-for-several-columns">Several Statistics for Several Columns</h3>
-<p>We can produce multiple statistics across multiple columns. The same dictionary format is used for the <code>.agg</code> method and the value is now a list of operations.</p>
-<div id="671d7034" class="cell" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Category'</span>).agg({</span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>            <span class="st">'Sales'</span>: [<span class="st">'sum'</span>, <span class="st">'mean'</span>],</span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>            <span class="st">'Profit'</span>: [<span class="st">'sum'</span>, <span class="st">'mean'</span>],</span>
-<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">'Quantity'</span>: [<span class="st">'sum'</span>, <span class="st">'max'</span>]})</span>
-<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>          ).<span class="bu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="several-statistics-for-several-columns">Several statistics for several columns</h3>
+<p>Using a list of operations for each dictionary entry gives us two levels of column labels. Read the top level for the measurement and the second level for the calculation.</p>
+<div id="fcff9b40" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">'Category'</span>).agg({</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>            <span class="st">'Sales'</span>: [<span class="st">'sum'</span>, <span class="st">'mean'</span>],</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>            <span class="st">'Profit'</span>: [<span class="st">'sum'</span>, <span class="st">'mean'</span>],</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">'Quantity'</span>: [<span class="st">'sum'</span>, <span class="st">'max'</span>]})</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>          ).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                     Sales             Profit        Quantity      
                        sum    mean        sum   mean      sum   max
@@ -1146,19 +1176,19 @@ Office Supplies  716837.52  119.08  121885.04  20.25  22878.0  14.0
 Technology       834554.27  452.58  145007.66  78.64   6925.0  14.0</code></pre>
 </div>
 </div>
+<p>Here <code>Quantity</code> has a sum and a maximum, while <code>Sales</code> and <code>Profit</code> each have a sum and a mean. The call to <code>round(2)</code> rounds the summary after the calculations.</p>
 </section>
-<section id="two-level-groupby-with-multiple-aggregations" class="level3">
-<h3 class="anchored" data-anchor-id="two-level-groupby-with-multiple-aggregations">Two-level groupby with Multiple Aggregations</h3>
-<p>What if we want to evaluate the profit, sales, and average discount across the different categories of goods by region?</p>
-<p>We can include multiple levels in the groupby simply by using a list of series names.</p>
-<div id="10acfd81" class="cell" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby([<span class="st">'Region'</span>, <span class="st">'Category'</span>]).agg(</span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>            Sales<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'sum'</span>),</span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>            Profit<span class="op">=</span>(<span class="st">'Profit'</span>, <span class="st">'sum'</span>),</span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>            AvgDiscount<span class="op">=</span>(<span class="st">'Discount'</span>, <span class="st">'mean'</span>))</span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>          ).<span class="bu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="grouping-by-region-and-category" class="level3">
+<h3 class="anchored" data-anchor-id="grouping-by-region-and-category">Grouping by region and category</h3>
+<p>We can now return to our opening question. How much profit did each category generate in each region? A list of grouping columns gives us one group for each observed combination.</p>
+<div id="9cae45ee" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby([<span class="st">'Region'</span>, <span class="st">'Category'</span>]).agg(</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>            Sales<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'sum'</span>),</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>            Profit<span class="op">=</span>(<span class="st">'Profit'</span>, <span class="st">'sum'</span>),</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>            AvgDiscount<span class="op">=</span>(<span class="st">'Discount'</span>, <span class="st">'mean'</span>))</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>          ).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                             Sales    Profit  AvgDiscount
 Region  Category                                         
@@ -1176,14 +1206,15 @@ West    Furniture        252612.74  11504.95         0.13
         Technology       251991.83  44303.65         0.13</code></pre>
 </div>
 </div>
-<p>What if we wish to find which category is most profitable in each region?</p>
-<div id="09118f3d" class="cell" data-execution_count="27">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby([<span class="st">'Region'</span>, <span class="st">'Category'</span>]).agg(</span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>            TotalSales<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'sum'</span>),</span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>            TotalProfit<span class="op">=</span>(<span class="st">'Profit'</span>, <span class="st">'sum'</span>)).sort_values(<span class="st">'TotalProfit'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>           )</span>
-<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The row labels have two levels, a <strong>MultiIndex</strong>. When Pandas prints adjacent rows for the same region, it may display the region name only once. The blank space indicates a repeated label.</p>
+<p>Let’s arrange the combinations from highest to lowest total profit.</p>
+<div id="ff084f7d" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby([<span class="st">'Region'</span>, <span class="st">'Category'</span>]).agg(</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>            TotalSales<span class="op">=</span>(<span class="st">'Sales'</span>, <span class="st">'sum'</span>),</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>            TotalProfit<span class="op">=</span>(<span class="st">'Profit'</span>, <span class="st">'sum'</span>)).sort_values(<span class="st">'TotalProfit'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>           )</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                          TotalSales  TotalProfit
 Region  Category                                 
@@ -1201,32 +1232,27 @@ East    Furniture        203171.1040    1854.2388
 Central Furniture        163797.1638   -2871.0494</code></pre>
 </div>
 </div>
-<p>Note that the empty space by office supplies is Pandas omitting the identical region name (south) to prevent repeats.</p>
+<p>This ranks all region–category pairs together. To find the most profitable category <em>within each region</em>, read down the sorted table and keep the first occurrence of each region. We can express that last step directly.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>leaders <span class="op">=</span> summary.groupby(level<span class="op">=</span><span class="st">'Region'</span>, sort<span class="op">=</span><span class="va">False</span>).head(<span class="dv">1</span>)</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(leaders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The existing order matters. The first row encountered for each region has the highest total profit because we sorted first. If two categories tie, this selects just the first of them.</p>
+<p>For the 9,983 retained lines, Technology leads in Central, East, and South. Office Supplies leads in West. Look closely at the South. Technology earned 19,991.83 in profit and Office Supplies earned 19,986.39, a difference of just 5.44. Rounding both totals to the nearest hundred would hide that difference. Rank using the original values and round for display afterward.</p>
 </section>
 </section>
 <section id="reshaping" class="level2">
-<h2 class="anchored" data-anchor-id="reshaping">Reshaping</h2>
+<h2 class="anchored" data-anchor-id="reshaping">Reshape a table</h2>
 <section id="pivot-tables" class="level3">
-<h3 class="anchored" data-anchor-id="pivot-tables">Pivot Tables</h3>
-<p>Sometimes data is too “tall” to read easily. <code>pivot_table</code> reshapes data to look exactly like an Excel pivot table, turning unique row values into new columns.</p>
-<pre><code>monthly_view = df.pivot_table(
-    
-        index='', # What stays as rows
-        columns='', # What becomes the new columns
-        values='', # What fills the cells
-        aggfunc='' # How to handle duplicates
-    )</code></pre>
-<p>We can use pivot tables much the same way as groupby.</p>
-<p>Both below compute the same summary.</p>
-<div id="ef532858" class="cell" data-execution_count="28">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>pt <span class="op">=</span> df.pivot_table(</span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">'Sales'</span>,</span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">'Region'</span>,</span>
-<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">'Category'</span>,</span>
-<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>    aggfunc<span class="op">=</span><span class="st">'sum'</span></span>
-<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="pivot-tables">Comparing categories side by side</h3>
+<p>Instead of scanning a long list of pairs, we might want to compare all categories across a single row. Let’s use sales totals to see how a <strong>pivot table</strong> arranges the results.</p>
+<div id="bfe21d88" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>pt <span class="op">=</span> df.pivot_table(</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">'Sales'</span>,</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">'Region'</span>,</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">'Category'</span>,</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>    aggfunc<span class="op">=</span><span class="st">'sum'</span></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Category    Furniture  Office Supplies  Technology
 Region                                            
@@ -1236,10 +1262,11 @@ South     117298.6840       125651.313  148771.908
 West      252612.7435       220853.249  251991.832</code></pre>
 </div>
 </div>
-<div id="de31f2f5" class="cell" data-execution_count="29">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>gb <span class="op">=</span> df.groupby([<span class="st">'Region'</span>, <span class="st">'Category'</span>])[<span class="st">'Sales'</span>].<span class="bu">sum</span>()</span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Find the row for West and the column for Furniture. The value at their intersection is the sum of sales for all retained furniture lines in the West, approximately 252,612.74. Now find that same value in the following output.</p>
+<div id="e755e7b2" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>gb <span class="op">=</span> df.groupby([<span class="st">'Region'</span>, <span class="st">'Category'</span>])[<span class="st">'Sales'</span>].<span class="bu">sum</span>()</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Region   Category       
 Central  Furniture          163797.1638
@@ -1257,21 +1284,50 @@ West     Furniture          252612.7435
 Name: Sales, dtype: float64</code></pre>
 </div>
 </div>
-<p>The difference is in how the result is arranged:</p>
-<ul>
-<li><p><code>groupby()</code> leaves both grouping variables in the index (or MultiIndex).</p></li>
-<li><p><code>pivot_table()</code> places one grouping variable into columns, producing a cross-tab that resembles an Excel pivot table.</p></li>
-</ul>
-<p>Multiple values can be used by passing in a list.</p>
-<div id="bd8dc916" class="cell" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>pivot <span class="op">=</span> df.pivot_table(</span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span>[<span class="st">'Sales'</span>, <span class="st">'Profit'</span>],</span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">'Region'</span>,</span>
-<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">'Category'</span>,</span>
-<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>    aggfunc<span class="op">=</span><span class="st">'sum'</span></span>
-<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pivot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The calculation is the same. The grouped Series puts both labels in the index, while the pivot table places categories across the top.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Pivot argument</th>
+<th>Decision</th>
+<th>In this example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>index</code></td>
+<td>What identifies a row?</td>
+<td><code>'Region'</code></td>
+</tr>
+<tr class="even">
+<td><code>columns</code></td>
+<td>What identifies a column?</td>
+<td><code>'Category'</code></td>
+</tr>
+<tr class="odd">
+<td><code>values</code></td>
+<td>What do we measure?</td>
+<td><code>'Sales'</code></td>
+</tr>
+<tr class="even">
+<td><code>aggfunc</code></td>
+<td>How do we combine matching lines?</td>
+<td><code>'sum'</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>We can supply a list of measurements to get a separate set of category columns for each one.</p>
+<div id="d24acea4" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>pivot <span class="op">=</span> df.pivot_table(</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span>[<span class="st">'Sales'</span>, <span class="st">'Profit'</span>],</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">'Region'</span>,</span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">'Category'</span>,</span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>    aggfunc<span class="op">=</span><span class="st">'sum'</span></span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pivot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>              Profit                                    Sales                  \
 Category   Furniture Office Supplies  Technology    Furniture Office Supplies   
@@ -1290,18 +1346,18 @@ South     148771.908
 West      251991.832  </code></pre>
 </div>
 </div>
-<p>Passing the margins flag generates an all column and row.</p>
-<div id="babe49a9" class="cell" data-execution_count="31">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>pivot <span class="op">=</span> df.pivot_table(</span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">'Sales'</span>,</span>
-<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">'Region'</span>,</span>
-<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">'Category'</span>,</span>
-<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>    aggfunc<span class="op">=</span><span class="st">'sum'</span>,</span>
-<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>    margins<span class="op">=</span><span class="va">True</span></span>
-<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pivot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To include totals for each row and column, set <code>margins=True</code>. Look for the row and column labeled <code>All</code>.</p>
+<div id="bb482d9f" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>pivot <span class="op">=</span> df.pivot_table(</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">'Sales'</span>,</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">'Region'</span>,</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">'Category'</span>,</span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>    aggfunc<span class="op">=</span><span class="st">'sum'</span>,</span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>    margins<span class="op">=</span><span class="va">True</span></span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-10"><a href="#cb64-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pivot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Category  Furniture  Office Supplies  Technology         All
 Region                                                      
@@ -1312,22 +1368,20 @@ West      252612.74        220853.25   251991.83   725457.82
 All       736879.70        716837.52   834554.27  2288271.49</code></pre>
 </div>
 </div>
+<p>With <code>sum</code>, the bottom-right entry gives the grand total. If we change the aggregation to <code>mean</code>, Pandas computes the overall mean from the underlying observations. Groups with more observations then contribute more to that mean.</p>
 </section>
 <section id="melt" class="level3">
-<h3 class="anchored" data-anchor-id="melt">Melt</h3>
-<p>Human generated data is often “wide” (e.g., Jan, Feb, Mar as separate columns). <code>pd.melt()</code> unpivots data, collapsing multiple columns down into two generic columns: “Variable” and “Value”.</p>
-<p><code>melt()</code> takes multiple columns and stacks them into two columns: one for the former column names and one for their values.</p>
-<p>Many plotting libraries, statistical tools and SQL databases expect data in the melt format, not the pivot format.</p>
-<p><code>{tall_df = pd.melt(}         wide_df,         id_vars=[’’], # Columns to lock in place         var_name='', # Name for the columns         value_name='' # Name for the values )</code></p>
-<div id="166ac84f" class="cell" data-execution_count="32">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>sales <span class="op">=</span> df.pivot_table(</span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">'Sales'</span>,</span>
-<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">'Region'</span>,</span>
-<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">'Category'</span>,</span>
-<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>    aggfunc<span class="op">=</span><span class="st">'sum'</span></span>
-<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>).reset_index() <span class="co">#Returns the index column back to consecutive values</span></span>
-<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="melt">Returning to long form with <code>melt()</code></h3>
+<p>Suppose we want to make a plot with category on one axis and sales on the other. It helps to have a single column called <code>Category</code> and a single column called <code>Sales</code>. First we’ll move <code>Region</code> from the index into an ordinary column with <code>reset_index()</code>.</p>
+<div id="fac5af2a" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>sales <span class="op">=</span> df.pivot_table(</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">'Sales'</span>,</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">'Region'</span>,</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">'Category'</span>,</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>    aggfunc<span class="op">=</span><span class="st">'sum'</span></span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>).reset_index() <span class="co">#Returns the index column back to consecutive values</span></span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Category   Region    Furniture  Office Supplies  Technology
 0         Central  163797.1638       167026.415  170416.312
@@ -1336,16 +1390,16 @@ All       736879.70        716837.52   834554.27  2288271.49</code></pre>
 3            West  252612.7435       220853.249  251991.832</code></pre>
 </div>
 </div>
-<p>If we wanted one row per Region–Category combination instead:</p>
-<div id="e00226e9" class="cell" data-execution_count="33">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="bu">long</span> <span class="op">=</span> sales.melt(</span>
-<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>    id_vars<span class="op">=</span><span class="st">'Region'</span>,</span>
-<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>    var_name<span class="op">=</span><span class="st">'Category'</span>,</span>
-<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>    value_name<span class="op">=</span><span class="st">'Sales'</span></span>
-<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">long</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now keep <code>Region</code> in place and stack the category columns. Each former column heading becomes a value in <code>Category</code>.</p>
+<div id="18b376ba" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="bu">long</span> <span class="op">=</span> sales.melt(</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>    id_vars<span class="op">=</span><span class="st">'Region'</span>,</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>    var_name<span class="op">=</span><span class="st">'Category'</span>,</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>    value_name<span class="op">=</span><span class="st">'Sales'</span></span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">long</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     Region         Category        Sales
 0   Central        Furniture  163797.1638
@@ -1362,64 +1416,50 @@ All       736879.70        716837.52   834554.27  2288271.49</code></pre>
 11     West       Technology  251991.8320</code></pre>
 </div>
 </div>
+<div class="core-box">
+<p>A <strong>wide</strong> table puts categories in separate columns. A <strong>long</strong> table records the category in a column of its own. Here four regions and three categories give us twelve region–category totals in either layout.</p>
+<p>Melting the pivot table recovers the twelve totals. It cannot recover the individual sales lines we combined to obtain them.</p>
+</div>
 </section>
-</section>
-<section id="concatenation" class="level2">
-<h2 class="anchored" data-anchor-id="concatenation">Concatenation</h2>
-<p><code>pd.concat()</code> is used when you have the exact same columns, but new rows of data. This works well for stacking multiple months, quarters, or batches of data together.</p>
-<p>Note that it is important to reset the index to prevent repeated row numbers.</p>
-<pre><code># Stacking Q1 and Q2 data vertically
-
-full_year_df = pd.concat([q1_data, q2_data], axis=0)
-
-
-#Reset the index so row numbers don't repeat
-
-full_year_df = full_year_df.reset_index(drop=True)</code></pre>
 </section>
 <section id="merging-joins" class="level2">
-<h2 class="anchored" data-anchor-id="merging-joins">Merging &amp; Joins</h2>
-<p>Merges and joins are among the most important operations in pandas because they allow you to combine information from multiple DataFrames.</p>
-<p>The important question when combining two DataFrames is: How do we know which rows belong together?</p>
-<p>Pandas answers this by matching values in one or more columns. It can also match on an index, which is the term row label. Columns contain the actual data values; the index is just for identification.</p>
-<p><code>pd.merge()</code> combines two <em>different</em> DataFrames based on a shared column (a “Key”). This is identical to a SQL JOIN.</p>
-<ul>
-<li><p><strong>Left Join:</strong> Keep everything in the left table, attach data from the right table if it matches.</p></li>
-<li><p><strong>Right Join:</strong> Keep everything in the right table, attach data from the left table if it matches.</p></li>
-<li><p><strong>Inner Join:</strong> Keep only rows that appear in both tables.</p></li>
-<li><p><strong>Outer Join:</strong> Keep everything from both tables.</p></li>
-</ul>
-<p>The basic syntax is:</p>
-<pre><code>pd.merge(left_df, #Left DataFrame
-
-right_df, #Right DataFrame
-
-on="ColumnName", #Column used for matching
-
-how="inner") #Type of join</code></pre>
-<p>Suppose we have two DataFrames, <code>customers</code> and <code>accounts</code>.</p>
-<div id="67e0f1d0" class="cell" data-execution_count="34">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>customers <span class="op">=</span> {</span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'CustomerID'</span>:[<span class="dv">101</span>,<span class="dv">102</span>,<span class="dv">103</span>,<span class="dv">104</span>],</span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Name'</span>: [<span class="st">'Alice'</span>, <span class="st">'Bob'</span>, <span class="st">'Charlie'</span>, <span class="st">'David'</span>]</span>
-<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a>customers <span class="op">=</span> pd.DataFrame(customers)</span>
-<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb70-8"><a href="#cb70-8" aria-hidden="true" tabindex="-1"></a>accounts <span class="op">=</span> {</span>
-<span id="cb70-9"><a href="#cb70-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'CustomerID'</span>:[<span class="dv">101</span>,<span class="dv">101</span>,<span class="dv">103</span>,<span class="dv">105</span>],</span>
-<span id="cb70-10"><a href="#cb70-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Name'</span>: [<span class="st">'2500'</span>, <span class="st">'1200'</span>, <span class="st">'8000'</span>, <span class="st">'500'</span>]</span>
-<span id="cb70-11"><a href="#cb70-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb70-12"><a href="#cb70-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb70-13"><a href="#cb70-13" aria-hidden="true" tabindex="-1"></a>accounts <span class="op">=</span> pd.DataFrame(accounts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="merging-joins">Combine tables</h2>
+<section id="concatenation" class="level3">
+<h3 class="anchored" data-anchor-id="concatenation">Stacking new observations</h3>
+<p>Suppose we receive two quarterly files with the same columns. We want to add the second quarter’s rows below the first quarter’s rows. We can concatenate the tables along the row axis.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>first_half <span class="op">=</span> pd.concat([q1_data, q2_data], axis<span class="op">=</span><span class="dv">0</span>, ignore_index<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here <code>ignore_index=True</code> gives us consecutive row labels. We could also concatenate first and call <code>reset_index(drop=True)</code> afterward. If the original index identifies a sample or a time, preserve that information before replacing it.</p>
+</section>
+<section id="matching-rows-by-a-key" class="level3">
+<h3 class="anchored" data-anchor-id="matching-rows-by-a-key">Matching rows by a key</h3>
+<p>Now suppose one table contains customers and a second contains account records. Which accounts belong to Alice? To answer that question we need a <strong>key</strong>, a value or combination of values that tells us how to match rows.</p>
+<div id="0e0d62ad" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>customers <span class="op">=</span> {</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'CustomerID'</span>:[<span class="dv">101</span>,<span class="dv">102</span>,<span class="dv">103</span>,<span class="dv">104</span>],</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Name'</span>: [<span class="st">'Alice'</span>, <span class="st">'Bob'</span>, <span class="st">'Charlie'</span>, <span class="st">'David'</span>]</span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a>customers <span class="op">=</span> pd.DataFrame(customers)</span>
+<span id="cb71-7"><a href="#cb71-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-8"><a href="#cb71-8" aria-hidden="true" tabindex="-1"></a>accounts <span class="op">=</span> {</span>
+<span id="cb71-9"><a href="#cb71-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'CustomerID'</span>:[<span class="dv">101</span>,<span class="dv">101</span>,<span class="dv">103</span>,<span class="dv">105</span>],</span>
+<span id="cb71-10"><a href="#cb71-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Name'</span>: [<span class="st">'2500'</span>, <span class="st">'1200'</span>, <span class="st">'8000'</span>, <span class="st">'500'</span>]</span>
+<span id="cb71-11"><a href="#cb71-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb71-12"><a href="#cb71-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-13"><a href="#cb71-13" aria-hidden="true" tabindex="-1"></a>accounts <span class="op">=</span> pd.DataFrame(accounts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Both tables happen to use <code>Name</code> for their second column. In <code>customers</code> it contains actual names. In <code>accounts</code> it contains amounts stored as text. When we merge on <code>CustomerID</code>, Pandas adds suffixes to distinguish the two columns. Read <code>Name_x</code> as the customer name and <code>Name_y</code> as the account amount.</p>
+<div class="core-box">
+<p>A <strong>merge</strong> produces a row for each matching pair of records. The join type determines which unmatched records we also keep. A key can occur more than once, so the output can have more rows than either input.</p>
+</div>
+</section>
 <section id="inner-join" class="level3">
-<h3 class="anchored" data-anchor-id="inner-join">Inner Join</h3>
-<p>An <strong>inner join</strong> keeps only rows that appear in both tables.</p>
-<div id="be123b04" class="cell" data-execution_count="35">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> pd.merge(customers, accounts, on<span class="op">=</span><span class="st">"CustomerID"</span>, how<span class="op">=</span><span class="st">"inner"</span>)</span>
-<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="inner-join">Inner join</h3>
+<p>Which customers have an account in the second table?</p>
+<div id="208131fa" class="cell" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> pd.merge(customers, accounts, on<span class="op">=</span><span class="st">"CustomerID"</span>, how<span class="op">=</span><span class="st">"inner"</span>)</span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   CustomerID   Name_x Name_y
 0         101    Alice   2500
@@ -1427,15 +1467,15 @@ how="inner") #Type of join</code></pre>
 2         103  Charlie   8000</code></pre>
 </div>
 </div>
-<p>Notice that Alice appears twice. This is because there are two matching rows in the Accounts table. Inner join is matching every possible pair.</p>
+<p>Only IDs 101 and 103 occur in both tables. Alice appears twice because two account rows match her ID. We get three rows for two customers.</p>
 </section>
 <section id="left-join" class="level3">
-<h3 class="anchored" data-anchor-id="left-join">Left Join</h3>
-<p>A <strong>left join</strong> keeps everything from the left table.</p>
-<div id="340aff58" class="cell" data-execution_count="36">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> pd.merge(customers, accounts, on<span class="op">=</span><span class="st">"CustomerID"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
-<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="left-join">Left join</h3>
+<p>What if we want to keep everyone on the customer list, even if we have no account record for them?</p>
+<div id="7f5e6b35" class="cell" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> pd.merge(customers, accounts, on<span class="op">=</span><span class="st">"CustomerID"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   CustomerID   Name_x Name_y
 0         101    Alice   2500
@@ -1445,15 +1485,15 @@ how="inner") #Type of join</code></pre>
 4         104    David    NaN</code></pre>
 </div>
 </div>
-<p>Since Bob and David have no entry in the right table (accounts) Pandas will insert NaN to fill the empty balance value.</p>
+<p>Bob and David now appear with missing account amounts. Alice still appears twice. Keeping every customer gives us five rows for the original four customers.</p>
 </section>
 <section id="right-join" class="level3">
-<h3 class="anchored" data-anchor-id="right-join">Right Join</h3>
-<p>A <strong>right join</strong> keeps everything from the right table.</p>
-<div id="ca071ba0" class="cell" data-execution_count="37">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> pd.merge(customers, accounts, on<span class="op">=</span><span class="st">"CustomerID"</span>, how<span class="op">=</span><span class="st">"right"</span>)</span>
-<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="right-join">Right join</h3>
+<p>What if we’re checking the account records for missing customer information?</p>
+<div id="b2d35a84" class="cell" data-execution_count="37">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> pd.merge(customers, accounts, on<span class="op">=</span><span class="st">"CustomerID"</span>, how<span class="op">=</span><span class="st">"right"</span>)</span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   CustomerID   Name_x Name_y
 0         101    Alice   2500
@@ -1462,15 +1502,15 @@ how="inner") #Type of join</code></pre>
 3         105      NaN    500</code></pre>
 </div>
 </div>
-<p>Note that customer 105 only exists in the accounts table; Pandas will insert <code>NaN</code> to fill the empty name value.</p>
+<p>ID 105 has an account but no matching customer. We keep the account amount and see a missing customer name.</p>
 </section>
 <section id="outer-join" class="level3">
-<h3 class="anchored" data-anchor-id="outer-join">Outer Join</h3>
-<p>An <strong>outer join</strong> keeps everything from both tables.</p>
-<div id="e11b6b9b" class="cell" data-execution_count="38">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> pd.merge(customers, accounts, on<span class="op">=</span><span class="st">"CustomerID"</span>, how<span class="op">=</span><span class="st">"outer"</span>)</span>
-<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="outer-join">Outer join</h3>
+<p>To investigate unmatched records on either side, keep all the keys from both tables.</p>
+<div id="501ed31b" class="cell" data-execution_count="38">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> pd.merge(customers, accounts, on<span class="op">=</span><span class="st">"CustomerID"</span>, how<span class="op">=</span><span class="st">"outer"</span>)</span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   CustomerID   Name_x Name_y
 0         101    Alice   2500
@@ -1481,32 +1521,111 @@ how="inner") #Type of join</code></pre>
 5         105      NaN    500</code></pre>
 </div>
 </div>
-<p>Notice that nothing in either table is discarded.</p>
+<div class="reference-box">
+<p>For <code>pd.merge(customers, accounts, on='CustomerID', how=...)</code> the first table is on the left.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>how</code></th>
+<th>IDs retained</th>
+<th style="text-align: right;">Output rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>'inner'</code></td>
+<td>101, 103</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td><code>'left'</code></td>
+<td>101, 102, 103, 104</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td><code>'right'</code></td>
+<td>101, 103, 105</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td><code>'outer'</code></td>
+<td>101, 102, 103, 104, 105</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>ID 101 contributes two rows in every result. If we summed a customer-level quantity after merging, we could count Alice’s contribution twice.</p>
+</div>
 </section>
-<section id="merging-on-different-column-names" class="level3">
-<h3 class="anchored" data-anchor-id="merging-on-different-column-names">Merging on Different Column Names</h3>
-<ul>
-<li>Sometimes the key columns have different names.</li>
-<li>This is easily handled using the <code>left_on</code> and <code>right_on</code> parameters.</li>
-</ul>
-<pre><code>pd.merge(customers, transactions, left_on="CustomerID", right_on="CustID")</code></pre>
+<section id="different-key-names-and-multiple-keys" class="level3">
+<h3 class="anchored" data-anchor-id="different-key-names-and-multiple-keys">Different key names and multiple keys</h3>
+<p>If the transaction table calls the same identifier <code>CustID</code>, specify the two labels separately.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>matched <span class="op">=</span> pd.merge(customers, transactions,</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>                   left_on<span class="op">=</span><span class="st">'CustomerID'</span>, right_on<span class="op">=</span><span class="st">'CustID'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sometimes one value is insufficient. If an instrument records a measurement on each of several dates, matching on the instrument alone could pair Monday’s reading with Tuesday’s calibration.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>matched <span class="op">=</span> pd.merge(readings, calibrations, on<span class="op">=</span>[<span class="st">'InstrumentID'</span>, <span class="st">'Date'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Both fields must agree. If an instrument has multiple calibrations on the same date, we may still have several matches. Check whether the keys identify records at the level the calculation requires.</p>
 </section>
-<section id="multi-key-joins" class="level3">
-<h3 class="anchored" data-anchor-id="multi-key-joins">Multi-Key Joins</h3>
-<p>Sometimes one column is not enough to guarantee a unique match.</p>
-<p>For example, an Account Number might repeat across different Processing Dates. We can pass a list of columns to the <strong>on</strong> parameter to match on multiple keys simultaneously.</p>
-<pre><code>pd.merge(df1, df2, on=["CustomerID", "Type"])</code></pre>
 </section>
-<section id="concatenation-is-different-from-merging" class="level3">
-<h3 class="anchored" data-anchor-id="concatenation-is-different-from-merging">Concatenation is Different from Merging</h3>
-<p>A common mistake is confusing <code>merge()</code> with <code>concat()</code>.</p>
-<p><code>concat()</code> stacks DataFrames together, it does <strong>not</strong> match rows. If you need to match rows, use <code>merge()</code> and specify the type of join.</p>
-<p>If you want to match by the index (and not the data in the column) use the <code>join()</code> method instead. Matching by index is uncommon, most situations will be by matching columns.</p>
-<p>If you do not need to match rows, use <code>concat()</code>.</p>
+<section id="quick-reference" class="level2">
+<h2 class="anchored" data-anchor-id="quick-reference">Quick reference</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What do you want to do?</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inspect an unfamiliar file</td>
+<td><a href="#inspecting-data">Check the rows and column types</a></td>
+</tr>
+<tr class="even">
+<td>Keep observations that pass a test</td>
+<td><a href="#filtering-rows-boolean-masking">Build a Boolean mask</a></td>
+</tr>
+<tr class="odd">
+<td>Keep rows with the measurements you need</td>
+<td><a href="#handling-missing-data">Choose required columns</a></td>
+</tr>
+<tr class="even">
+<td>Compute a result for every original row</td>
+<td><a href="#calculated-columns-pandas-vectorization">Calculate a column</a></td>
+</tr>
+<tr class="odd">
+<td>Compute a result for every group</td>
+<td><a href="#aggregation">Use <code>groupby()</code></a></td>
+</tr>
+<tr class="even">
+<td>Label several summary statistics</td>
+<td><a href="#named-aggregations">Use named aggregations</a></td>
+</tr>
+<tr class="odd">
+<td>Compare groups across columns</td>
+<td><a href="#pivot-tables">Make a pivot table</a></td>
+</tr>
+<tr class="even">
+<td>Stack measurement columns into rows</td>
+<td><a href="#melt">Use <code>melt()</code></a></td>
+</tr>
+<tr class="odd">
+<td>Append another batch of records</td>
+<td><a href="#concatenation">Use <code>pd.concat()</code></a></td>
+</tr>
+<tr class="even">
+<td>Match records by shared identifiers</td>
+<td><a href="#merging-joins">Use <code>pd.merge()</code></a></td>
+</tr>
+<tr class="odd">
+<td>Match two tables by their row labels</td>
+<td><code>left.join(right)</code> uses the index by default</td>
+</tr>
+</tbody>
+</table>
+<p>Before reporting a result, finish this sentence in words. <em>Each row in my final table represents …</em> If the answer is unclear, trace the last filter, grouping operation, or merge and check what happened to the original observations.</p>
 
 
-</section>
-</section>
 </section>
 
 </main> <!-- /main -->

@@ -1,57 +1,26 @@
 ---
 title: "15: Pandas"
 format: html
+toc-depth: 2
 ---
 
-# Pandas
+Suppose we want to know which product category generated the most profit in each region. We have a spreadsheet with thousands of rows. Before we start adding numbers, we need to answer a simpler question. **What does one row represent?**
 
-We have seen that NumPy requires pure, homogeneous numbers. Remember that if we put a word into a NumPy array, it converts our numbers to text. But real data is messy, labeled, and heterogeneous.
+We'll work with Tableau's Sample Superstore data from Blackboard. As we go, keep track of how the meaning of a row changes. We'll start with individual items on an order and eventually produce a table with one row per region.
 
-We need a solution to intake data, then prepare it for use with libraries that perform calculations (like NumPy). This solution is Pandas, which is an industry-standard library for data ingestion and cleaning.
-
-Pandas does not replace NumPy; they serve different roles.
-
-- Pandas prepares the data.
-
-- NumPy performs mathematics.
-
-As Pandas is an external library, we will need to import it to use it (and depending on your environment, it may need to be installed first).
+NumPy arrays work well for calculations on values with a common data type. A sales record also contains names, dates, identifiers, and dollar amounts. Pandas lets us keep these together in a labeled table and work with each column according to its type. We'll use both libraries in this lecture.
 
 ```{python}
 import pandas as pd
 ```
 
-## DataFrames
+## Load and inspect a table {#dataframes}
 
-The core component of Pandas is the **DataFrame** which is a 2D array (a matrix) with attached row and column labels. Each column can hold a *different* type of data without breaking the others.
+### Reading a CSV file {#loading-data}
 
-We load our data using one of the Pandas methods depending on our file type, and Pandas will do the work of figuring out what the datatypes of the individual columns should be.
+A **DataFrame** is a two-dimensional table with labels for its rows and columns. We call the collection of row labels the **index**. Each column can have its own data type.
 
-An example of the first few items in a DataFrame
-
-|     | Row ID | Order ID       | Order Date | ... | Quantity | Discount | Profit    |
-|-----|--------|----------------|------------|-----|----------|----------|-----------|
-| 0   | 1      | CA-2017-152156 | 11/8/2017  | …   | 2.0      | 0.00     | 41.9136   |
-| 1   | 2      | CA-2017-152156 | 11/8/2017  | …   | 3.0      | 0.00     | 219.5820  |
-| 2   | 3      | CA-2017-138688 | 6/12/2017  | …   | 2.0      | 0.00     | 6.8714    |
-| 3   | 4      | US-2016-108966 | 10/11/2016 | …   | 5.0      | 0.45     | -383.0310 |
-| 4   | 5      | US-2016-108966 | 10/11/2016 | …   | 2.0      | 0.20     | 2.5164    |
-
-### Loading Data
-
-To load data into a DataFrame, we first need to know what file type we are working with. Commonly, this is a CSV file (Comma Separated Values)
-
-We then need to know where the file is located. This could be a file path on your computer or even a URL.
-
-```         
-import pandas as pd
-
-url = "https://website/data.csv"
-
-df = pd.read_csv(url)
-```
-
-For many of our examples we will use a CSV file (Tableau’s Sample Superstore dataset) that can be found on Blackboard. Assuming we have named the file `superstore.csv` we can use the following code to load the data into a DataFrame named `df`.
+The function `pd.read_csv()` reads a comma-separated values file. We can supply a local path or a URL that points directly to a CSV file. For the examples below, place `superstore.csv` in the directory from which Python is reading files.
 
 ```{python}
 import pandas as pd
@@ -59,102 +28,104 @@ import pandas as pd
 df = pd.read_csv('superstore.csv')
 ```
 
-### Inspecting Data
+We'll use `df` throughout the lecture. If you're following along in a notebook, keep in mind that we'll replace `df` with a smaller table when we handle missing data.
 
-The example DataFrame from earlier was from the superstore dataset and the data we saw was output from the `head()` method which returns (by default) the first 5 rows of the data in the DataFrame.
+### What does one row represent? {#inspecting-data}
 
-The `head` method (and its counterpart, `tail`) are important first steps after you load data using Pandas. You should never trust unseen data, as there are often missing entries, mislabeled columns, wrong data values, etc.
+The first thing I want to see after loading a file is a few actual records. By default, `head()` returns the first five rows and `tail()` returns the last five.
 
 ```{python}
 print(df.head())
 ```
 
-Even with this limited representation things can be quite cluttered. Also, not all of the columns are visible (…) due to display limitations.
+The ellipsis in the printed output means that some columns were omitted from the display. Here are just the columns we need for our first few questions.
 
-The table below is a cleaner but even more limited version of the output above.
+| Index | Order ID | Quantity | Discount | Profit |
+|---:|---|---:|---:|---:|
+| 0 | CA-2017-152156 | 2 | 0.00 | 41.9136 |
+| 1 | CA-2017-152156 | 3 | 0.00 | 219.5820 |
+| 2 | CA-2017-138688 | 2 | 0.00 | 6.8714 |
+| 3 | US-2016-108966 | 5 | 0.45 | −383.0310 |
+| 4 | US-2016-108966 | 2 | 0.20 | 2.5164 |
 
-|     | Row ID | Order ID       | Order Date | ... | Quantity | Discount | Profit    |
-|-----|--------|----------------|------------|-----|----------|----------|-----------|
-| 0   | 1      | CA-2017-152156 | 11/8/2017  | …   | 2.0      | 0.00     | 41.9136   |
-| 1   | 2      | CA-2017-152156 | 11/8/2017  | …   | 3.0      | 0.00     | 219.5820  |
-| 2   | 3      | CA-2017-138688 | 6/12/2017  | …   | 2.0      | 0.00     | 6.8714    |
-| 3   | 4      | US-2016-108966 | 10/11/2016 | …   | 5.0      | 0.45     | -383.0310 |
-| 4   | 5      | US-2016-108966 | 10/11/2016 | …   | 2.0      | 0.20     | 2.5164    |
+::: {.core-box}
+The first two rows have the same `Order ID`. Each records a different **line item** on that order. Together they represent two lines, one order, and five units.
 
-The number of columns and rows displayed by `head` / `tail` can be adjusted using settings in Pandas. However, some datasets will be large enough that you will not have enough display space to visually inspect everything. The `head` and `tail` provides the total number of columns (even if they are not displayed) and the total number of currently displayed rows.
+Counting rows, counting distinct order IDs, and summing quantities answer three different questions. The same distinction arises in a lab when we take several measurements from each specimen.
+:::
 
-`[5 rows x 21 columns]`
+### How large is the table?
 
-While `head` / `tail` give us the total number of columns, they do not provide the total number of rows. We can use the `shape` attribute to return both the number of rows and number of columns.
+The dimensions printed below `df.head()` describe the preview. To find the dimensions of the entire DataFrame, use its `shape` attribute.
 
 ```{python}
 print(df.shape)
 ```
 
-`dtypes` tells us the data type of each column:
+Our copy of the file gives us 10,800 rows and 21 columns. Does that mean we have 10,800 sales lines? Try looking at the other end of the file.
+
+```python
+print(df.tail())
+```
+
+The last few rows have `Yes` in the column labeled `Row ID`. That's a good reason to inspect the source file before we trust a calculation.
+
+### Checking types and plausible values
+
+Pandas infers column types as it reads the file. We can inspect those choices with `dtypes`.
 
 ```{python}
 print(df.dtypes)
 ```
 
-- Float64 specifies a floating-point number.
-
-- Object is a general non-numeric type (often a string).
-
-`describe()` gives us summary statistics on columns with a numeric data type:
+A type such as `float64` indicates floating-point values. Text may appear as `str`, `string`, or the more general `object` type. Notice which type Pandas assigned to `Postal Code`. Would it make sense to average those values?
 
 ```{python}
 print(df.describe())
 ```
 
-The statistics are:
+For this mixed table, `describe()` summarizes the numeric columns by default. Start by comparing the counts with the number of rows. Then look at the smallest and largest values. If we were reviewing ordinary laboratory temperatures in kelvin, a negative minimum would prompt us to check the units and the instrument.
 
-- count (the number of non-empty cells)
+::: {.reference-box}
+| Question | What to inspect |
+|---|---|
+| What do the first and last ten records look like? | `df.head(10)` and `df.tail(10)` |
+| How many rows and columns are there? | `df.shape` |
+| What are the exact column labels? | `df.columns` |
+| What type did Pandas assign to each column? | `df.dtypes` |
+| How many entries are present in each column? | `df.count()` |
+| How many are missing? | `df.isna().sum()` |
 
-  - The values `None`, `NaN`, `NaT`, `pandas.NA` are considered “empty”
-  - `NaN`: not a number, `NaT`: not a time
+In `describe()`, `count` excludes missing values. The mean and sample standard deviation (`std`) describe center and spread. The minimum, 25th percentile, median (`50%`), 75th percentile, and maximum show how the values are distributed.
+:::
 
-- mean
+## Select, filter, and sort records {#extracting-and-manipulating-data}
 
-  - The mean is the arithmetic mean, or what most people think of as the "average"
+### Selecting and renaming columns {#extracting-columns}
 
-- standard deviation
-
-- min (smallest value)
-
-- The 25th, 50th and 75th percentiles
-
-- max (largest value)
-
-Note that `describe()` gives us summary statistics on every column even if it does not make sense in context (the mean of the postal codes is meaningless).
-
-`describe()` is very useful for finding impossible values. For example, assume we have a DataFrame of sensor readings with one of the columns being temperature in Kelvin. If we see negative values in the temperature column, we know the data is erroneous.
-
-## Extracting and Manipulating Data
-
-### Extracting Columns
-
-We can extract a single column (1D Series) using one set of brackets: `[‘Column_Name’]`
-
-And can extract a sub-matrix (2D DataFrame) using a list of columns: `[[‘Column_Name_1’, ‘Column_Name_2’]]`
-
-Note that a DataFrame is a dictionary of column vectors, so case matters for the column names.
+A **Series** is a one-dimensional collection of values with an index. Selecting one column by name gives us a Series.
 
 ```{python}
 print(df['Discount'])
 ```
 
-### Renaming Columns
+Compare the following selections. The inner brackets in the last two expressions create a Python list of column names.
 
-Raw data often has terrible names (e.g., "Temp (C) - Sensor 1!"). We can use `.rename()` and a dictionary to fix them before writing any code that involves them.
+| Expression | Result |
+|---|---|
+| `df['Discount']` | A Series |
+| `df[['Discount']]` | A DataFrame with one column |
+| `df[['Discount', 'Profit']]` | A DataFrame with two columns |
 
-The syntax is: `columns={'old_name': 'new_name’}`
+Names are case sensitive. If a heading is awkward, we can supply a dictionary mapping old names to new ones. We'll keep the original `df` for the remaining examples.
 
-For example: `df = df.rename(columns={'Discount': 'Proportional Discount'})`
+```python
+renamed = df.rename(columns={'Discount': 'Proportional Discount'})
+```
 
-### Filtering Rows (Boolean Masking)
+### Filtering rows with a Boolean mask {#filtering-rows-boolean-masking}
 
-We can apply the exact same relational logic we have seen and used before (`>`, `<`, `==`) to a Pandas column. This creates a "mask" of `True`/`False` values to filter the DataFrame.
+Which items were discounted by more than 20%? The discounts are stored as proportions, so we compare each entry with `0.2`.
 
 ```{python}
 #Find all rows where the discount is greater than 20%
@@ -164,17 +135,21 @@ discount_mask = df['Discount'] > 0.2
 discount_data = df[discount_mask]
 ```
 
-We can also do this all in a single line:
+::: {.core-box}
+A **Boolean mask** records the result of a test for each row. Here `discount_mask` contains the answers to the question “Is this discount greater than 20%?” Applying the mask with `df[discount_mask]` keeps the rows where the answer is `True`.
+:::
+
+Look back at the five-row preview. The row labeled `3` qualifies with a discount of 45%. The row labeled `4` has a discount of exactly 20%, so the strict inequality excludes it.
+
+Once we understand the two steps, we can put them together.
 
 ```{python}
 discount_data = df[df['Discount'] > 0.2]
 ```
 
-### Combining Logic (`and` / `or`)
+### Combining conditions
 
-To find specific overlaps, use `&` (`and`) and `|` (`or`).
-
-**Very Important:** You *must* put parentheses around each condition.
+Now change the question. Which items received *any* discount and also lost money?
 
 ```{python}
 # Find Discounts AND Negative Profit
@@ -183,14 +158,15 @@ losses = df[(df['Discount'] > 0) & (df['Profit'] < 0)]
 print(losses.head())
 ```
 
-### Sorting
+Read each comparison separately. The first asks whether the discount is positive. The second asks whether profit is negative. The `&` requires both tests to succeed on the same row.
 
-Sorting data sequentially in Pandas is very simple.
+::: {.note-box}
+When combining Series of Boolean values, use `&` for *and*, `|` for *or*, and `~` for *not*. Put parentheses around each comparison so Python evaluates the comparisons before combining their results. The ordinary Python keywords `and` and `or` expect a single truth value from each operand.
+:::
 
-`.sort_values()` orders the matrix by a specific column.
+### Sorting by a value {#sorting}
 
-- The column is specified using the **by** parameter
-- You can adjust sorting by ascending/descending order by setting the Boolean on the **ascending** parameter.
+To find the three most profitable line items, put the largest profits first and inspect the first three rows.
 
 ```{python}
 # Sort from highest profit to lowest
@@ -200,20 +176,15 @@ sorted_data = df.sort_values(by='Profit', ascending=False)
 print(sorted_data.head(3))
 ```
 
-### Handling Missing Data
+`ascending=False` gives us descending order. The original index labels travel with the rows. The first row in the sorted output can therefore have a label other than zero. Also notice that we sorted `df`, so we're searching the full table here, including items sold without a discount.
 
-`NaN` stands for "Not a Number" (a blank cell in the CSV). We mentioned other versions earlier like `NaT` (Not a Time)
+## Prepare the data for calculations {#handling-missing-data}
 
-In general, you cannot do mathematics with missing data.
+### Deciding which rows to keep
 
-- Calculations that involve `NaN` resolve to `NaN`.
-- Calculations that involve `None` throw an exception.
+Pandas recognizes several ways of representing missing information, including `NaN` for missing numeric data, `NaT` for missing dates or times, `None`, and `pd.NA`. Each `True` from `isna()` contributes one to the corresponding column's sum.
 
-`.dropna()` removes any row containing a `NaN`.
-
-The safest decision is to drop the corrupted observation entirely.
-
-There exist methods to interpolate the missing value(s), but these should be used cautiously.
+Read the counts in the next example before deciding what the last line will remove.
 
 ```{python}
 # See how many missing values exist
@@ -223,17 +194,38 @@ print(df.isna().sum())
 df = df.dropna()
 ```
 
-## Calculated Columns (Pandas Vectorization)
+::: {.example-box}
+**Where did the missing values come from?**
 
-We can create brand new columns using the data we already have. Pandas handles the row-by-row iteration automatically (just like NumPy).
+Open the course CSV as text and look just after the final sales line. Two smaller tables follow it. One starts with `Person,Region` and the other with `Returned,Order ID`. Both have only two fields. Pandas reads those records under the original 21 column headings, leaving the remaining fields empty.
 
-```         
-# Calculate Power (P = V * I)
+| Records in this file | Rows |
+|---|---:|
+| Sales lines | 9,994 |
+| Additional two-field rows, including headings | 806 |
+| Total rows read | 10,800 |
 
-df['Power_Watts'] = df['Voltage'] * df['Current']
+The `Sales` column has 806 missing entries. The `Postal Code` column has 817. The difference tells us that **11 sales lines are also missing a postal code**.
+
+The example uses `df.dropna()`, which removes every row with at least one missing entry. That leaves 9,983 sales lines for the calculations below. Reassigning `df` changes our working table. The original CSV remains available.
+:::
+
+Would we discard a valid sale because the postal code is missing if all we wanted was total sales by region? We have both pieces of information we need. We can choose the required columns explicitly.
+
+```python
+raw = pd.read_csv('superstore.csv')
+regional_data = raw.dropna(subset=['Region', 'Sales'])
 ```
 
-Using calculated columns is much cleaner than writing a for loop to iterate through thousands of rows.
+This alternative keeps all 9,994 sales lines in this file. It uses a separate variable so the remaining examples still use the same 9,983 rows. Once we've removed rows from `df`, applying a narrower filter to it cannot bring those rows back.
+
+::: {.note-box}
+A missing reading and a reading of zero have different meanings. Arithmetic with a missing value often produces another missing value, while many Pandas summaries skip missing entries by default. Before reporting an average, check how many observations contributed. Filling or interpolating a gap also requires a reason to believe the replacement is appropriate.
+:::
+
+### Calculating a new column {#calculated-columns-pandas-vectorization}
+
+How much profit did we earn per unit on each line? Divide the line's profit by its quantity. As with NumPy, we can express the calculation for an entire column without writing a loop.
 
 ```{python}
 df['Profit_Per_Unit'] = df['Profit'] / df['Quantity']
@@ -241,53 +233,47 @@ df['Profit_Per_Unit'] = df['Profit'] / df['Quantity']
 print(df.head())
 ```
 
-## Text Scrubbing
+For the first line, $41.9136 / 2 = 20.9568$ per unit. We still have one row per line item. We've added a measurement to each row. Before using this calculation on a new file, check for zero quantities.
 
-Sometimes numbers are accidentally imported as strings because of symbols (e.g., "\$1,000").
+For a lab table called `readings` with voltage in volts and current in amperes, the same pattern gives us electrical power in watts.
 
-We use `.str` to access string methods, and `.astype()` to cast them back to numbers.
-
-```         
-1. Replace the comma with nothing
-
-df['Cost'] = df['Cost'].str.replace(',', '')
-
-2. Strip accidental blank spaces
-
-df['Cost'] = df['Cost'].str.strip()
-
-3. Convert the clean text back into a float for math
-
-df['Cost'] = df['Cost'].astype(float) 
+```python
+readings['Power_Watts'] = readings['Voltage'] * readings['Current']
 ```
 
-## Time and Dates
+### Cleaning numeric text {#text-scrubbing}
 
-Python reads dates as "dumb" strings by default. `pd.to_datetime()` converts them into "smart" timestamps. The `.dt` accessor extracts specific features. (month, year, day of week).
+A cost recorded as `"$1,000"` may arrive as text. Suppose `costs['Cost']` contains dollar amounts written with commas as thousands separators. We can use `.str` to apply string methods to each entry before converting the column.
 
-```         
-1. Convert the string column to datetime objects
-
-df['Date'] = pd.to_datetime(df['Date_String'])
-
-2. Extract the month as a new numeric column (1-12)
-
-df['Month'] = df['Date'].dt.month `
+```python
+clean = costs['Cost'].str.strip()
+clean = clean.str.replace('$', '', regex=False)
+clean = clean.str.replace(',', '', regex=False)
+costs['Cost'] = clean.astype(float)
 ```
 
-## Aggregation
+The intermediate text is `"1000"`. Only the last step converts it to a number. If the source uses a comma as a decimal separator, removing it would change the magnitude of the measurement.
 
-How do we find the average profit per day?
+### Working with dates {#time-and-dates}
 
-Or the postal code with the highest number of total sales?
+The text `"11/8/2017"` could mean different dates depending on who recorded it. Our file uses month, day, and year. We can specify that order when we convert the text to timestamps.
 
-We can use the `groupby()` method, likely the most powerful single tool in Pandas**.**
+```python
+dates = pd.to_datetime(df['Order Date'], format='%m/%d/%Y')
+months = dates.dt.month
+```
 
-The process has three steps:
+The `.dt` accessor gives us date components such as `.year`, `.month`, and `.dayofweek`. If we group by month number alone, January of every year goes into the same group. Keep the year as well if we want a chronological monthly record.
 
-1.  Split the data into categories.
-2.  Apply math.
-3.  Combine the results.
+## Summarize observations by group {#aggregation}
+
+### Choosing what to average
+
+How much profit did we earn on a typical line item sold on a given day? We need a separate average for each order date.
+
+::: {.core-box}
+With `groupby()`, we specify which rows belong together. We then choose the values to summarize and the calculation to perform. Read `df.groupby('Order Date')['Profit'].mean()` as “for each order date, take the mean of the profit entries on that date.”
+:::
 
 ```{python}
 # Drop rows where the date column is NaT
@@ -299,6 +285,32 @@ appd = df.groupby('Order Date')['Profit'].mean() #average profit per day
 print(appd.head())
 ```
 
+The first line checks for missing dates again. It removes no additional rows after the earlier `dropna()`. Grouping here uses the original date labels, so the first labels displayed need not be the earliest dates.
+
+::: {.example-box}
+**What does a daily average mean?**
+
+On November 8, 2017, our working table contains the two lines from the first order in the preview. Their profits are 41.9136 and 219.5820.
+
+| Question | Calculation | Result |
+|---|---|---:|
+| How much profit did the two lines generate together? | `41.9136 + 219.5820` | 261.4956 |
+| What was the average profit per line that day? | `261.4956 / 2` | 130.7478 |
+
+The second number is what the preceding code computes for that date. To find the average **daily total** across dates with sales, first calculate a total for each date, then average those totals.
+
+```python
+daily_profit = df.groupby('Order Date')['Profit'].sum()
+average_daily_profit = daily_profit.mean()
+```
+
+A day with no records has no group. Including such days in an average requires deciding which dates belong in the study.
+:::
+
+### Ranking groups by total sales
+
+Which three postal codes have the highest total sales? We have to add the sales within each postal code before ranking them. Ranking individual lines first would answer a different question.
+
 ```{python}
 #Find the top 3 area codes by total sales
 
@@ -307,7 +319,7 @@ appd = df.groupby('Postal Code')['Sales'].sum().nlargest(3)
 print(appd.head())
 ```
 
-We see that the Postal Codes here are floats. But these are an identifier and not a quantity, so it is a good idea to change the type. We can fix this using the `astype` method and casting as an integer.
+The postal codes appear as floating-point numbers. The following conversion uses the nullable integer type `Int64` to remove the decimal part from whole-number codes.
 
 ```{python}
 df['Postal Code'] = df['Postal Code'].astype('Int64')
@@ -315,32 +327,29 @@ df['Postal Code'] = df['Postal Code'].astype('Int64')
 print(df['Postal Code'].head())
 ```
 
-```         
+Postal codes are identifiers. If leading zeros matter, preserve them when reading the original text, for example with `pd.read_csv('superstore.csv', dtype={'Postal Code': 'string'})`. Converting to integers cannot restore leading zeros already lost.
 
-# Convert a string column to datetime objects
+### Values, counts, and labels {#useful-distinctions}
 
-df['Date'] = pd.to_datetime(df['Date_String'])
+::: {.reference-box}
+Suppose `s = df['Sales']` and `g = df.groupby('Region')['Sales']`.
 
-# Extract the month as a new numeric column (1-12)
+| Question | Expression |
+|---|---|
+| What is the largest line sale overall? | `s.max()` |
+| Which index label has the first largest sale? | `s.idxmax()` |
+| What is the smallest sale in each region? | `g.min()` |
+| Which label has the first smallest sale in each region? | `g.idxmin()` |
+| How many sales values are present in each region? | `g.count()` |
+| How many rows are in each region? | `g.size()` |
+| How many distinct orders are in the table? | `df['Order ID'].nunique()` |
 
-df['Month'] = df['Date'].dt.month
-```
+The same operation can summarize a whole Series or each group separately. Look at what comes before the method.
+:::
 
-### Useful Distinctions
+### Comparing NumPy, Pandas, and a loop {#performing-mathematics-on-dataframes}
 
-**Aggregation** (`sum()`, `mean()`, `count()`) computes one value per group.
-
-**Reduction** (`max()`, `min()`) computes one value from the entire Series.
-
-- A **series** can be viewed as a single column in the DataFrame.
-
-**Index retrieval** (`idxmax()`, `idxmin()`) tells you *which label* produced that maximum or minimum.
-
-### Performing Mathematics on DataFrames
-
-More complicated mathematical operations will require you to cast the DataFrame to a NumPy array. This is done using the `.to_numpy()` method.
-
-Note that there can be no text or `NaN` values in the columns that are cast into an array if you want to receive valid output.
+Suppose we want the mean sale across all retained lines. If we need a NumPy array for another calculation, we can extract the values with `to_numpy()`. The resulting array no longer carries the Series index.
 
 ```{python}
 data = df['Sales'].to_numpy()
@@ -348,13 +357,13 @@ data = df['Sales'].to_numpy()
 print(data.mean())
 ```
 
-Simple operations can be done on the DataFrame itself, especially a single series associated with it.
+We can also ask the Series directly.
 
 ```{python}
 print(df["Sales"].mean())
 ```
 
-We can also iterate through using the standard Python for loop syntax. However, Pandas specific operations are both shorter to write and more efficient.
+Finally, recall the accumulator from our lecture on loops.
 
 ```{python}
 #Also the mean of the sales series
@@ -366,11 +375,13 @@ for i in df['Sales']:
 print(s/len(df['Sales']))
 ```
 
-### Multiple Aggregations
+All three use the same sales values here. The loop shows us precisely what goes into the numerator and denominator. If some sales were missing, the Pandas mean would normally skip them, while a NumPy mean on an array containing `NaN` would return `NaN`.
 
-Often, we need different math for different columns at the same time. The `.agg()` method takes a dictionary: `{ 'ColumnName': 'math_operation' }`.
+## Build a summary table {#multiple-aggregations}
 
-This can complete enormous tasks in a single computational pass.
+### Several statistics for one column
+
+Suppose we want to compare the total, average, largest, and smallest sales in each region. We can pass a list of operations to `agg()`.
 
 ```{python}
 #Find the total, average, maximum, and minimum sales by region.
@@ -380,12 +391,11 @@ summary = (df.groupby('Region')['Sales'].agg(['sum', 'mean', 'max', 'min']))
 print(summary)
 ```
 
-### Different Aggregations for Different Columns
+Each row now describes one region. We can compare a region's largest sale with its mean without going back to the individual records.
 
-We can run simultaneous aggregations by passing a dictionary into the `.agg` method.
+### A different calculation for each column {#different-aggregations-for-different-columns}
 
-- The key is the name of the column, and its value is the operation.
-- Operations used must accept a series and return a single value.
+A dictionary lets us pair a column with the operation we want. In the next table, read the dictionary before interpreting the headings. Does `Profit` represent total profit or mean profit?
 
 ```{python}
 summary = (df.groupby('Region').agg({
@@ -396,25 +406,29 @@ summary = (df.groupby('Region').agg({
 print(summary)
 ```
 
-Note that you are not limited to pre-built aggregation functions. You can define operations yourself by creating a function that accepts a Pandas series and returns a single value.
+Here `Profit` is the mean per line, while `Sales` and `Quantity` are totals. The largest discount appears under `Discount`. The column names alone leave quite a bit for the reader to remember.
+
+### Supplying a function
+
+We can also supply a function that takes a Series and returns one summary value. The statistical range measures the distance from the smallest observation to the largest.
 
 ```{python}
 def range(series):
     return series.max() - series.min()
 ```
 
-We have an issue here is that “Sales” is ambiguous for what we are performing by the aggregation. To make our operations obvious, we can use named aggregations to rename the displayed column names.
+This definition reuses the name of Python's built-in `range()`. In your own programs, a name like `sales_range` will keep the built-in available for loops. Here we pass the function itself so Pandas can call it on each group.
 
 ```{python}
 summary = (df.groupby('Region').agg({'Sales': range,}))
 print(summary)
 ```
 
-### Named Aggregations
+The heading still reads `Sales`, even though the entries are now differences between extremes. Let's make the calculations visible in the headings.
 
-We can rename the displayed column names using a variable assignment inside the aggregation.
+### Naming the results {#named-aggregations}
 
-For `TotalSales=(”Sales”, sum)`the resulting column name of the sum of sales by category is **TotalSales**.
+In `TotalSales=('Sales', 'sum')`, the name on the left becomes the heading. The pair on the right specifies the source column and the operation.
 
 ```{python}
 summary = (df.groupby('Category').agg(
@@ -428,9 +442,13 @@ summary = (df.groupby('Category').agg(
 print(summary)
 ```
 
-### Several Statistics for Several Columns
+::: {.note-box}
+The heading `Orders` deserves a closer look. The calculation `('Sales', 'count')` counts nonmissing sales entries. An order containing two lines in the same category contributes twice. To count distinct orders within each category, use `Orders=('Order ID', 'nunique')`. An order that spans categories can still appear in more than one category's count.
+:::
 
-We can produce multiple statistics across multiple columns. The same dictionary format is used for the `.agg` method and the value is now a list of operations.
+### Several statistics for several columns
+
+Using a list of operations for each dictionary entry gives us two levels of column labels. Read the top level for the measurement and the second level for the calculation.
 
 ```{python}
 summary = (df.groupby('Category').agg({
@@ -442,11 +460,11 @@ summary = (df.groupby('Category').agg({
 print(summary)
 ```
 
-### Two-level groupby with Multiple Aggregations
+Here `Quantity` has a sum and a maximum, while `Sales` and `Profit` each have a sum and a mean. The call to `round(2)` rounds the summary after the calculations.
 
-What if we want to evaluate the profit, sales, and average discount across the different categories of goods by region?
+### Grouping by region and category
 
-We can include multiple levels in the groupby simply by using a list of series names.
+We can now return to our opening question. How much profit did each category generate in each region? A list of grouping columns gives us one group for each observed combination.
 
 ```{python}
 summary = (df.groupby(['Region', 'Category']).agg(
@@ -458,7 +476,9 @@ summary = (df.groupby(['Region', 'Category']).agg(
 print(summary)
 ```
 
-What if we wish to find which category is most profitable in each region?
+The row labels have two levels, a **MultiIndex**. When Pandas prints adjacent rows for the same region, it may display the region name only once. The blank space indicates a repeated label.
+
+Let's arrange the combinations from highest to lowest total profit.
 
 ```{python}
 summary = (df.groupby(['Region', 'Category']).agg(
@@ -469,27 +489,22 @@ summary = (df.groupby(['Region', 'Category']).agg(
 print(summary)
 ```
 
-Note that the empty space by office supplies is Pandas omitting the identical region name (south) to prevent repeats.
+This ranks all region–category pairs together. To find the most profitable category *within each region*, read down the sorted table and keep the first occurrence of each region. We can express that last step directly.
 
-## Reshaping
-
-### Pivot Tables
-
-Sometimes data is too "tall" to read easily. `pivot_table` reshapes data to look exactly like an Excel pivot table, turning unique row values into new columns.
-
-```         
-monthly_view = df.pivot_table(
-    
-        index='', # What stays as rows
-        columns='', # What becomes the new columns
-        values='', # What fills the cells
-        aggfunc='' # How to handle duplicates
-    )
+```python
+leaders = summary.groupby(level='Region', sort=False).head(1)
+print(leaders)
 ```
 
-We can use pivot tables much the same way as groupby.
+The existing order matters. The first row encountered for each region has the highest total profit because we sorted first. If two categories tie, this selects just the first of them.
 
-Both below compute the same summary.
+For the 9,983 retained lines, Technology leads in Central, East, and South. Office Supplies leads in West. Look closely at the South. Technology earned 19,991.83 in profit and Office Supplies earned 19,986.39, a difference of just 5.44. Rounding both totals to the nearest hundred would hide that difference. Rank using the original values and round for display afterward.
+
+## Reshape a table {#reshaping}
+
+### Comparing categories side by side {#pivot-tables}
+
+Instead of scanning a long list of pairs, we might want to compare all categories across a single row. Let's use sales totals to see how a **pivot table** arranges the results.
 
 ```{python}
 pt = df.pivot_table(
@@ -502,19 +517,26 @@ pt = df.pivot_table(
 print(pt)
 ```
 
+Find the row for West and the column for Furniture. The value at their intersection is the sum of sales for all retained furniture lines in the West, approximately 252,612.74. Now find that same value in the following output.
+
 ```{python}
 gb = df.groupby(['Region', 'Category'])['Sales'].sum()
 
 print(gb)
 ```
 
-The difference is in how the result is arranged:
+The calculation is the same. The grouped Series puts both labels in the index, while the pivot table places categories across the top.
 
-- `groupby()` leaves both grouping variables in the index (or MultiIndex).
+::: {.reference-box}
+| Pivot argument | Decision | In this example |
+|---|---|---|
+| `index` | What identifies a row? | `'Region'` |
+| `columns` | What identifies a column? | `'Category'` |
+| `values` | What do we measure? | `'Sales'` |
+| `aggfunc` | How do we combine matching lines? | `'sum'` |
+:::
 
-- `pivot_table()` places one grouping variable into columns, producing a cross-tab that resembles an Excel pivot table.
-
-Multiple values can be used by passing in a list.
+We can supply a list of measurements to get a separate set of category columns for each one.
 
 ```{python}
 pivot = df.pivot_table(
@@ -527,7 +549,7 @@ pivot = df.pivot_table(
 print(pivot)
 ```
 
-Passing the margins flag generates an all column and row.
+To include totals for each row and column, set `margins=True`. Look for the row and column labeled `All`.
 
 ```{python}
 pivot = df.pivot_table(
@@ -542,21 +564,11 @@ pivot = df.pivot_table(
 print(pivot)
 ```
 
-### Melt
+With `sum`, the bottom-right entry gives the grand total. If we change the aggregation to `mean`, Pandas computes the overall mean from the underlying observations. Groups with more observations then contribute more to that mean.
 
-Human generated data is often "wide" (e.g., Jan, Feb, Mar as separate columns). `pd.melt()` unpivots data, collapsing multiple columns down into two generic columns: "Variable" and "Value".
+### Returning to long form with `melt()` {#melt}
 
-`melt()` takes multiple columns and stacks them into two columns: one for the former column names and one for their values.
-
-Many plotting libraries, statistical tools and SQL databases expect data in the melt format, not the pivot format.
-
-```{tall_df = pd.melt(}
-        wide_df,
-        id_vars=[’’], # Columns to lock in place
-        var_name='', # Name for the columns
-        value_name='' # Name for the values
-)
-```
+Suppose we want to make a plot with category on one axis and sales on the other. It helps to have a single column called `Category` and a single column called `Sales`. First we'll move `Region` from the index into an ordinary column with `reset_index()`.
 
 ```{python}
 sales = df.pivot_table(
@@ -569,7 +581,7 @@ sales = df.pivot_table(
 print(sales)
 ```
 
-If we wanted one row per Region–Category combination instead:
+Now keep `Region` in place and stack the category columns. Each former column heading becomes a value in `Category`.
 
 ```{python}
 long = sales.melt(
@@ -582,54 +594,27 @@ long = sales.melt(
 print(long)
 ```
 
-## Concatenation
+::: {.core-box}
+A **wide** table puts categories in separate columns. A **long** table records the category in a column of its own. Here four regions and three categories give us twelve region–category totals in either layout.
 
-`pd.concat()` is used when you have the exact same columns, but new rows of data. This works well for stacking multiple months, quarters, or batches of data together.
+Melting the pivot table recovers the twelve totals. It cannot recover the individual sales lines we combined to obtain them.
+:::
 
-Note that it is important to reset the index to prevent repeated row numbers.
+## Combine tables {#merging-joins}
 
-```         
-# Stacking Q1 and Q2 data vertically
+### Stacking new observations {#concatenation}
 
-full_year_df = pd.concat([q1_data, q2_data], axis=0)
+Suppose we receive two quarterly files with the same columns. We want to add the second quarter's rows below the first quarter's rows. We can concatenate the tables along the row axis.
 
-
-#Reset the index so row numbers don't repeat
-
-full_year_df = full_year_df.reset_index(drop=True)
+```python
+first_half = pd.concat([q1_data, q2_data], axis=0, ignore_index=True)
 ```
 
-## Merging & Joins
+Here `ignore_index=True` gives us consecutive row labels. We could also concatenate first and call `reset_index(drop=True)` afterward. If the original index identifies a sample or a time, preserve that information before replacing it.
 
-Merges and joins are among the most important operations in pandas because they allow you to combine information from multiple DataFrames.
+### Matching rows by a key
 
-The important question when combining two DataFrames is: How do we know which rows belong together?
-
-Pandas answers this by matching values in one or more columns. It can also match on an index, which is the term row label. Columns contain the actual data values; the index is just for identification.
-
-`pd.merge()` combines two *different* DataFrames based on a shared column (a "Key"). This is identical to a SQL JOIN.
-
-- **Left Join:** Keep everything in the left table, attach data from the right table if it matches.
-
-- **Right Join:** Keep everything in the right table, attach data from the left table if it matches.
-
-- **Inner Join:** Keep only rows that appear in both tables.
-
-- **Outer Join:** Keep everything from both tables.
-
-The basic syntax is:
-
-```         
-pd.merge(left_df, #Left DataFrame
-
-right_df, #Right DataFrame
-
-on="ColumnName", #Column used for matching
-
-how="inner") #Type of join
-```
-
-Suppose we have two DataFrames, `customers` and `accounts`.
+Now suppose one table contains customers and a second contains account records. Which accounts belong to Alice? To answer that question we need a **key**, a value or combination of values that tells us how to match rows.
 
 ```{python}
 customers = {
@@ -647,9 +632,15 @@ accounts = {
 accounts = pd.DataFrame(accounts)
 ```
 
-### Inner Join
+Both tables happen to use `Name` for their second column. In `customers` it contains actual names. In `accounts` it contains amounts stored as text. When we merge on `CustomerID`, Pandas adds suffixes to distinguish the two columns. Read `Name_x` as the customer name and `Name_y` as the account amount.
 
-An **inner join** keeps only rows that appear in both tables.
+::: {.core-box}
+A **merge** produces a row for each matching pair of records. The join type determines which unmatched records we also keep. A key can occur more than once, so the output can have more rows than either input.
+:::
+
+### Inner join
+
+Which customers have an account in the second table?
 
 ```{python}
 merged = pd.merge(customers, accounts, on="CustomerID", how="inner")
@@ -657,11 +648,11 @@ merged = pd.merge(customers, accounts, on="CustomerID", how="inner")
 print(merged)
 ```
 
-Notice that Alice appears twice. This is because there are two matching rows in the Accounts table. Inner join is matching every possible pair.
+Only IDs 101 and 103 occur in both tables. Alice appears twice because two account rows match her ID. We get three rows for two customers.
 
-### Left Join
+### Left join
 
-A **left join** keeps everything from the left table.
+What if we want to keep everyone on the customer list, even if we have no account record for them?
 
 ```{python}
 merged = pd.merge(customers, accounts, on="CustomerID", how="left")
@@ -669,11 +660,11 @@ merged = pd.merge(customers, accounts, on="CustomerID", how="left")
 print(merged)
 ```
 
-Since Bob and David have no entry in the right table (accounts) Pandas will insert NaN to fill the empty balance value.
+Bob and David now appear with missing account amounts. Alice still appears twice. Keeping every customer gives us five rows for the original four customers.
 
-### Right Join
+### Right join
 
-A **right join** keeps everything from the right table.
+What if we're checking the account records for missing customer information?
 
 ```{python}
 merged = pd.merge(customers, accounts, on="CustomerID", how="right")
@@ -681,11 +672,11 @@ merged = pd.merge(customers, accounts, on="CustomerID", how="right")
 print(merged)
 ```
 
-Note that customer 105 only exists in the accounts table; Pandas will insert `NaN` to fill the empty name value.
+ID 105 has an account but no matching customer. We keep the account amount and see a missing customer name.
 
-### Outer Join
+### Outer join
 
-An **outer join** keeps everything from both tables.
+To investigate unmatched records on either side, keep all the keys from both tables.
 
 ```{python}
 merged = pd.merge(customers, accounts, on="CustomerID", how="outer")
@@ -693,33 +684,50 @@ merged = pd.merge(customers, accounts, on="CustomerID", how="outer")
 print(merged)
 ```
 
-Notice that nothing in either table is discarded.
+::: {.reference-box}
+For `pd.merge(customers, accounts, on='CustomerID', how=...)` the first table is on the left.
 
-### Merging on Different Column Names
+| `how` | IDs retained | Output rows |
+|---|---|---:|
+| `'inner'` | 101, 103 | 3 |
+| `'left'` | 101, 102, 103, 104 | 5 |
+| `'right'` | 101, 103, 105 | 4 |
+| `'outer'` | 101, 102, 103, 104, 105 | 6 |
 
-- Sometimes the key columns have different names.
-- This is easily handled using the `left_on` and `right_on` parameters.
+ID 101 contributes two rows in every result. If we summed a customer-level quantity after merging, we could count Alice's contribution twice.
+:::
 
-```         
-pd.merge(customers, transactions, left_on="CustomerID", right_on="CustID")
+### Different key names and multiple keys
+
+If the transaction table calls the same identifier `CustID`, specify the two labels separately.
+
+```python
+matched = pd.merge(customers, transactions,
+                   left_on='CustomerID', right_on='CustID')
 ```
 
-### Multi-Key Joins
+Sometimes one value is insufficient. If an instrument records a measurement on each of several dates, matching on the instrument alone could pair Monday's reading with Tuesday's calibration.
 
-Sometimes one column is not enough to guarantee a unique match.
-
-For example, an Account Number might repeat across different Processing Dates. We can pass a list of columns to the **on** parameter to match on multiple keys simultaneously.
-
-```         
-pd.merge(df1, df2, on=["CustomerID", "Type"])
+```python
+matched = pd.merge(readings, calibrations, on=['InstrumentID', 'Date'])
 ```
 
-### Concatenation is Different from Merging
+Both fields must agree. If an instrument has multiple calibrations on the same date, we may still have several matches. Check whether the keys identify records at the level the calculation requires.
 
-A common mistake is confusing `merge()` with `concat()`.
+## Quick reference
 
-`concat()` stacks DataFrames together, it does **not** match rows. If you need to match rows, use `merge()` and specify the type of join.
+| What do you want to do? | Where to start |
+|---|---|
+| Inspect an unfamiliar file | [Check the rows and column types](#inspecting-data) |
+| Keep observations that pass a test | [Build a Boolean mask](#filtering-rows-boolean-masking) |
+| Keep rows with the measurements you need | [Choose required columns](#handling-missing-data) |
+| Compute a result for every original row | [Calculate a column](#calculated-columns-pandas-vectorization) |
+| Compute a result for every group | [Use `groupby()`](#aggregation) |
+| Label several summary statistics | [Use named aggregations](#named-aggregations) |
+| Compare groups across columns | [Make a pivot table](#pivot-tables) |
+| Stack measurement columns into rows | [Use `melt()`](#melt) |
+| Append another batch of records | [Use `pd.concat()`](#concatenation) |
+| Match records by shared identifiers | [Use `pd.merge()`](#merging-joins) |
+| Match two tables by their row labels | `left.join(right)` uses the index by default |
 
-If you want to match by the index (and not the data in the column) use the `join()` method instead. Matching by index is uncommon, most situations will be by matching columns.
-
-If you do not need to match rows, use `concat()`.
+Before reporting a result, finish this sentence in words. *Each row in my final table represents …* If the answer is unclear, trace the last filter, grouping operation, or merge and check what happened to the original observations.
