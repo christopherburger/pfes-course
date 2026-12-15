@@ -292,30 +292,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#functions" id="toc-functions" class="nav-link active" data-scroll-target="#functions">Functions</a>
   <ul class="collapse">
-  <li><a href="#naming-rules" id="toc-naming-rules" class="nav-link" data-scroll-target="#naming-rules">Naming Rules</a></li>
-  <li><a href="#defining-functions" id="toc-defining-functions" class="nav-link" data-scroll-target="#defining-functions">Defining Functions</a></li>
-  <li><a href="#calling-functions" id="toc-calling-functions" class="nav-link" data-scroll-target="#calling-functions">Calling Functions</a></li>
-  <li><a href="#returning-values-from-functions" id="toc-returning-values-from-functions" class="nav-link" data-scroll-target="#returning-values-from-functions">Returning Values from Functions</a>
-  <ul class="collapse">
-  <li><a href="#returning-multiple-values" id="toc-returning-multiple-values" class="nav-link" data-scroll-target="#returning-multiple-values">Returning Multiple Values</a></li>
-  <li><a href="#the-pass-keyword" id="toc-the-pass-keyword" class="nav-link" data-scroll-target="#the-pass-keyword">The <code>pass</code> Keyword</a></li>
-  </ul></li>
-  <li><a href="#more-on-parameters-and-arguments" id="toc-more-on-parameters-and-arguments" class="nav-link" data-scroll-target="#more-on-parameters-and-arguments">More on Parameters and Arguments</a>
-  <ul class="collapse">
-  <li><a href="#keyword-arguments" id="toc-keyword-arguments" class="nav-link" data-scroll-target="#keyword-arguments">Keyword Arguments</a></li>
-  </ul></li>
-  <li><a href="#scope" id="toc-scope" class="nav-link" data-scroll-target="#scope">Scope</a>
-  <ul class="collapse">
-  <li><a href="#local-scope" id="toc-local-scope" class="nav-link" data-scroll-target="#local-scope">Local Scope</a></li>
-  <li><a href="#enclosing-scope" id="toc-enclosing-scope" class="nav-link" data-scroll-target="#enclosing-scope">Enclosing Scope</a></li>
-  <li><a href="#global-scope" id="toc-global-scope" class="nav-link" data-scroll-target="#global-scope">Global Scope</a></li>
-  <li><a href="#built-in-scope" id="toc-built-in-scope" class="nav-link" data-scroll-target="#built-in-scope">Built-in Scope</a></li>
-  </ul></li>
-  <li><a href="#the-id-function" id="toc-the-id-function" class="nav-link" data-scroll-target="#the-id-function">The <code>id</code> Function</a></li>
-  </ul></li>
+  <li><a href="#functions" id="toc-functions" class="nav-link active" data-scroll-target="#functions">Defining and calling functions</a></li>
+  <li><a href="#returning-values-from-functions" id="toc-returning-values-from-functions" class="nav-link" data-scroll-target="#returning-values-from-functions">Displaying and returning results</a></li>
+  <li><a href="#more-on-parameters-and-arguments" id="toc-more-on-parameters-and-arguments" class="nav-link" data-scroll-target="#more-on-parameters-and-arguments">Parameters and arguments</a></li>
+  <li><a href="#scope" id="toc-scope" class="nav-link" data-scroll-target="#scope">Scope</a></li>
+  <li><a href="#the-id-function" id="toc-the-id-function" class="nav-link" data-scroll-target="#the-id-function">Checking object identity</a></li>
   </ul>
 </nav>
     </div>
@@ -341,39 +323,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="functions" class="level1">
-<h1>Functions</h1>
-<p>We have used prebuilt functions repeatedly in this course (like <em>print</em> or <em>input</em>) and now we will look at building our own.</p>
-<p>A <strong>function</strong> is a group of statements within a program that performs a specific task. This collection of statements is attached to a name, and the name can be used to perform those statements repeatedly without having to duplicate the underlying code.</p>
-<p>This idea of code reuse is a primary benefit of functions. We get to write the code once then call it as many times as needed. This appreciably simplifies our codebase as it reduces duplicate code and this results in superior testing and debugged as we only need to test and debug just a single block of code, the function itself.</p>
-<section id="naming-rules" class="level2">
-<h2 class="anchored" data-anchor-id="naming-rules">Naming Rules</h2>
-<p>Function naming rules are very similar to those of variables:</p>
-<ul>
-<li>Cannot use keywords as a function name</li>
-<li>Cannot contain spaces</li>
-<li>First character must be a letter or underscore</li>
-<li>All other characters must be a letter, number or underscore</li>
-<li>Uppercase and lowercase characters are distinct</li>
-</ul>
-<p>And like variables, the function name should be descriptive of the task carried out by the function.</p>
+<p>Suppose we want to calculate the average speed of the cart for each trial in our experiment. We already know how to divide the distance traveled by the elapsed time. What if we want to display the speed for one trial, compare two trials, and use the results in a plot?</p>
+<p>All three tasks start with the same calculation. If we give that calculation a name, we can write it once, check it with a trial we understand, and use it wherever we need it.</p>
+<section id="functions" class="level2">
+<h2 class="anchored" data-anchor-id="functions">Defining and calling functions</h2>
+<p>We’ve already used <code>print()</code> to display a value, <code>input()</code> to read text, and <code>len()</code> to count the elements of a sequence. Now we’ll write functions of our own.</p>
+<p>A <strong>function</strong> is a group of statements that performs a particular task. We can call the same function several times, each time supplying the values we want it to work with.</p>
+<section id="defining-functions" class="level3">
+<h3 class="anchored" data-anchor-id="defining-functions">Defining functions</h3>
+<pre class="text"><code>def function_name(parameter_1, parameter_2):
+    statements</code></pre>
+<p>The first line is the <strong>function header</strong>. It begins with <code>def</code>, gives the function a name, lists its parameters in parentheses, and ends with a colon. The indented statements form the <strong>body</strong>. A function can have any number of parameters, including zero. We keep the parentheses even when they’re empty.</p>
+<p>Function names follow the same rules as variable names. Start with a letter or underscore, then use letters, digits, or underscores. Names are case sensitive. Spaces and Python keywords are off limits. A name such as <code>average_speed</code> also gives us a useful clue about what the function does.</p>
 </section>
-<section id="defining-functions" class="level2">
-<h2 class="anchored" data-anchor-id="defining-functions">Defining Functions</h2>
-<div class="core-box">
-<p>Defining a function:</p>
-<pre><code>def function_name(parameter_1,parameter_2, ...):
-    statement_1
-    statement_2
-    ...</code></pre>
-</div>
-<p>The function header is the first line of the function and includes the keyword <strong>def</strong> and the name of the function. This is followed by parentheses where the (optional) parameters needed by the function are placed and then ended with a colon.</p>
-<p>Inside the function we have the statement or statements that you want the function to perform. Note that the statements inside the function must be indented.</p>
-</section>
-<section id="calling-functions" class="level2">
-<h2 class="anchored" data-anchor-id="calling-functions">Calling Functions</h2>
-<p>To use a function, we call it by invoking its name.</p>
-<div id="687374af" class="cell" data-execution_count="1">
+<section id="calling-functions" class="level3">
+<h3 class="anchored" data-anchor-id="calling-functions">Calling functions</h3>
+<p>Let’s start with a function that adds two numbers and displays the sum. Which line causes the sum to appear on the screen?</p>
+<div id="93ff7872" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add(x,y):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x <span class="op">+</span> y)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -382,15 +348,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>5</code></pre>
 </div>
 </div>
-<p>The simple function <em>add</em> above takes in two parameters, <em>x</em> and <em>y</em> then prints their summed value. A parameter is a variable that is assigned the value of an argument when the function is called. We call the function with specific values for the parameters, arguments, in this case 2 and 3 using the notation <code>add(2,3)</code>. Note that the function assigns the parameter values in order of the arguments that are passed in. 2 is the first argument, so it is assigned to <em>x</em> and 3 is the second argument so it is assigned to <em>y</em>.</p>
-<p>Functions can take in multiple arguments, a single argument or none at all. How many parameters are needed for a function is dependent on its construction.</p>
+<p>When Python reaches <code>def</code>, it creates the function and associates it with the name <code>add</code>. The last line, <code>add(2,3)</code>, <strong>calls</strong> the function. That’s when Python runs the indented statement.</p>
+<div class="core-box">
+<p>A <strong>parameter</strong> is a name in a function definition. An <strong>argument</strong> is an input supplied in a function call.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>In the definition</th>
+<th>In the call <code>add(2, 3)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First parameter, <code>x</code></td>
+<td>First argument, <code>2</code></td>
+</tr>
+<tr class="even">
+<td>Second parameter, <code>y</code></td>
+<td>Second argument, <code>3</code></td>
+</tr>
+</tbody>
+</table>
+<p>These are <strong>positional arguments</strong>. Python uses their order to determine which parameter receives each value.</p>
+</div>
+<p>What would happen if we called <code>add(3, 2)</code>? The two parameters would receive different values, but we’d still see <code>5</code>. Addition makes it easy to overlook the order of the arguments. Division will give us a better test.</p>
+</section>
 </section>
 <section id="returning-values-from-functions" class="level2">
-<h2 class="anchored" data-anchor-id="returning-values-from-functions">Returning Values from Functions</h2>
-<p>The function we just saw does not return any data back out of the function, it simply prints a value to the terminal. We call this type of function that executes the statements it contains and then ends a <strong>void</strong> function.</p>
-<p>In contrast, a value-returning function executes its statements and then returns some value back to the point of the program that called it. The <code>input</code> and <code>int</code> functions are example of value-returning functions that you have used.</p>
-<p>To return a value from a function, you need only use the <code>return</code> keyword.</p>
-<div id="687f15af" class="cell" data-execution_count="2">
+<h2 class="anchored" data-anchor-id="returning-values-from-functions">Displaying and returning results</h2>
+<section id="where-does-the-sum-go" class="level3">
+<h3 class="anchored" data-anchor-id="where-does-the-sum-go">Where does the sum go?</h3>
+<p>In the first version of <code>add()</code>, we could see the answer on the screen. Suppose we need the sum for another calculation. Let’s change just the body of the function and move the call to <code>print()</code> outside it.</p>
+<div id="d2a00698" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add(x,y):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">+</span> y</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -400,195 +389,410 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>5</code></pre>
 </div>
 </div>
-<p>We can see in the modified version of our add function that we now return the sum of the values instead of printing to the terminal. This returned value is stored in the <code>result</code> variable and then this variable is printed to the terminal. Note that we do not need to tell Python what type of value is being returned unlike in some other programming languages. The <code>return</code> keyword only specifics to send that value back, there is no check to see what type of value it actually is.</p>
+<p>Both versions display <code>5</code>. To see the difference, follow the assignment <code>result = add(2,3)</code> in the second version.</p>
+<ol type="1">
+<li>Python evaluates the right side of the assignment by calling <code>add(2, 3)</code>.</li>
+<li>Inside the function, <code>x + y</code> evaluates to <code>5</code>.</li>
+<li>The statement <code>return x + y</code> ends the call and sends <code>5</code> back to the calling code.</li>
+<li>Python assigns <code>5</code> to <code>result</code>. The next statement displays it.</li>
+</ol>
+<div class="core-box">
+<p><code>print()</code> displays information. <code>return</code> ends the current function call and supplies a value to the code that called it. The calling code can store that value, display it, or use it in another expression.</p>
+<p>If Python reaches the end of the function body without executing a <code>return</code> statement, the call returns <code>None</code>. A <code>return</code> with no expression also returns <code>None</code>. You may see a function intended only to perform an action described as a <strong>void function</strong>.</p>
+</div>
+<p>To compare the two definitions, suppose we use the same two statements with each version.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> add(<span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Body of <code>add()</code></th>
+<th>During the call</th>
+<th>Value of <code>result</code></th>
+<th>Last line displayed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>print(x + y)</code></td>
+<td>Displays <code>5</code></td>
+<td><code>None</code></td>
+<td><code>None</code></td>
+</tr>
+<tr class="even">
+<td><code>return x + y</code></td>
+<td>Displays nothing</td>
+<td><code>5</code></td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table>
+<p>In the first case, trying to calculate <code>2 * result</code> would raise a <code>TypeError</code>. Seeing the correct sum on the screen can make this error particularly confusing.</p>
+</section>
+<section id="using-a-result-in-another-calculation" class="level3">
+<h3 class="anchored" data-anchor-id="using-a-result-in-another-calculation">Using a result in another calculation</h3>
+<div class="example-box">
+<p><strong>Comparing two trials</strong></p>
+<p>Suppose the cart travels 12 meters in each trial. The first trial takes 3 seconds and the second takes 2 seconds. How much faster was the cart in the second trial? Assume both elapsed times are positive.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> average_speed(distance_m, time_s):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> distance_m <span class="op">/</span> time_s</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>first <span class="op">=</span> average_speed(<span class="dv">12</span>, <span class="dv">3</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>second <span class="op">=</span> average_speed(<span class="dv">12</span>, <span class="dv">2</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>difference <span class="op">=</span> second <span class="op">-</span> first</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"The speed increased by </span><span class="sc">{</span>difference<span class="sc">:.1f}</span><span class="ss"> m/s."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The two calls return <code>4.0</code> and <code>6.0</code>. We can subtract them because we kept both results. The program displays just the comparison.</p>
+<pre class="text"><code>The speed increased by 2.0 m/s.</code></pre>
+<p>As a check, the second trial took less time over the same distance, so we expected a positive difference. Reversing the arguments in both calls would give us time per meter and reverse the sign of the difference.</p>
+</div>
+</section>
 <section id="returning-multiple-values" class="level3">
-<h3 class="anchored" data-anchor-id="returning-multiple-values">Returning Multiple Values</h3>
-<p>We can return multiple values by separating the values by commas.</p>
-<div id="9ac253cc" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add(x,y):</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">+</span> y, x, y</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> add(<span class="dv">2</span>,<span class="dv">3</span>)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="returning-multiple-values">Returning multiple values</h3>
+<p>What if we want to keep the sum and both original inputs? Python lets us separate several expressions with commas after <code>return</code>.</p>
+<div id="2ff7dcae" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add(x,y):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">+</span> y, x, y</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> add(<span class="dv">2</span>,<span class="dv">3</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(5, 2, 3)</code></pre>
 </div>
 </div>
-<p>Our add function now returns the sum, then the value associated with parameter <em>x</em> and finally the value associated with parameter <em>y</em>. Note that the values are returned in the order they are specified. Also note that the variable <code>result</code> is now a tuple containing three objects, which is what we would expect since we returned three individual values.</p>
-<p>We can assign these values immediately using the convention for multiple assignment:</p>
-<div id="703f2629" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add(x,y):</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">+</span> y, x, y</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>result, x, y <span class="op">=</span> add(<span class="dv">2</span>,<span class="dv">3</span>)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Notice the parentheses in the output. The call returns <strong>one tuple</strong> containing three items, <code>(5, 2, 3)</code>. We can keep that tuple in <code>result</code>, or we can <strong>unpack</strong> its entries into separate names.</p>
+<div id="10261ae6" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add(x,y):</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">+</span> y, x, y</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>result, x, y <span class="op">=</span> add(<span class="dv">2</span>,<span class="dv">3</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>5
 2
 3</code></pre>
 </div>
 </div>
-<p>If you choose to do multiple assignment from a function call, you will need exactly as many variables as there are returned values.</p>
+<p>For this form of assignment, the number of names on the left must match the number of items in the tuple. The order determines which value goes where. We could just as easily write</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>total, first_input, second_input <span class="op">=</span> add(<span class="dv">2</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The names we choose outside the function are independent of the parameter names inside it.</p>
 </section>
 <section id="the-pass-keyword" class="level3">
-<h3 class="anchored" data-anchor-id="the-pass-keyword">The <code>pass</code> Keyword</h3>
-<p>You can use the <strong>pass</strong> keyword to create empty functions. This keyword is ignored by the Python interpreter and this can be helpful when designing a program.</p>
-<div id="a2348e7b" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> a_function():</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="the-pass-keyword">The <code>pass</code> keyword</h3>
+<p>Suppose we know we’ll need a function, but we haven’t worked out its body yet. Python requires an indented statement after the header. The keyword <code>pass</code> supplies a statement that does nothing.</p>
+<div id="d06e6c14" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> a_function():</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Calling <code>a_function()</code> would return <code>None</code>. The definition above produces no output because we haven’t called it.</p>
 </section>
 </section>
 <section id="more-on-parameters-and-arguments" class="level2">
-<h2 class="anchored" data-anchor-id="more-on-parameters-and-arguments">More on Parameters and Arguments</h2>
-<p>Changes made to a parameter value within the function do not affect the argument. This is known as pass by value and it provides a way for unidirectional communication between one function and another function.</p>
-<div id="b7abc916" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> function_1():</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    function_2(value)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> function_2(x):</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value is now </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="more-on-parameters-and-arguments">Parameters and arguments</h2>
+<section id="what-happens-when-we-reassign-a-parameter" class="level3">
+<h3 class="anchored" data-anchor-id="what-happens-when-we-reassign-a-parameter">What happens when we reassign a parameter?</h3>
+<p>Recall from Lecture 3 that two names can refer to the same object. A function call gives us another way to create that situation. When we supply an argument, the corresponding parameter initially refers to the object we passed in.</p>
+<p>Read the following definitions. When <code>function_1()</code> calls <code>function_2(value)</code>, what will happen to <code>value</code>?</p>
+<div id="df50d61a" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> function_1():</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    function_2(value)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> function_2(x):</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value is </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value is now </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Note that in this example the value in the first function is passed to the second function, but the change is not reflected in the first function. The second function gets a copy of data in the first value and not the actual variable itself.</p>
+<p>The cell defines the two functions. To follow the example, imagine adding the call <code>function_1()</code> immediately below the definitions.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Statement being executed</th>
+<th style="text-align: right;"><code>value</code> in <code>function_1</code></th>
+<th style="text-align: right;"><code>x</code> in <code>function_2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>value = 5</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">No call yet</td>
+</tr>
+<tr class="even">
+<td>Start of <code>function_2(value)</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td><code>x = 0</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Back in <code>function_1</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">Call finished</td>
+</tr>
+</tbody>
+</table>
+<p>The four calls to <code>print()</code> produce the following output in order.</p>
+<pre class="text"><code>The value is 5
+The value is 5
+The value is now 0
+The value is 5</code></pre>
+<p>The assignment <code>x = 0</code> changes which object the local name <code>x</code> refers to. The name <code>value</code> in the calling function still refers to <code>5</code>.</p>
+</section>
+<section id="what-if-the-argument-is-a-list" class="level3">
+<h3 class="anchored" data-anchor-id="what-if-the-argument-is-a-list">What if the argument is a list?</h3>
+<p>Consider a function that records one more time in our list of measurements. Before looking at the result, identify the object that <code>append()</code> changes.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> record_trial(readings, time_s):</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    readings.append(time_s)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> [<span class="fl">2.5</span>, <span class="fl">2.7</span>]</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>record_trial(times, <span class="fl">2.6</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(times)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output is <code>[2.5, 2.7, 2.6]</code>. During the call, <code>readings</code> and <code>times</code> refer to the same list. The method changes that list, so we can see the new measurement through <code>times</code> after the function finishes.</p>
+<div class="core-box">
+<p>Passing an argument does not automatically copy the object. <strong>Reassigning a parameter</strong> changes what that local name refers to. <strong>Mutating a shared object</strong> changes what everyone referring to that object sees.</p>
+<p>In the trial example, <code>readings = []</code> would give the local name a new list. The statement <code>readings.append(time_s)</code> changes the existing list.</p>
+</div>
+</section>
 <section id="keyword-arguments" class="level3">
-<h3 class="anchored" data-anchor-id="keyword-arguments">Keyword Arguments</h3>
-<p>A <strong>keyword</strong> argument is an argument that specifies which parameter the value should be passed to.</p>
-<pre><code>function_name(parameter=value)</code></pre>
-<p>Note that the position when calling the function is not relevant. It is also possible to mix keyword arguments and positional arguments when calling a function but all positional arguments must appear first.</p>
-<p>Keyword arguments are often used to provide a default argument for a parameter. A <strong>default argument</strong> is a value that will be there by default unless explicitly overwritten when the function is called.</p>
-<p>In the following example we can omit passing a value into the tax rate parameter because a default argument is provided. We are still free to overwrite it whenever we need.</p>
-<div id="d283c912" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_tax(price, tax_rate<span class="op">=</span><span class="fl">0.08</span>):</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    tax <span class="op">=</span> price <span class="op">*</span> tax_rate</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The tax is </span><span class="sc">{</span>tax<span class="sc">}</span><span class="ss">.'</span>)</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>show_tax(<span class="dv">10</span>)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>show_tax(<span class="dv">10</span>,tax_rate<span class="op">=</span><span class="fl">0.10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="keyword-arguments">Keyword arguments and default values</h3>
+<p>We used positional arguments when we wrote <code>average_speed(12, 3)</code>. We can also name the parameters in the call. These two calls give the same speed.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>average_speed(<span class="dv">12</span>, <span class="dv">3</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>average_speed(time_s<span class="op">=</span><span class="dv">3</span>, distance_m<span class="op">=</span><span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In the second call, each <strong>keyword argument</strong> identifies the parameter that should receive its value. With the forms we’re using here, put positional arguments first and supply each parameter at most once.</p>
+<p>Sometimes an input has a value we use frequently. A <strong>default value</strong> in the definition lets us omit that argument from the call.</p>
+<div id="68dbf2e5" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_tax(price, tax_rate<span class="op">=</span><span class="fl">0.08</span>):</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    tax <span class="op">=</span> price <span class="op">*</span> tax_rate</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The tax is </span><span class="sc">{</span>tax<span class="sc">}</span><span class="ss">.'</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>show_tax(<span class="dv">10</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>show_tax(<span class="dv">10</span>,tax_rate<span class="op">=</span><span class="fl">0.10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>The tax is 0.8.
 The tax is 1.0.</code></pre>
 </div>
 </div>
+<p>The first call uses the default rate of 8%. The second supplies a rate of 10%. What rate would a third call to <code>show_tax(10)</code> use? The default is still 8%. Supplying a different rate changes just that call.</p>
+<div class="reference-box">
+<p>For the definition <code>def show_tax(price, tax_rate=0.08):</code>, compare the following calls.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Call</th>
+<th style="text-align: right;"><code>price</code></th>
+<th style="text-align: right;"><code>tax_rate</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>show_tax(10)</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+<tr class="even">
+<td><code>show_tax(10, 0.10)</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr class="odd">
+<td><code>show_tax(10, tax_rate=0.10)</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr class="even">
+<td><code>show_tax(tax_rate=0.10, price=10)</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+</tbody>
+</table>
+<p>The definition determines which arguments we may omit. The call determines whether we supply the remaining arguments by position or by name.</p>
+</div>
 </section>
 </section>
 <section id="scope" class="level2">
 <h2 class="anchored" data-anchor-id="scope">Scope</h2>
-<p>In Python, scope determines the visibility and lifetime of a variable. That is, scope is the part of a program in which a variable may be accessed.</p>
-<p>Python follows the LEGB rule, which defines the order in which the interpreter searches for a variable name.</p>
-<ul>
-<li>Local</li>
-<li>Enclosing</li>
-<li>Global</li>
-<li>Built-in</li>
-</ul>
+<p>When we read a statement like <code>print(x)</code>, which <code>x</code> does Python use? <strong>Scope</strong> describes where a name is available in a program.</p>
+<p>For the functions in this lecture, the initials <strong>LEGB</strong> help us remember the order in which Python looks up a name.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scope</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>L</strong>ocal</td>
+<td>Parameters and names assigned in the current function</td>
+</tr>
+<tr class="even">
+<td><strong>E</strong>nclosing</td>
+<td>Functions that surround the current definition, starting with the nearest</td>
+</tr>
+<tr class="odd">
+<td><strong>G</strong>lobal</td>
+<td>The top level of the module in which the function was defined</td>
+</tr>
+<tr class="even">
+<td><strong>B</strong>uilt-in</td>
+<td>Names Python provides, such as <code>print</code>, <code>len</code>, and <code>int</code></td>
+</tr>
+</tbody>
+</table>
 <section id="local-scope" class="level3">
-<h3 class="anchored" data-anchor-id="local-scope">Local Scope</h3>
-<p>A local variable is variable that is assigned a value inside a function. It belongs to the function in which it was created.</p>
-<p>Only statements inside that function can access it, an error will occur if another function tries to access the variable. The scope of a local variable is the function where it was created and any local variables are destroyed when their associated function ends.</p>
-<p>A local variable cannot be accessed by statements inside its function which precede its creation. You also cannot access a local variable after the function ends as it no longer exists.</p>
-<p>Note that because the scope of a local variable is constrained to its associated function, different functions may have local variables with the same name. Each function does not see the other function’s local variables, so there is no ambiguity to the Python interpreter.</p>
-<pre><code>def my_func():
-    x = 10  # Local scope
-    print(x)
-
-my_func()
-# print(x)  # Throws NameError: name 'x' is not defined</code></pre>
-<p>Notice how in the example below that despite having the same name, the variables in function 1 and function 2 are different.</p>
-<div id="ec162104" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> function_1():</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="dv">4</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(x)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> function_2():</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(x)</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>function_1()</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>function_2()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="local-scope">Local scope</h3>
+<p>A parameter is local to its function call. Assigning a name inside a function also normally makes it local. Consider the two functions below. Predict the two numbers before reading the output.</p>
+<div id="d7677e6c" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> function_1():</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(x)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> function_2():</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(x)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>function_1()</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>function_2()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>4
 10</code></pre>
 </div>
 </div>
+<p>The assignment <code>x = 4</code> makes <code>x</code> local to <code>function_1</code>. In <code>function_2</code> there is no local assignment to <code>x</code> and no enclosing function. Python finds the global <code>x</code>, whose value is <code>10</code>.</p>
+<p>What if we removed <code>x = 10</code> and ran this example in a fresh Python session? The first function would still print <code>4</code>. The second would raise a <code>NameError</code>. Calling the first function doesn’t make its local names available to the second.</p>
+<div class="note-box">
+<p>If a function assigns to a local name, that name must have a value before the function can read it. Moving <code>print(x)</code> above <code>x = 4</code> inside <code>function_1</code> would raise an <code>UnboundLocalError</code>, even with <code>x = 10</code> at the top of the file.</p>
+</div>
 </section>
 <section id="enclosing-scope" class="level3">
-<h3 class="anchored" data-anchor-id="enclosing-scope">Enclosing Scope</h3>
-<p>Enclosing (or nonlocal) scope occurs in nested functions. It represents the scope of the outer (enclosing) function from the perspective of the inner function.</p>
-<p>By default, an inner function can read variables in the enclosing scope, but attempting to modify them will create a new local variable in the inner function instead. You must use the <strong>nonlocal</strong> keyword if you intend to mutate an enclosing variable.</p>
-<p>However, heavy use of nested functions and nonlocal state can make code difficult to debug and reason about.</p>
-<div id="a8724a80" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> outer_function():</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    message <span class="op">=</span> <span class="st">"Hello"</span>  <span class="co"># Enclosing scope</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> inner_function():</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">nonlocal</span> message</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        message <span class="op">=</span> <span class="st">"Hi"</span>  <span class="co"># Modifies the enclosing variable</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    inner_function()</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(message)  <span class="co"># Outputs: Hi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="enclosing-scope">Enclosing scope</h3>
+<p>A function can be defined inside another function. In that case the inner function can read names from the surrounding definition. The keyword <code>nonlocal</code> lets the inner function reassign one of those names.</p>
+<div id="a80ae597" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> outer_function():</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    message <span class="op">=</span> <span class="st">"Hello"</span>  <span class="co"># Enclosing scope</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> inner_function():</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">nonlocal</span> message</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        message <span class="op">=</span> <span class="st">"Hi"</span>  <span class="co"># Modifies the enclosing variable</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    inner_function()</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(message)  <span class="co"># Outputs: Hi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>If we call <code>outer_function()</code>, the outer function first assigns <code>"Hello"</code> to <code>message</code>. Its call to <code>inner_function()</code> changes that same binding, so the outer function prints <code>Hi</code>.</p>
+<p>Without <code>nonlocal message</code>, the assignment inside <code>inner_function</code> would create a local <code>message</code>. The outer function would still print <code>Hello</code>.</p>
 </section>
 <section id="global-scope" class="level3">
-<h3 class="anchored" data-anchor-id="global-scope">Global Scope</h3>
-<p>Global scope comprises variables defined at the top level of a script, module, or notebook cell. They are accessible anywhere within that specific module. A global variable is created by assignment statement written outside all the functions.</p>
-<p>Global variables can be accessed by any statement in the program file, including from within a function. If a function needs to assign a value to the global variable, the global variable must be redeclared within the function.</p>
-<div id="5f88abff" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>counter <span class="op">=</span> <span class="dv">0</span>  <span class="co"># Global scope</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> increment():</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> counter</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    counter <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="global-scope">Global scope</h3>
+<p>A name assigned at the top level of a script belongs to that module’s global scope. A function can read a global name, as <code>function_2</code> did earlier. If we want an assignment inside the function to change the global binding, we can use <code>global</code>.</p>
+<div id="dc96320b" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>counter <span class="op">=</span> <span class="dv">0</span>  <span class="co"># Global scope</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> increment():</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> counter</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    counter <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Global variables should generally be avoided as they make debugging difficult. Many portions of the program can change the value of a global variable and as a program becomes larger, finding which location is changing the variable becomes difficult.</p>
+<p>The cell sets <code>counter</code> to zero and defines the function. Calling <code>increment()</code> twice would leave <code>counter</code> equal to <code>2</code>.</p>
+<p>A global counter can be difficult to debug when several functions update it. For a calculation such as average speed, passing the measurements as arguments and returning the result makes it easy to see where the inputs came from and where the answer goes.</p>
 </section>
 <section id="built-in-scope" class="level3">
-<h3 class="anchored" data-anchor-id="built-in-scope">Built-in Scope</h3>
-<p>Built-in scope is the widest scope. It contains all of Python’s built-in objects, functions, and exceptions (things like print(), len(), list, int, etc.). This scope is automatically loaded whenever you run Python.</p>
-<p>Python allows you to reuse built-in names for your own variables like naming a variable list = [1, 2, 3]. This is called shadowing.</p>
-<pre><code>sum = 10
-a_list = [1,2,3]
-
-print(sum(a_list)) # TypeError: 'int' object is not callable</code></pre>
-<p>Once you shadow a built-in name, you lose access to the original built-in function within that scope, which leads to subtle, frustrating bugs later. Always avoid using Python keywords or built-in function names as variable identifiers.</p>
+<h3 class="anchored" data-anchor-id="built-in-scope">Built-in scope</h3>
+<p>Suppose we use the name <code>sum</code> for a running total and later try to call Python’s built-in <code>sum()</code> function.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">sum</span> <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(a_list))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Python finds our integer <code>10</code> first and tries to call it as a function. This raises a <code>TypeError</code>. Using a name that hides another name in this way is called <strong>shadowing</strong>. A name like <code>total</code> would leave the built-in <code>sum()</code> available.</p>
 </section>
 </section>
 <section id="the-id-function" class="level2">
-<h2 class="anchored" data-anchor-id="the-id-function">The <code>id</code> Function</h2>
-<p>We can differentiate variables that may appear to be the same (by having the same value) using the <code>id()</code> function. The <code>id()</code> function returns a unique identifier, the object’s memory address.</p>
-<ul>
-<li>If two variables are stored at the same memory address, they must refer to the same data.</li>
-<li>If two variables are stored at different memory addresses, then while they might refer to the same value, they do not refer to the same physical data and so are different to Python.</li>
-</ul>
-<div id="a002c1d9" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>var1 <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>var2 <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Var 1 = </span><span class="sc">{</span><span class="bu">id</span>(var1)<span class="sc">}</span><span class="ss"> </span><span class="ch">\t</span><span class="ss"> Var 2 = </span><span class="sc">{</span><span class="bu">id</span>(var2)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="the-id-function">Checking object identity</h2>
+<p>The distinction between sharing an object and having equal values is useful when debugging functions. We can investigate it with <code>id()</code>, which returns an integer identifying an object during its lifetime.</p>
+<div id="a45cab5d" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>var1 <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>var2 <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Var 1 = </span><span class="sc">{</span><span class="bu">id</span>(var1)<span class="sc">}</span><span class="ss"> </span><span class="ch">\t</span><span class="ss"> Var 2 = </span><span class="sc">{</span><span class="bu">id</span>(var2)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Var 1 = 4359483488   Var 2 = 4359483488</code></pre>
+<pre><code>Var 1 = 140712484129168      Var 2 = 140712484129168</code></pre>
 </div>
 </div>
-<div id="8de1f4c8" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>var1 <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>var2 <span class="op">=</span> var1</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Var 1 = </span><span class="sc">{</span><span class="bu">id</span>(var1)<span class="sc">}</span><span class="ss"> </span><span class="ch">\t</span><span class="ss"> Var 2 = </span><span class="sc">{</span><span class="bu">id</span>(var2)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You may see the same identifier twice. Python can reuse the same integer object for both occurrences of <code>5</code>. Equal values alone don’t establish that two names must refer to the same object.</p>
+<div id="3540a24a" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>var1 <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>var2 <span class="op">=</span> var1</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Var 1 = </span><span class="sc">{</span><span class="bu">id</span>(var1)<span class="sc">}</span><span class="ss"> </span><span class="ch">\t</span><span class="ss"> Var 2 = </span><span class="sc">{</span><span class="bu">id</span>(var2)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Var 1 = 4359483488   Var 2 = 4359483488</code></pre>
+<pre><code>Var 1 = 140712484129168      Var 2 = 140712484129168</code></pre>
 </div>
 </div>
+<p>Here the assignment <code>var2 = var1</code> guarantees that both names initially refer to the same object. The actual numbers printed by <code>id()</code> can vary between runs. What matters is whether they agree while both objects exist.</p>
+<p>Lists give us a clearer way to see the difference. Recall the copy we made in Lecture 3.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> [<span class="fl">2.5</span>, <span class="fl">2.7</span>]</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>shared <span class="op">=</span> times</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>copied <span class="op">=</span> times[:]</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(times <span class="op">==</span> copied)</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(times <span class="kw">is</span> copied)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(times <span class="kw">is</span> shared)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Result</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>times == copied</code></td>
+<td><code>True</code></td>
+<td>The two lists contain equal values in the same order.</td>
+</tr>
+<tr class="even">
+<td><code>times is copied</code></td>
+<td><code>False</code></td>
+<td>The slice created a separate list.</td>
+</tr>
+<tr class="odd">
+<td><code>times is shared</code></td>
+<td><code>True</code></td>
+<td>Both names refer to the same list.</td>
+</tr>
+</tbody>
+</table>
+<p>Now return to <code>record_trial()</code>. If we call <code>record_trial(shared, 2.6)</code>, which lists will contain the new reading? Both <code>times</code> and <code>shared</code> will show it. The separate list named <code>copied</code> will still contain just the two original readings.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

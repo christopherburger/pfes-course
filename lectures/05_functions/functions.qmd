@@ -1,48 +1,33 @@
 ---
 title: "5: Functions"
 format: html
+toc-depth: 2
 ---
 
-# Functions
+Suppose we want to calculate the average speed of the cart for each trial in our experiment. We already know how to divide the distance traveled by the elapsed time. What if we want to display the speed for one trial, compare two trials, and use the results in a plot?
 
-We have used prebuilt functions repeatedly in this course (like *print* or *input*) and now we will look at building our own.
+All three tasks start with the same calculation. If we give that calculation a name, we can write it once, check it with a trial we understand, and use it wherever we need it.
 
-A **function** is a group of statements within a program that performs a specific task. This collection of statements is attached to a name, and the name can be used to perform those statements repeatedly without having to duplicate the underlying code.
+## Defining and calling functions {#functions}
 
-This idea of code reuse is a primary benefit of functions. We get to write the code once then call it as many times as needed. This appreciably simplifies our codebase as it reduces duplicate code and this results in superior testing and debugged as we only need to test and debug just a single block of code, the function itself.
+We've already used `print()` to display a value, `input()` to read text, and `len()` to count the elements of a sequence. Now we'll write functions of our own.
 
-## Naming Rules
+A **function** is a group of statements that performs a particular task. We can call the same function several times, each time supplying the values we want it to work with.
 
-Function naming rules are very similar to those of variables:
+### Defining functions
 
-- Cannot use keywords as a function name
-- Cannot contain spaces
-- First character must be a letter or underscore
-- All other characters must be a letter, number or underscore
-- Uppercase and lowercase characters are distinct
-
-And like variables, the function name should be descriptive of the task carried out by the function.
-
-## Defining Functions
-
-::: core-box
-Defining a function:
-
-```         
-def function_name(parameter_1,parameter_2, ...):
-    statement_1
-    statement_2
-    ...
+```text
+def function_name(parameter_1, parameter_2):
+    statements
 ```
-:::
 
-The function header is the first line of the function and includes the keyword **def** and the name of the function. This is followed by parentheses where the (optional) parameters needed by the function are placed and then ended with a colon.
+The first line is the **function header**. It begins with `def`, gives the function a name, lists its parameters in parentheses, and ends with a colon. The indented statements form the **body**. A function can have any number of parameters, including zero. We keep the parentheses even when they're empty.
 
-Inside the function we have the statement or statements that you want the function to perform. Note that the statements inside the function must be indented.
+Function names follow the same rules as variable names. Start with a letter or underscore, then use letters, digits, or underscores. Names are case sensitive. Spaces and Python keywords are off limits. A name such as `average_speed` also gives us a useful clue about what the function does.
 
-## Calling Functions
+### Calling functions
 
-To use a function, we call it by invoking its name.
+Let's start with a function that adds two numbers and displays the sum. Which line causes the sum to appear on the screen?
 
 ```{python}
 def add(x,y):
@@ -51,17 +36,26 @@ def add(x,y):
 add(2,3)
 ```
 
-The simple function *add* above takes in two parameters, *x* and *y* then prints their summed value. A parameter is a variable that is assigned the value of an argument when the function is called. We call the function with specific values for the parameters, arguments, in this case 2 and 3 using the notation `add(2,3)`. Note that the function assigns the parameter values in order of the arguments that are passed in. 2 is the first argument, so it is assigned to *x* and 3 is the second argument so it is assigned to *y*.
+When Python reaches `def`, it creates the function and associates it with the name `add`. The last line, `add(2,3)`, **calls** the function. That's when Python runs the indented statement.
 
-Functions can take in multiple arguments, a single argument or none at all. How many parameters are needed for a function is dependent on its construction.
+::: {.core-box}
+A **parameter** is a name in a function definition. An **argument** is an input supplied in a function call.
 
-## Returning Values from Functions
+| In the definition | In the call `add(2, 3)` |
+|---|---|
+| First parameter, `x` | First argument, `2` |
+| Second parameter, `y` | Second argument, `3` |
 
-The function we just saw does not return any data back out of the function, it simply prints a value to the terminal. We call this type of function that executes the statements it contains and then ends a **void** function.
+These are **positional arguments**. Python uses their order to determine which parameter receives each value.
+:::
 
-In contrast, a value-returning function executes its statements and then returns some value back to the point of the program that called it. The `input` and `int` functions are example of value-returning functions that you have used.
+What would happen if we called `add(3, 2)`? The two parameters would receive different values, but we'd still see `5`. Addition makes it easy to overlook the order of the arguments. Division will give us a better test.
 
-To return a value from a function, you need only use the `return` keyword.
+## Displaying and returning results {#returning-values-from-functions}
+
+### Where does the sum go?
+
+In the first version of `add()`, we could see the answer on the screen. Suppose we need the sum for another calculation. Let's change just the body of the function and move the call to `print()` outside it.
 
 ```{python}
 def add(x,y):
@@ -71,11 +65,62 @@ result = add(2,3)
 print(result)
 ```
 
-We can see in the modified version of our add function that we now return the sum of the values instead of printing to the terminal. This returned value is stored in the `result` variable and then this variable is printed to the terminal. Note that we do not need to tell Python what type of value is being returned unlike in some other programming languages. The `return` keyword only specifics to send that value back, there is no check to see what type of value it actually is.
+Both versions display `5`. To see the difference, follow the assignment `result = add(2,3)` in the second version.
 
-### Returning Multiple Values
+1. Python evaluates the right side of the assignment by calling `add(2, 3)`.
+2. Inside the function, `x + y` evaluates to `5`.
+3. The statement `return x + y` ends the call and sends `5` back to the calling code.
+4. Python assigns `5` to `result`. The next statement displays it.
 
-We can return multiple values by separating the values by commas.
+::: {.core-box}
+`print()` displays information. `return` ends the current function call and supplies a value to the code that called it. The calling code can store that value, display it, or use it in another expression.
+
+If Python reaches the end of the function body without executing a `return` statement, the call returns `None`. A `return` with no expression also returns `None`. You may see a function intended only to perform an action described as a **void function**.
+:::
+
+To compare the two definitions, suppose we use the same two statements with each version.
+
+```python
+result = add(2, 3)
+print(result)
+```
+
+| Body of `add()` | During the call | Value of `result` | Last line displayed |
+|---|---|---|---|
+| `print(x + y)` | Displays `5` | `None` | `None` |
+| `return x + y` | Displays nothing | `5` | `5` |
+
+In the first case, trying to calculate `2 * result` would raise a `TypeError`. Seeing the correct sum on the screen can make this error particularly confusing.
+
+### Using a result in another calculation
+
+::: {.example-box}
+**Comparing two trials**
+
+Suppose the cart travels 12 meters in each trial. The first trial takes 3 seconds and the second takes 2 seconds. How much faster was the cart in the second trial? Assume both elapsed times are positive.
+
+```python
+def average_speed(distance_m, time_s):
+    return distance_m / time_s
+
+first = average_speed(12, 3)
+second = average_speed(12, 2)
+difference = second - first
+print(f"The speed increased by {difference:.1f} m/s.")
+```
+
+The two calls return `4.0` and `6.0`. We can subtract them because we kept both results. The program displays just the comparison.
+
+```text
+The speed increased by 2.0 m/s.
+```
+
+As a check, the second trial took less time over the same distance, so we expected a positive difference. Reversing the arguments in both calls would give us time per meter and reverse the sign of the difference.
+:::
+
+### Returning multiple values
+
+What if we want to keep the sum and both original inputs? Python lets us separate several expressions with commas after `return`.
 
 ```{python}
 def add(x,y):
@@ -85,9 +130,7 @@ result = add(2,3)
 print(result)
 ```
 
-Our add function now returns the sum, then the value associated with parameter *x* and finally the value associated with parameter *y*. Note that the values are returned in the order they are specified. Also note that the variable `result` is now a tuple containing three objects, which is what we would expect since we returned three individual values.
-
-We can assign these values immediately using the convention for multiple assignment:
+Notice the parentheses in the output. The call returns **one tuple** containing three items, `(5, 2, 3)`. We can keep that tuple in `result`, or we can **unpack** its entries into separate names.
 
 ```{python}
 def add(x,y):
@@ -99,20 +142,32 @@ print(x)
 print(y)
 ```
 
-If you choose to do multiple assignment from a function call, you will need exactly as many variables as there are returned values.
+For this form of assignment, the number of names on the left must match the number of items in the tuple. The order determines which value goes where. We could just as easily write
 
-### The `pass` Keyword
+```python
+total, first_input, second_input = add(2, 3)
+```
 
-You can use the **pass** keyword to create empty functions. This keyword is ignored by the Python interpreter and this can be helpful when designing a program.
+The names we choose outside the function are independent of the parameter names inside it.
+
+### The `pass` keyword
+
+Suppose we know we'll need a function, but we haven't worked out its body yet. Python requires an indented statement after the header. The keyword `pass` supplies a statement that does nothing.
 
 ```{python}
 def a_function():
     pass
 ```
 
-## More on Parameters and Arguments
+Calling `a_function()` would return `None`. The definition above produces no output because we haven't called it.
 
-Changes made to a parameter value within the function do not affect the argument. This is known as pass by value and it provides a way for unidirectional communication between one function and another function.
+## Parameters and arguments {#more-on-parameters-and-arguments}
+
+### What happens when we reassign a parameter?
+
+Recall from Lecture 3 that two names can refer to the same object. A function call gives us another way to create that situation. When we supply an argument, the corresponding parameter initially refers to the object we passed in.
+
+Read the following definitions. When `function_1()` calls `function_2(value)`, what will happen to `value`?
 
 ```{python}
 
@@ -129,21 +184,59 @@ def function_2(x):
 
 ```
 
-Note that in this example the value in the first function is passed to the second function, but the change is not reflected in the first function. The second function gets a copy of data in the first value and not the actual variable itself.
+The cell defines the two functions. To follow the example, imagine adding the call `function_1()` immediately below the definitions.
 
-### Keyword Arguments
+| Statement being executed | `value` in `function_1` | `x` in `function_2` |
+|---|---:|---:|
+| `value = 5` | 5 | No call yet |
+| Start of `function_2(value)` | 5 | 5 |
+| `x = 0` | 5 | 0 |
+| Back in `function_1` | 5 | Call finished |
 
-A **keyword** argument is an argument that specifies which parameter the value should be passed to.
+The four calls to `print()` produce the following output in order.
 
-```         
-function_name(parameter=value)
+```text
+The value is 5
+The value is 5
+The value is now 0
+The value is 5
 ```
 
-Note that the position when calling the function is not relevant. It is also possible to mix keyword arguments and positional arguments when calling a function but all positional arguments must appear first.
+The assignment `x = 0` changes which object the local name `x` refers to. The name `value` in the calling function still refers to `5`.
 
-Keyword arguments are often used to provide a default argument for a parameter. A **default argument** is a value that will be there by default unless explicitly overwritten when the function is called.
+### What if the argument is a list?
 
-In the following example we can omit passing a value into the tax rate parameter because a default argument is provided. We are still free to overwrite it whenever we need.
+Consider a function that records one more time in our list of measurements. Before looking at the result, identify the object that `append()` changes.
+
+```python
+def record_trial(readings, time_s):
+    readings.append(time_s)
+
+times = [2.5, 2.7]
+record_trial(times, 2.6)
+print(times)
+```
+
+The output is `[2.5, 2.7, 2.6]`. During the call, `readings` and `times` refer to the same list. The method changes that list, so we can see the new measurement through `times` after the function finishes.
+
+::: {.core-box}
+Passing an argument does not automatically copy the object. **Reassigning a parameter** changes what that local name refers to. **Mutating a shared object** changes what everyone referring to that object sees.
+
+In the trial example, `readings = []` would give the local name a new list. The statement `readings.append(time_s)` changes the existing list.
+:::
+
+### Keyword arguments and default values {#keyword-arguments}
+
+We used positional arguments when we wrote `average_speed(12, 3)`. We can also name the parameters in the call. These two calls give the same speed.
+
+```python
+average_speed(12, 3)
+average_speed(time_s=3, distance_m=12)
+```
+
+In the second call, each **keyword argument** identifies the parameter that should receive its value. With the forms we're using here, put positional arguments first and supply each parameter at most once.
+
+Sometimes an input has a value we use frequently. A **default value** in the definition lets us omit that argument from the call.
 
 ```{python}
 def show_tax(price, tax_rate=0.08):
@@ -155,37 +248,37 @@ show_tax(10)
 show_tax(10,tax_rate=0.10)
 ```
 
+The first call uses the default rate of 8%. The second supplies a rate of 10%. What rate would a third call to `show_tax(10)` use? The default is still 8%. Supplying a different rate changes just that call.
+
+::: {.reference-box}
+For the definition `def show_tax(price, tax_rate=0.08):`, compare the following calls.
+
+| Call | `price` | `tax_rate` |
+|---|---:|---:|
+| `show_tax(10)` | 10 | 0.08 |
+| `show_tax(10, 0.10)` | 10 | 0.10 |
+| `show_tax(10, tax_rate=0.10)` | 10 | 0.10 |
+| `show_tax(tax_rate=0.10, price=10)` | 10 | 0.10 |
+
+The definition determines which arguments we may omit. The call determines whether we supply the remaining arguments by position or by name.
+:::
+
 ## Scope
 
-In Python, scope determines the visibility and lifetime of a variable. That is, scope is the part of a program in which a variable may be accessed.
+When we read a statement like `print(x)`, which `x` does Python use? **Scope** describes where a name is available in a program.
 
-Python follows the LEGB rule, which defines the order in which the interpreter searches for a variable name.
+For the functions in this lecture, the initials **LEGB** help us remember the order in which Python looks up a name.
 
-- Local
-- Enclosing
-- Global
-- Built-in
+| Scope | Where to look |
+|---|---|
+| **L**ocal | Parameters and names assigned in the current function |
+| **E**nclosing | Functions that surround the current definition, starting with the nearest |
+| **G**lobal | The top level of the module in which the function was defined |
+| **B**uilt-in | Names Python provides, such as `print`, `len`, and `int` |
 
-### Local Scope
+### Local scope
 
-A local variable is variable that is assigned a value inside a function. It belongs to the function in which it was created.
-
-Only statements inside that function can access it, an error will occur if another function tries to access the variable. The scope of a local variable is the function where it was created and any local variables are destroyed when their associated function ends.
-
-A local variable cannot be accessed by statements inside its function which precede its creation. You also cannot access a local variable after the function ends as it no longer exists.
-
-Note that because the scope of a local variable is constrained to its associated function, different functions may have local variables with the same name. Each function does not see the other function’s local variables, so there is no ambiguity to the Python interpreter.
-
-```         
-def my_func():
-    x = 10  # Local scope
-    print(x)
-
-my_func()
-# print(x)  # Throws NameError: name 'x' is not defined
-```
-
-Notice how in the example below that despite having the same name, the variables in function 1 and function 2 are different.
+A parameter is local to its function call. Assigning a name inside a function also normally makes it local. Consider the two functions below. Predict the two numbers before reading the output.
 
 ```{python}
 x = 10
@@ -201,13 +294,17 @@ function_1()
 function_2()
 ```
 
-### Enclosing Scope
+The assignment `x = 4` makes `x` local to `function_1`. In `function_2` there is no local assignment to `x` and no enclosing function. Python finds the global `x`, whose value is `10`.
 
-Enclosing (or nonlocal) scope occurs in nested functions. It represents the scope of the outer (enclosing) function from the perspective of the inner function.
+What if we removed `x = 10` and ran this example in a fresh Python session? The first function would still print `4`. The second would raise a `NameError`. Calling the first function doesn't make its local names available to the second.
 
-By default, an inner function can read variables in the enclosing scope, but attempting to modify them will create a new local variable in the inner function instead. You must use the **nonlocal** keyword if you intend to mutate an enclosing variable.
+::: {.note-box}
+If a function assigns to a local name, that name must have a value before the function can read it. Moving `print(x)` above `x = 4` inside `function_1` would raise an `UnboundLocalError`, even with `x = 10` at the top of the file.
+:::
 
-However, heavy use of nested functions and nonlocal state can make code difficult to debug and reason about.
+### Enclosing scope
+
+A function can be defined inside another function. In that case the inner function can read names from the surrounding definition. The keyword `nonlocal` lets the inner function reassign one of those names.
 
 ```{python}
 def outer_function():
@@ -221,11 +318,13 @@ def outer_function():
     print(message)  # Outputs: Hi
 ```
 
-### Global Scope
+If we call `outer_function()`, the outer function first assigns `"Hello"` to `message`. Its call to `inner_function()` changes that same binding, so the outer function prints `Hi`.
 
-Global scope comprises variables defined at the top level of a script, module, or notebook cell. They are accessible anywhere within that specific module. A global variable is created by assignment statement written outside all the functions.
+Without `nonlocal message`, the assignment inside `inner_function` would create a local `message`. The outer function would still print `Hello`.
 
-Global variables can be accessed by any statement in the program file, including from within a function. If a function needs to assign a value to the global variable, the global variable must be redeclared within the function.
+### Global scope
+
+A name assigned at the top level of a script belongs to that module's global scope. A function can read a global name, as `function_2` did earlier. If we want an assignment inside the function to change the global binding, we can use `global`.
 
 ```{python}
 counter = 0  # Global scope
@@ -235,29 +334,25 @@ def increment():
     counter += 1
 ```
 
-Global variables should generally be avoided as they make debugging difficult. Many portions of the program can change the value of a global variable and as a program becomes larger, finding which location is changing the variable becomes difficult.
+The cell sets `counter` to zero and defines the function. Calling `increment()` twice would leave `counter` equal to `2`.
 
-### Built-in Scope
+A global counter can be difficult to debug when several functions update it. For a calculation such as average speed, passing the measurements as arguments and returning the result makes it easy to see where the inputs came from and where the answer goes.
 
-Built-in scope is the widest scope. It contains all of Python’s built-in objects, functions, and exceptions (things like print(), len(), list, int, etc.). This scope is automatically loaded whenever you run Python.
+### Built-in scope
 
-Python allows you to reuse built-in names for your own variables like naming a variable list = \[1, 2, 3\]. This is called shadowing.
+Suppose we use the name `sum` for a running total and later try to call Python's built-in `sum()` function.
 
-```         
+```python
 sum = 10
-a_list = [1,2,3]
-
-print(sum(a_list)) # TypeError: 'int' object is not callable
+a_list = [1, 2, 3]
+print(sum(a_list))
 ```
 
-Once you shadow a built-in name, you lose access to the original built-in function within that scope, which leads to subtle, frustrating bugs later. Always avoid using Python keywords or built-in function names as variable identifiers.
+Python finds our integer `10` first and tries to call it as a function. This raises a `TypeError`. Using a name that hides another name in this way is called **shadowing**. A name like `total` would leave the built-in `sum()` available.
 
-## The `id` Function
+## Checking object identity {#the-id-function}
 
-We can differentiate variables that may appear to be the same (by having the same value) using the `id()` function. The `id()` function returns a unique identifier, the object’s memory address.
-
-- If two variables are stored at the same memory address, they must refer to the same data.
-- If two variables are stored at different memory addresses, then while they might refer to the same value, they do not refer to the same physical data and so are different to Python.
+The distinction between sharing an object and having equal values is useful when debugging functions. We can investigate it with `id()`, which returns an integer identifying an object during its lifetime.
 
 ```{python}
 var1 = 5
@@ -266,9 +361,33 @@ var2 = 5
 print(f'Var 1 = {id(var1)} \t Var 2 = {id(var2)}')
 ```
 
+You may see the same identifier twice. Python can reuse the same integer object for both occurrences of `5`. Equal values alone don't establish that two names must refer to the same object.
+
 ```{python}
 var1 = 5
 var2 = var1
 
 print(f'Var 1 = {id(var1)} \t Var 2 = {id(var2)}')
 ```
+
+Here the assignment `var2 = var1` guarantees that both names initially refer to the same object. The actual numbers printed by `id()` can vary between runs. What matters is whether they agree while both objects exist.
+
+Lists give us a clearer way to see the difference. Recall the copy we made in Lecture 3.
+
+```python
+times = [2.5, 2.7]
+shared = times
+copied = times[:]
+
+print(times == copied)
+print(times is copied)
+print(times is shared)
+```
+
+| Test | Result | What it establishes |
+|---|---|---|
+| `times == copied` | `True` | The two lists contain equal values in the same order. |
+| `times is copied` | `False` | The slice created a separate list. |
+| `times is shared` | `True` | Both names refer to the same list. |
+
+Now return to `record_trial()`. If we call `record_trial(shared, 2.6)`, which lists will contain the new reading? Both `times` and `shared` will show it. The separate list named `copied` will still contain just the two original readings.
