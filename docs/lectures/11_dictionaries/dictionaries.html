@@ -109,6 +109,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../custom.css">
 </head>
@@ -292,25 +335,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section"></a></li>
-  <li><a href="#dictionaries" id="toc-dictionaries" class="nav-link" data-scroll-target="#dictionaries">Dictionaries</a></li>
-  <li><a href="#creating-an-empty-dictionary" id="toc-creating-an-empty-dictionary" class="nav-link" data-scroll-target="#creating-an-empty-dictionary">Creating an Empty Dictionary</a></li>
-  <li><a href="#retrieving-a-value-from-a-dictionary" id="toc-retrieving-a-value-from-a-dictionary" class="nav-link" data-scroll-target="#retrieving-a-value-from-a-dictionary">Retrieving a Value From a Dictionary</a></li>
-  <li><a href="#adding-elements-to-an-existing-dictionary" id="toc-adding-elements-to-an-existing-dictionary" class="nav-link" data-scroll-target="#adding-elements-to-an-existing-dictionary">Adding Elements to an Existing Dictionary</a></li>
-  <li><a href="#deleting-elements-from-an-existing-dictionary" id="toc-deleting-elements-from-an-existing-dictionary" class="nav-link" data-scroll-target="#deleting-elements-from-an-existing-dictionary">Deleting Elements From an Existing Dictionary</a></li>
-  <li><a href="#getting-the-number-of-elements-and-mixing-data-types" id="toc-getting-the-number-of-elements-and-mixing-data-types" class="nav-link" data-scroll-target="#getting-the-number-of-elements-and-mixing-data-types">Getting the Number of Elements and Mixing Data Types</a></li>
-  <li><a href="#using-a-for-loop-to-iterate-over-a-dictionary" id="toc-using-a-for-loop-to-iterate-over-a-dictionary" class="nav-link" data-scroll-target="#using-a-for-loop-to-iterate-over-a-dictionary">Using a <code>for</code> Loop to Iterate Over a Dictionary</a></li>
-  <li><a href="#some-common-dictionary-methods" id="toc-some-common-dictionary-methods" class="nav-link" data-scroll-target="#some-common-dictionary-methods">Some Common Dictionary Methods</a>
   <ul class="collapse">
-  <li><a href="#table-of-some-common-dictionary-methods" id="toc-table-of-some-common-dictionary-methods" class="nav-link" data-scroll-target="#table-of-some-common-dictionary-methods">Table of some common dictionary methods</a></li>
-  </ul></li>
-  <li><a href="#the-dictionary-merge-operator-python-3.9-or-higher" id="toc-the-dictionary-merge-operator-python-3.9-or-higher" class="nav-link" data-scroll-target="#the-dictionary-merge-operator-python-3.9-or-higher">The Dictionary Merge Operator (Python 3.9 or higher)</a></li>
-  <li><a href="#the-dictionary-update-operator-python-3.9-or-higher" id="toc-the-dictionary-update-operator-python-3.9-or-higher" class="nav-link" data-scroll-target="#the-dictionary-update-operator-python-3.9-or-higher">The Dictionary Update Operator (Python 3.9 or higher)</a></li>
-  <li><a href="#dictionary-comprehensions" id="toc-dictionary-comprehensions" class="nav-link" data-scroll-target="#dictionary-comprehensions">Dictionary Comprehensions</a>
-  <ul class="collapse">
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
-  </ul></li>
+  <li><a href="#dictionaries" id="toc-dictionaries" class="nav-link active" data-scroll-target="#dictionaries">Looking up a value by name</a></li>
+  <li><a href="#changing-a-dictionary" id="toc-changing-a-dictionary" class="nav-link" data-scroll-target="#changing-a-dictionary">Changing a dictionary</a></li>
+  <li><a href="#using-a-for-loop-to-iterate-over-a-dictionary" id="toc-using-a-for-loop-to-iterate-over-a-dictionary" class="nav-link" data-scroll-target="#using-a-for-loop-to-iterate-over-a-dictionary">Traversing a dictionary</a></li>
+  <li><a href="#combining-dictionaries" id="toc-combining-dictionaries" class="nav-link" data-scroll-target="#combining-dictionaries">Combining dictionaries</a></li>
+  <li><a href="#dictionary-comprehensions" id="toc-dictionary-comprehensions" class="nav-link" data-scroll-target="#dictionary-comprehensions">Dictionary comprehensions</a></li>
+  <li><a href="#dictionary-quick-reference" id="toc-dictionary-quick-reference" class="nav-link" data-scroll-target="#dictionary-quick-reference">Dictionary quick reference</a></li>
   </ul>
 </nav>
     </div>
@@ -336,285 +367,452 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section"></h2>
-</section>
+<p>Suppose we record the elapsed times for three cart trials in a list.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> [<span class="fl">2.5</span>, <span class="fl">2.7</span>, <span class="fl">2.5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What was the second time we recorded? We can answer that immediately with <code>times[1]</code>. What was the time for trial <code>"B07"</code>? Unless we know where that trial appears in the list, we don’t have enough information to answer.</p>
+<p>If we expect to look up measurements by trial identifier, we can store each identifier alongside its measurement.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>trial_times <span class="op">=</span> {<span class="st">"A12"</span>: <span class="fl">2.5</span>, <span class="st">"B07"</span>: <span class="fl">2.7</span>, <span class="st">"C04"</span>: <span class="fl">2.5</span>}</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(trial_times[<span class="st">"B07"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The result is <code>2.7</code>. We didn’t have to remember the order in which we ran the trials.</p>
 <section id="dictionaries" class="level2">
-<h2 class="anchored" data-anchor-id="dictionaries">Dictionaries</h2>
-<p>Dictionaries are another type of object that stores a collection of data. What makes them different from the other data structures we have seen so far is that each element is actually two parts: a <strong>key</strong> and a <strong>value.</strong></p>
-<ul>
-<li>Often referred to as <strong>mapping</strong> of key to value</li>
-<li>Key must be an <strong>immutable</strong> object like an integer or a string</li>
-</ul>
-<p>To retrieve a specific value, we use the key associated with it.</p>
-<p>The format for creating a dictionary is: <em><code>dictionary</code></em><code>= {key1:val1, key2:val2}</code></p>
-<div id="ffd8da6a" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a dictionary with fruit names as keys and quantities as values</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="dictionaries">Looking up a value by name</h2>
+<div class="core-box">
+<p>A <strong>dictionary</strong> associates each <strong>key</strong> with a <strong>value</strong>. We call this association a <strong>mapping</strong>. In <code>trial_times["B07"]</code>, the key is <code>"B07"</code> and its associated value is <code>2.7</code>.</p>
+<p>Each key identifies one entry. Different keys can have the same value. Trials <code>"A12"</code> and <code>"C04"</code> both took 2.5 seconds, and we can retrieve either measurement independently.</p>
 </div>
+<section id="creating-a-dictionary" class="level3">
+<h3 class="anchored" data-anchor-id="creating-a-dictionary">Creating a dictionary</h3>
+<p>Enclose the entries in braces. Within each entry, a colon separates the key from its value. Commas separate the entries. Let’s use a small inventory so we can easily follow the changes we make.</p>
+<div id="f6acf59e" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a dictionary with fruit names as keys and quantities as values</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>We can read the first entry as “the count for apples is four.” If we haven’t counted anything yet, we can create an empty dictionary with <code>fruit_counts = {}</code> or <code>fruit_counts = dict()</code>.</p>
+<p>Throughout the following examples, we’ll often start over with the same three entries. That lets us see the effect of each operation in isolation.</p>
 </section>
-<section id="creating-an-empty-dictionary" class="level2">
-<h2 class="anchored" data-anchor-id="creating-an-empty-dictionary">Creating an Empty Dictionary</h2>
-<p>To create an empty dictionary:</p>
-<ul>
-<li>Use <code>{}</code></li>
-<li>Use the built-in function <code>dict()</code></li>
-</ul>
-<p>As a dictionary is mutable elements can be added to the dictionary as program executes.</p>
-</section>
-<section id="retrieving-a-value-from-a-dictionary" class="level2">
-<h2 class="anchored" data-anchor-id="retrieving-a-value-from-a-dictionary">Retrieving a Value From a Dictionary</h2>
-<p>Elements in a dictionary are <strong>unsorted</strong>. That is, there is no guaranteed order in how the elements exist inside the dictionary.</p>
-<p>General format for retrieving value from dictionary: <em><code>dictionary</code></em><code>[key]</code></p>
-<ul>
-<li>If <code>key</code> exists in the dictionary, its associated value is returned, otherwise, KeyError exception is raised</li>
-</ul>
-<p>You can test whether a key is in a dictionary using the <code>in</code> and <code>not in</code> operators. This can be useful to prevent <code>KeyError</code> exceptions.</p>
-<div id="69effa06" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts[<span class="st">'apple'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>4</code></pre>
-</div>
-</div>
-<div id="b07cc654" class="cell" data-execution_count="3">
+<section id="retrieving-a-value-from-a-dictionary" class="level3">
+<h3 class="anchored" data-anchor-id="retrieving-a-value-from-a-dictionary">Retrieving a value from a dictionary</h3>
+<p>Place the key in square brackets just as we did with the trial identifier.</p>
+<div id="7c1be3dd" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(fruit_counts[<span class="st">'mango'</span>])</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(e)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts[<span class="st">'apple'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>'mango'</code></pre>
+<pre><code>4</code></pre>
 </div>
 </div>
-<div id="3d72457d" class="cell" data-execution_count="4">
+<p>The brackets look familiar from our work with lists. The difference is what we put inside them. For a list, <code>data[0]</code> selects the first item. For a dictionary, <code>data[0]</code> looks for the integer key <code>0</code>. That key might occur anywhere in the dictionary, or it might be missing altogether.</p>
+</section>
+<section id="what-happens-when-the-key-is-missing" class="level3">
+<h3 class="anchored" data-anchor-id="what-happens-when-the-key-is-missing">What happens when the key is missing?</h3>
+<p>If we ask for the count of mangoes, should Python tell us we have zero? We may have counted the mangoes and found none, or we may have skipped that part of the inventory.</p>
+<div id="ee4ef354" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">'apple'</span> <span class="kw">in</span> fruit_counts:</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">print</span>(fruit_counts[<span class="st">'apple'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(fruit_counts[<span class="st">'mango'</span>])</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(e)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>4</code></pre>
+<pre><code>'mango'</code></pre>
 </div>
 </div>
-<div id="eb764ea5" class="cell" data-execution_count="5">
+<p>Looking up a missing key with square brackets raises a <code>KeyError</code>. The <code>try</code> and <code>except</code> statements let us display the missing key and continue with the examples. We’ll study exception handling in Lecture 13.</p>
+<p>If we want to perform an action only when an entry exists, we can check membership first. Compare the next two examples.</p>
+<div id="10deb3f4" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">'mango'</span> <span class="kw">in</span> fruit_counts:</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">print</span>(fruit_counts[<span class="st">'mango'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="adding-elements-to-an-existing-dictionary" class="level2">
-<h2 class="anchored" data-anchor-id="adding-elements-to-an-existing-dictionary">Adding Elements to an Existing Dictionary</h2>
-<p>As dictionaries are mutable objects we can alter their contents.</p>
-<p>To add a new key-value pair: <em><code>dictionary</code></em><code>[key] = value</code></p>
-<ul>
-<li>If <code>key</code> exists in the dictionary, the value associated with it will be changed</li>
-</ul>
-<div id="e15d86e8" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>fruit_counts[<span class="st">'mango'</span>] <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">'apple'</span> <span class="kw">in</span> fruit_counts:</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">print</span>(fruit_counts[<span class="st">'apple'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>{'apple': 4, 'banana': 2, 'cherry': 10, 'mango': 5}</code></pre>
+<pre><code>4</code></pre>
 </div>
+</div>
+<div id="d71de3e5" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">'mango'</span> <span class="kw">in</span> fruit_counts:</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">print</span>(fruit_counts[<span class="st">'mango'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The first example displays <code>4</code>. The second displays nothing. Since <code>'mango' in fruit_counts</code> is false, Python skips the lookup inside the <code>if</code> block.</p>
+<div class="note-box">
+<p>The expressions <code>key in d</code> and <code>key not in d</code> test the <strong>keys</strong> of a dictionary. In our inventory, <code>4 in fruit_counts</code> is false even though we have four apples. To ask whether any fruit has a count of four, use <code>4 in fruit_counts.values()</code>.</p>
 </div>
 </section>
-<section id="deleting-elements-from-an-existing-dictionary" class="level2">
-<h2 class="anchored" data-anchor-id="deleting-elements-from-an-existing-dictionary">Deleting Elements From an Existing Dictionary</h2>
-<p>To delete a key-value pair: <code>del dictionary[key]</code></p>
-<ul>
-<li>If <code>key</code> is not in the dictionary, a <code>KeyError</code> exception is raised</li>
-</ul>
-<div id="17c4f5d6" class="cell" data-execution_count="7">
+</section>
+<section id="changing-a-dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="changing-a-dictionary">Changing a dictionary</h2>
+<section id="adding-elements-to-an-existing-dictionary" class="level3">
+<h3 class="anchored" data-anchor-id="adding-elements-to-an-existing-dictionary">Adding and updating entries</h3>
+<p>Dictionaries are <strong>mutable</strong>. Suppose we’ve finished counting mangoes and want to record the result.</p>
+<div id="013f3a38" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> fruit_counts[<span class="st">'cherry'</span>]</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>fruit_counts[<span class="st">'mango'</span>] <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>{'apple': 4, 'banana': 2}</code></pre>
+<pre><code>{'apple': 4, 'banana': 2, 'cherry': 10, 'mango': 5}</code></pre>
 </div>
 </div>
+<p>The assignment <code>fruit_counts['mango'] = 5</code> adds a fourth entry because the key is new. If we count again and find six mangoes, the statement <code>fruit_counts['mango'] = 6</code> replaces the previous count. We still have four entries.</p>
+<p>What if we receive six <em>additional</em> mangoes? Starting from the original count of five, compare these two instructions.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Statement</th>
+<th>Meaning</th>
+<th style="text-align: right;">New count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>fruit_counts['mango'] = 6</code></td>
+<td>Record a new total.</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td><code>fruit_counts['mango'] += 6</code></td>
+<td>Add six to the existing total.</td>
+<td style="text-align: right;">11</td>
+</tr>
+</tbody>
+</table>
+<p>The second instruction has to read the existing count before it can add six. If the key is missing, that lookup raises a <code>KeyError</code>.</p>
 </section>
-<section id="getting-the-number-of-elements-and-mixing-data-types" class="level2">
-<h2 class="anchored" data-anchor-id="getting-the-number-of-elements-and-mixing-data-types">Getting the Number of Elements and Mixing Data Types</h2>
-<p>The <code>len</code> function can be used to obtain number of elements in a dictionary just like with lists:</p>
-<div id="829ee539" class="cell" data-execution_count="8">
+<section id="deleting-elements-from-an-existing-dictionary" class="level3">
+<h3 class="anchored" data-anchor-id="deleting-elements-from-an-existing-dictionary">Deleting an entry</h3>
+<p>Suppose we stop tracking cherries. We can remove the entire entry using <code>del</code>.</p>
+<div id="1b719c63" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(fruit_counts))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> fruit_counts[<span class="st">'cherry'</span>]</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'apple': 4, 'banana': 2}</code></pre>
+</div>
+</div>
+<p>Compare this with <code>fruit_counts['cherry'] = 0</code>. A count of zero leaves the key in the dictionary. After deletion, <code>'cherry' in fruit_counts</code> is false. Attempting to delete the same key again would raise a <code>KeyError</code>.</p>
+</section>
+<section id="what-does-len-count" class="level3">
+<h3 class="anchored" data-anchor-id="what-does-len-count">What does <code>len()</code> count?</h3>
+<p>Let’s return to the three original entries. Before looking at the output, decide whether you expect 3 or 16.</p>
+<div id="e048ed6c" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(fruit_counts))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>3</code></pre>
 </div>
 </div>
-<p>Note that keys must be immutable objects, but their associated values can be any type of object.</p>
-<ul>
-<li>One dictionary can include keys of several different immutable types</li>
-</ul>
-<!-- -->
-<ul>
-<li>Values stored in a single dictionary can be of different types</li>
-</ul>
-<div id="da35caf4" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="st">'ten'</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{'apple': 4, 'banana': 2, 'cherry': 'ten'}</code></pre>
-</div>
-</div>
-<div id="6a87ddbc" class="cell" data-execution_count="10">
+<p>The length is the number of key–value pairs. We have three kinds of fruit. To count the individual pieces of fruit, we need to add the values. The expression <code>sum(fruit_counts.values())</code> gives us <span class="math inline">4 + 2 + 10 = 16</span>.</p>
+</section>
+<section id="choosing-keys-and-values" class="level3">
+<h3 class="anchored" data-anchor-id="choosing-keys-and-values">Choosing keys and values</h3>
+<p>A dictionary can hold values of different types. What would happen to our calculation of the total if we wrote the count for cherries as text?</p>
+<div id="867d0667" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">7</span>]</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="st">'ten'</span></span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>{'apple': 4, 'banana': 2, 'cherry': [1, 5, 7]}</code></pre>
+<pre><code>{'apple': 4, 'banana': 2, 'cherry': 'ten'}</code></pre>
 </div>
 </div>
-</section>
-<section id="using-a-for-loop-to-iterate-over-a-dictionary" class="level2">
-<h2 class="anchored" data-anchor-id="using-a-for-loop-to-iterate-over-a-dictionary">Using a <code>for</code> Loop to Iterate Over a Dictionary</h2>
-<p>We can use a <code>for</code> loop to iterate over a dictionary similar to how we would do so with other iterable structures.</p>
-<ul>
-<li>General format: <code>for key in dictionary</code></li>
-</ul>
-<div id="50aed860" class="cell" data-execution_count="11">
+<p>Python can store and display this dictionary. Adding the integer counts to the string <code>'ten'</code> would raise a <code>TypeError</code>. The choice of representation depends on what we want to do with the values.</p>
+<p>We can even store a list as a value.</p>
+<div id="8d887564" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">7</span>]</span>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key <span class="kw">in</span> fruit_counts:</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">print</span>(key, end<span class="op">=</span><span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>apple   banana  cherry  </code></pre>
+<pre><code>{'apple': 4, 'banana': 2, 'cherry': [1, 5, 7]}</code></pre>
 </div>
+</div>
+<p>If <code>[1, 5, 7]</code> represents cherry counts from three locations, then <code>fruit_counts['cherry'][1]</code> gives us <code>5</code>. Read the brackets from left to right. The first lookup selects a list by key. The second selects one element of that list by position.</p>
+<div class="note-box">
+<p>Dictionary keys must be <strong>hashable</strong>. For our purposes, strings and integers make convenient keys. A tuple can also serve as a key if all its elements are hashable. For example, <code>("B07", 2)</code> might identify the second reading from trial B07. A list cannot serve as a key, although we just saw that it can serve as a value.</p>
 </div>
 </section>
-<section id="some-common-dictionary-methods" class="level2">
-<h2 class="anchored" data-anchor-id="some-common-dictionary-methods">Some Common Dictionary Methods</h2>
-<p><code>clear</code> method: deletes all the elements in a dictionary, leaving it empty.</p>
-<ul>
-<li>Format: <code>dictionary.clear()</code></li>
-</ul>
-<p><code>get</code> method: gets a value associated with specified key from the dictionary.</p>
-<ul>
-<li><p>Format: <code>dictionary.get(key, default)</code></p>
-<ul>
-<li><em>default</em> is returned if <em>key</em> is not found</li>
-</ul></li>
-<li><p>Alternative to <code>[]</code> operator</p>
-<ul>
-<li>Cannot raise <code>KeyError</code> exception</li>
-</ul></li>
-</ul>
-<div id="c1b86fa3" class="cell" data-execution_count="12">
+</section>
+<section id="using-a-for-loop-to-iterate-over-a-dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="using-a-for-loop-to-iterate-over-a-dictionary">Traversing a dictionary</h2>
+<section id="visiting-keys" class="level3">
+<h3 class="anchored" data-anchor-id="visiting-keys">Visiting keys</h3>
+<p>Recall that a <code>for</code> loop assigns each item from an iterable to its target variable. What does a dictionary supply on each pass?</p>
+<div id="8bfbf9aa" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts.get(<span class="st">'mango'</span>,<span class="op">-</span><span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key <span class="kw">in</span> fruit_counts:</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">print</span>(key, end<span class="op">=</span><span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>-1</code></pre>
+<pre><code>apple   banana  cherry  </code></pre>
 </div>
 </div>
-<p><code>items</code> method: returns all the dictionaries keys and associated values.</p>
-<ul>
-<li><p>Format: <code>dictionary.items()</code></p></li>
-<li><p>Returned as a <strong>dictionary view</strong></p>
-<ul>
-<li><p>Each element in dictionary view is a tuple which contains a key and its associated value</p></li>
-<li><p>Use a for loop to iterate over the tuples in the sequence</p>
-<ul>
-<li>Can use a variable which receives a tuple, or can use two variables which receive key and value</li>
-</ul></li>
-</ul></li>
-</ul>
-<div id="1931434f" class="cell" data-execution_count="13">
+<p>We see the three fruit names. Iterating directly over a dictionary gives us its keys, in <strong>insertion order</strong>. We entered <code>'apple'</code>, <code>'banana'</code>, and <code>'cherry'</code> in alphabetical order. Had we entered <code>'cherry'</code> first, it would have appeared first. Python doesn’t sort the keys for us.</p>
+</section>
+<section id="some-common-dictionary-methods" class="level3">
+<h3 class="anchored" data-anchor-id="some-common-dictionary-methods">Looking up a value with a fallback</h3>
+<p>Suppose we want to display a count for every fruit on a checklist, including fruits we haven’t recorded. The method <code>get()</code> lets us specify what to return when the key is missing.</p>
+<div id="51eab03b" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> fruit_counts.items():</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">print</span>(key, value, end<span class="op">=</span><span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_counts.get(<span class="st">'mango'</span>,<span class="op">-</span><span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>-1</code></pre>
+</div>
+</div>
+<p>We chose <code>-1</code> because an actual count cannot be negative. The result tells us that the entry is missing. Calling <code>get()</code> leaves the dictionary unchanged.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>If the key exists</th>
+<th>If the key is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>d[key]</code></td>
+<td>The stored value</td>
+<td>Raises <code>KeyError</code></td>
+</tr>
+<tr class="even">
+<td><code>d.get(key)</code></td>
+<td>The stored value</td>
+<td>Returns <code>None</code></td>
+</tr>
+<tr class="odd">
+<td><code>d.get(key, -1)</code></td>
+<td>The stored value</td>
+<td>Returns <code>-1</code></td>
+</tr>
+<tr class="even">
+<td><code>key in d</code></td>
+<td><code>True</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>A fallback of zero makes sense for some tasks. If we are counting observations as they arrive, the first observation for a new key brings its count from zero to one. If we’re looking up the elapsed time of a trial, a missing measurement and a measured time of zero have different meanings.</p>
+</section>
+<section id="visiting-keys-and-values-together" class="level3">
+<h3 class="anchored" data-anchor-id="visiting-keys-and-values-together">Visiting keys and values together</h3>
+<p>To print both the fruit name and its count, we can use <code>items()</code>.</p>
+<div id="1382da42" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fruit_counts <span class="op">=</span> {</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="st">"apple"</span>: <span class="dv">4</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="st">"banana"</span>: <span class="dv">2</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="st">"cherry"</span>: <span class="dv">10</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> fruit_counts.items():</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">print</span>(key, value, end<span class="op">=</span><span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>apple 4 banana 2    cherry 10   </code></pre>
 </div>
 </div>
-<p><code>keys</code> method: returns all the dictionaries keys as a sequence.</p>
-<ul>
-<li>Format: <code>dictionary.keys()</code></li>
-</ul>
-<p><code>pop</code> method: returns value associated with specified key and removes that key-value pair from the dictionary.</p>
-<ul>
-<li><p>Format: <code>dictionary.pop(key, default)</code></p>
-<ul>
-<li><em>default</em> is returned if <em>key</em> is not found</li>
-</ul></li>
-</ul>
-<p><code>popitem</code> method: Returns, as a tuple, the key-value pair that was last added to the dictionary. The method also removes the key-value pair from the dictionary.</p>
-<ul>
-<li>Format: <code>dictionary.popitem()</code></li>
-<li>Key-value pair returned as a tuple</li>
-</ul>
-<p><code>values</code> method: returns all the dictionaries values as a sequence.</p>
-<ul>
-<li>Format: <code>dictionary.values()</code></li>
-<li>Use a for loop to iterate over the values</li>
-</ul>
-<section id="table-of-some-common-dictionary-methods" class="level3">
-<h3 class="anchored" data-anchor-id="table-of-some-common-dictionary-methods">Table of some common dictionary methods</h3>
+<p>The first item supplied to the loop is the tuple <code>('apple', 4)</code>. Python unpacks it into <code>key</code> and <code>value</code>, just as we unpacked a tuple returned by a function in Lecture 5.</p>
+<div class="reference-box">
+<p>For the original three-entry inventory, choose the loop according to what you need on each pass.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Loop header</th>
+<th>First value or pair</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>for key in fruit_counts:</code></td>
+<td><code>'apple'</code></td>
+</tr>
+<tr class="even">
+<td><code>for key in fruit_counts.keys():</code></td>
+<td><code>'apple'</code></td>
+</tr>
+<tr class="odd">
+<td><code>for count in fruit_counts.values():</code></td>
+<td><code>4</code></td>
+</tr>
+<tr class="even">
+<td><code>for key, count in fruit_counts.items():</code></td>
+<td><code>'apple'</code> and <code>4</code></td>
+</tr>
+</tbody>
+</table>
+<p>The methods <code>keys()</code>, <code>values()</code>, and <code>items()</code> return <strong>views</strong>. A view reflects later changes to the dictionary. If you need a separate list of the current keys, use <code>list(fruit_counts)</code>.</p>
+</div>
+</section>
+<section id="counting-repeated-observations" class="level3">
+<h3 class="anchored" data-anchor-id="counting-repeated-observations">Counting repeated observations</h3>
+<div class="example-box">
+<p><strong>How many times did each cart run?</strong></p>
+<p>Suppose an operator records the cart identifier at the end of each trial. The same cart can appear several times. We want one entry per cart with the number of completed trials.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>cart_log <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"A"</span>]</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> {}</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cart <span class="kw">in</span> cart_log:</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    counts[cart] <span class="op">=</span> counts.get(cart, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Trace the first three passes. Each time, Python evaluates the right side of the assignment before storing the new count.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Cart</th>
+<th style="text-align: right;">Previous count from <code>get()</code></th>
+<th>Dictionary after the assignment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"A"</code></td>
+<td style="text-align: right;">0</td>
+<td><code>{"A": 1}</code></td>
+</tr>
+<tr class="even">
+<td><code>"B"</code></td>
+<td style="text-align: right;">0</td>
+<td><code>{"A": 1, "B": 1}</code></td>
+</tr>
+<tr class="odd">
+<td><code>"A"</code></td>
+<td style="text-align: right;">1</td>
+<td><code>{"A": 2, "B": 1}</code></td>
+</tr>
+</tbody>
+</table>
+<p>After all five passes, the result is <code>{'A': 3, 'B': 1, 'C': 1}</code>. We can check it two ways. The dictionary has three entries because three different carts ran. The counts add up to five because we recorded five trials.</p>
+</div>
+</section>
+</section>
+<section id="combining-dictionaries" class="level2">
+<h2 class="anchored" data-anchor-id="combining-dictionaries">Combining dictionaries</h2>
+<p>Python 3.9 introduced two operators for combining dictionaries. The choice depends on whether we want to preserve the original dictionary or change it.</p>
+<section id="creating-a-new-dictionary" class="level3">
+<h3 class="anchored" data-anchor-id="creating-a-new-dictionary">Creating a new dictionary</h3>
+<p>The merge operator <code>|</code> creates a new dictionary containing entries from both inputs.</p>
+<div id="00197cfd" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>d1<span class="op">=</span> {<span class="st">"apple"</span>: <span class="dv">4</span>}</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>d2<span class="op">=</span> {<span class="st">"banana"</span>: <span class="dv">2</span>}</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>d3 <span class="op">=</span> d1 <span class="op">|</span> d2</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'apple': 4, 'banana': 2}</code></pre>
+</div>
+</div>
+<p>The result <code>d3</code> contains both fruits. The original <code>d1</code> still contains only the entry for apples.</p>
+</section>
+<section id="updating-an-existing-dictionary" class="level3">
+<h3 class="anchored" data-anchor-id="updating-an-existing-dictionary">Updating an existing dictionary</h3>
+<p>The update operator <code>|=</code> changes the dictionary on the left in place.</p>
+<div id="9ccb6715" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>d1<span class="op">=</span> {<span class="st">"apple"</span>: <span class="dv">4</span>}</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>d2<span class="op">=</span> {<span class="st">"banana"</span>: <span class="dv">2</span>}</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>d1 <span class="op">|=</span> d2</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'apple': 4, 'banana': 2}</code></pre>
+</div>
+</div>
+<p>We see the same two entries as before. This time they’re in <code>d1</code> itself. If we had assigned <code>inventory = d1</code> before the update, we would also see the new entry through <code>inventory</code>.</p>
+</section>
+<section id="what-if-both-dictionaries-contain-the-same-key" class="level3">
+<h3 class="anchored" data-anchor-id="what-if-both-dictionaries-contain-the-same-key">What if both dictionaries contain the same key?</h3>
+<p>Suppose a second inventory contains a revised count for apples.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>morning <span class="op">=</span> {<span class="st">"apple"</span>: <span class="dv">4</span>, <span class="st">"banana"</span>: <span class="dv">2</span>}</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>recount <span class="op">=</span> {<span class="st">"apple"</span>: <span class="dv">6</span>, <span class="st">"mango"</span>: <span class="dv">5</span>}</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>revised <span class="op">=</span> morning <span class="op">|</span> recount</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(revised)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>{'apple': 6, 'banana': 2, 'mango': 5}</code></pre>
+<div class="core-box">
+<p>When the same key appears in both dictionaries, the value on the <strong>right</strong> wins. Both <code>|</code> and <code>|=</code> follow this rule. Updating an existing key leaves its position unchanged. New keys are added at the end.</p>
+<p>If the two counts came from separate storage rooms, we might want <span class="math inline">4 + 6 = 10</span> apples. A merge would give us 6. Decide whether the second measurement replaces the first or contributes to a total.</p>
+</div>
+</section>
+</section>
+<section id="dictionary-comprehensions" class="level2">
+<h2 class="anchored" data-anchor-id="dictionary-comprehensions">Dictionary comprehensions</h2>
+<section id="building-a-dictionary-from-a-sequence" class="level3">
+<h3 class="anchored" data-anchor-id="building-a-dictionary-from-a-sequence">Building a dictionary from a sequence</h3>
+<p>Recall how a list comprehension produces one item for each input we keep. A <strong>dictionary comprehension</strong> specifies both a key and its associated value.</p>
+<p>Suppose we want to look up the squares of the integers 1 through 4. First we’ll build the dictionary with a loop.</p>
+<div id="6e4b8912" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>]</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> {}</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> numbers:</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    squares[item] <span class="op">=</span> item<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squares)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{1: 1, 2: 4, 3: 9, 4: 16}</code></pre>
+</div>
+</div>
+<p>Now compare the assignment inside the loop with the expression inside the braces.</p>
+<div id="aa2971ed" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> {item:item<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> item <span class="kw">in</span> numbers}</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squares)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{1: 1, 2: 4, 3: 9, 4: 16}</code></pre>
+</div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -622,159 +820,149 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Method</strong></th>
-<th><strong>Description</strong></th>
+<th>Part of the comprehension</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>clear</td>
-<td>Clears the contents of a dictionary.</td>
+<td><code>for item in numbers</code></td>
+<td>Supplies one integer at a time.</td>
 </tr>
 <tr class="even">
-<td>get</td>
-<td>Gets the value associated with a specified key. If the key is not found, the method does not raise an exception. Instead, it returns a default value.</td>
+<td><code>item</code> before the colon</td>
+<td>Selects the integer as the key.</td>
 </tr>
 <tr class="odd">
-<td>items</td>
-<td>Returns all the keys in a dictionary and their associated values as a sequence of tuples.</td>
-</tr>
-<tr class="even">
-<td>keys</td>
-<td>Returns all the keys in a dictionary as a sequence of tuples.</td>
-</tr>
-<tr class="odd">
-<td>pop</td>
-<td>Returns the value associated with a specified key and removes that key-value pair from the dictionary. If the key is not found, the method returns a default value.</td>
-</tr>
-<tr class="even">
-<td>popitem</td>
-<td>Returns, as a tuple, the key-value pair that was last added to the dictionary. The method also removes the key-value pair from the dictionary.</td>
-</tr>
-<tr class="odd">
-<td>values</td>
-<td>Returns all the values in the dictionary as a sequence of tuples.</td>
+<td><code>item**2</code> after the colon</td>
+<td>Calculates the value stored under that key.</td>
 </tr>
 </tbody>
 </table>
+<p>On the third pass, the key is <code>3</code> and the value is <code>9</code>. Afterward, <code>squares[3]</code> retrieves that value.</p>
 </section>
-</section>
-<section id="the-dictionary-merge-operator-python-3.9-or-higher" class="level2">
-<h2 class="anchored" data-anchor-id="the-dictionary-merge-operator-python-3.9-or-higher">The Dictionary Merge Operator (Python 3.9 or higher)</h2>
-<p>The dictionary merge operator is the <code>|</code> symbol.</p>
-<p>It merges two dictionaries into a single dictionary that is the combination of the two</p>
-<ul>
-<li>General format: <code>dict3 = dict1 | dict2</code>
-<ul>
-<li><p>After this statement, <code>dict3</code> will have all the elements of <code>dict1</code> and <code>dict2</code></p></li>
-<li><p>If the same key appears in <code>dict1</code> and <code>dict2</code>, the new dictionary keeps the value from the dictionary on the right-hand side of the <code>|</code> operator (in this case, <code>dict2</code>).</p></li>
-</ul></li>
-</ul>
-<div id="65985095" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>d1<span class="op">=</span> {<span class="st">"apple"</span>: <span class="dv">4</span>}</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>d2<span class="op">=</span> {<span class="st">"banana"</span>: <span class="dv">2</span>}</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>d3 <span class="op">=</span> d1 <span class="op">|</span> d2</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{'apple': 4, 'banana': 2}</code></pre>
-</div>
-</div>
-</section>
-<section id="the-dictionary-update-operator-python-3.9-or-higher" class="level2">
-<h2 class="anchored" data-anchor-id="the-dictionary-update-operator-python-3.9-or-higher">The Dictionary Update Operator (Python 3.9 or higher)</h2>
-<p>The dictionary update operator is <code>|=</code> .</p>
-<p>It works like the dictionary merge operator, but it assigns the new dictionary to the dictionary variable that appears on the left-hand side of the operator.</p>
-<ul>
-<li>General format: <code>dict1 |= dict2</code>
-<ul>
-<li>This statement merges <code>dict1</code> and <code>dict2</code>, and assigns the resulting dictionary back to <code>dict1</code></li>
-</ul></li>
-</ul>
-<div id="94e527a2" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>d1<span class="op">=</span> {<span class="st">"apple"</span>: <span class="dv">4</span>}</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>d2<span class="op">=</span> {<span class="st">"banana"</span>: <span class="dv">2</span>}</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>d1 <span class="op">|=</span> d2</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{'apple': 4, 'banana': 2}</code></pre>
-</div>
-</div>
-</section>
-<section id="dictionary-comprehensions" class="level2">
-<h2 class="anchored" data-anchor-id="dictionary-comprehensions">Dictionary Comprehensions</h2>
-<p>A <strong>dictionary comprehension</strong> is an expression that reads a sequence of input elements and uses those input elements to produce a dictionary.</p>
-<p>Dictionary comprehensions provide a more efficient way of adding elements to a dictionary over using a <code>for</code> loop.</p>
-<p>For example, we want to create a dictionary in which the keys are the integers 1 through 4 and the values are the squares of the keys</p>
-<p>Using a <code>for</code> loop:</p>
-<div id="03553f76" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>]</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> {}</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> numbers:</span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    squares[item] <span class="op">=</span> item<span class="op">**</span><span class="dv">2</span></span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squares)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{1: 1, 2: 4, 3: 9, 4: 16}</code></pre>
-</div>
-</div>
-<p>Using a dictionary comprehension:</p>
-<div id="0539e7c7" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> {item:item<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> item <span class="kw">in</span> numbers}</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squares)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{1: 1, 2: 4, 3: 9, 4: 16}</code></pre>
-</div>
-</div>
-<p>The <strong>iteration expression</strong> <code>for item in numbers</code> iterates over the elements of numbers</p>
-<p>Each time it iterates, the target variable <code>item</code> is assigned the value of an element</p>
-<ul>
-<li>At the end of each iteration, an element containing <code>item</code> as the key and <code>item**2</code> as the value is added to the new dictionary, this is the <strong>result expression</strong> <code>item:item**2</code></li>
-</ul>
-<section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
-<p>You have an existing list of strings. Create a dictionary in which the keys are the stings in the list, and the values are the lengths of the strings</p>
-<div id="929641e8" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> [<span class="st">'Jeremy'</span>, <span class="st">'Kate'</span>, <span class="st">'Peg'</span>]</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>str_lengths <span class="op">=</span> {item:<span class="bu">len</span>(item) <span class="cf">for</span> item <span class="kw">in</span> names}</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(str_lengths)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="choosing-a-key-that-preserves-the-information-we-need" class="level3">
+<h3 class="anchored" data-anchor-id="choosing-a-key-that-preserves-the-information-we-need">Choosing a key that preserves the information we need</h3>
+<p>Here we use each name as a key and the number of characters in the name as its value.</p>
+<div id="a845d1af" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> [<span class="st">'Jeremy'</span>, <span class="st">'Kate'</span>, <span class="st">'Peg'</span>]</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>str_lengths <span class="op">=</span> {item:<span class="bu">len</span>(item) <span class="cf">for</span> item <span class="kw">in</span> names}</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(str_lengths)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{'Jeremy': 6, 'Kate': 4, 'Peg': 3}</code></pre>
 </div>
 </div>
-<p>Making a copy of a dictionary</p>
-<div id="113fd3d0" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>dict1 <span class="op">=</span> {<span class="st">'A'</span>:<span class="dv">1</span>, <span class="st">'B'</span>:<span class="dv">2</span>, <span class="st">'C'</span>:<span class="dv">3</span>}</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>dict2 <span class="op">=</span> {k:v <span class="cf">for</span> k,v <span class="kw">in</span> dict1.items()}</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dict2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What if <code>'Kate'</code> appeared twice in the input list? We’d still have just one <code>'Kate'</code> entry. Each assignment to an existing key replaces its value. If we need to know how often a name occurred, we can use the counting pattern from the cart example.</p>
+</section>
+<section id="copying-a-dictionary" class="level3">
+<h3 class="anchored" data-anchor-id="copying-a-dictionary">Copying a dictionary</h3>
+<p>We can also take the keys and values directly from another dictionary.</p>
+<div id="a8e92a44" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>dict1 <span class="op">=</span> {<span class="st">'A'</span>:<span class="dv">1</span>, <span class="st">'B'</span>:<span class="dv">2</span>, <span class="st">'C'</span>:<span class="dv">3</span>}</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>dict2 <span class="op">=</span> {k:v <span class="cf">for</span> k,v <span class="kw">in</span> dict1.items()}</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dict2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{'A': 1, 'B': 2, 'C': 3}</code></pre>
 </div>
 </div>
-<p>You can use an <code>if</code> clause in a dictionary comprehension to select only certain elements of the input sequence</p>
-<p>A dictionary contains cities and their populations as key-value pairs. Select only the cities with a population greater than 2 million</p>
-<div id="c558e206" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>populations <span class="op">=</span> {<span class="st">'New York'</span>: <span class="dv">8398748</span>, <span class="st">'Los Angeles'</span>: <span class="dv">3990456</span>, <span class="st">'Chicago'</span>: <span class="dv">2705994</span>, <span class="st">'Houston'</span>: <span class="dv">2325502</span>, <span class="st">'Phoenix'</span>: <span class="dv">1660272</span>, <span class="st">'Philadelphia'</span>: <span class="dv">1584138</span>}</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>largest <span class="op">=</span> {k:v <span class="cf">for</span> k,v <span class="kw">in</span> populations.items() <span class="cf">if</span> v <span class="op">&gt;</span> <span class="dv">2000000</span>}</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(largest)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This comprehension makes a <strong>shallow copy</strong>, as does <code>dict1.copy()</code>. Replacing an entry in <code>dict2</code> leaves the corresponding entry in <code>dict1</code> alone. If a value is a list, however, both dictionaries initially refer to that same list. Appending to it through either dictionary changes the list they share.</p>
+</section>
+<section id="selecting-entries-with-a-condition" class="level3">
+<h3 class="anchored" data-anchor-id="selecting-entries-with-a-condition">Selecting entries with a condition</h3>
+<p>Suppose we want to keep only the cities whose populations exceed two million in the following dataset. Read the condition first, then decide which key and value to keep when the condition succeeds.</p>
+<div id="5221ff77" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>populations <span class="op">=</span> {<span class="st">'New York'</span>: <span class="dv">8398748</span>, <span class="st">'Los Angeles'</span>: <span class="dv">3990456</span>, <span class="st">'Chicago'</span>: <span class="dv">2705994</span>, <span class="st">'Houston'</span>: <span class="dv">2325502</span>, <span class="st">'Phoenix'</span>: <span class="dv">1660272</span>, <span class="st">'Philadelphia'</span>: <span class="dv">1584138</span>}</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>largest <span class="op">=</span> {k:v <span class="cf">for</span> k,v <span class="kw">in</span> populations.items() <span class="cf">if</span> v <span class="op">&gt;</span> <span class="dv">2000000</span>}</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(largest)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{'New York': 8398748, 'Los Angeles': 3990456, 'Chicago': 2705994, 'Houston': 2325502}</code></pre>
 </div>
 </div>
-
-
+<p>Four cities meet the condition in this example. A city with exactly two million residents would be excluded because the comparison uses <code>&gt;</code>. The original dictionary remains available if we want to try a different threshold.</p>
 </section>
+</section>
+<section id="dictionary-quick-reference" class="level2">
+<h2 class="anchored" data-anchor-id="dictionary-quick-reference">Dictionary quick reference</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Expression</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start empty</td>
+<td><code>d = {}</code> or <code>d = dict()</code></td>
+<td>Creates a dictionary.</td>
+</tr>
+<tr class="even">
+<td>Count entries</td>
+<td><code>len(d)</code></td>
+<td>Counts distinct keys.</td>
+</tr>
+<tr class="odd">
+<td>Check membership</td>
+<td><code>k in d</code></td>
+<td>Tests for a key.</td>
+</tr>
+<tr class="even">
+<td>Retrieve a required value</td>
+<td><code>d[k]</code></td>
+<td>Raises <code>KeyError</code> if absent.</td>
+</tr>
+<tr class="odd">
+<td>Supply a fallback</td>
+<td><code>d.get(k, default)</code></td>
+<td>Leaves <code>d</code> unchanged.</td>
+</tr>
+<tr class="even">
+<td>Add or replace an entry</td>
+<td><code>d[k] = v</code></td>
+<td>Stores <code>v</code> under <code>k</code>.</td>
+</tr>
+<tr class="odd">
+<td>Delete an entry</td>
+<td><code>del d[k]</code></td>
+<td>Raises <code>KeyError</code> if absent.</td>
+</tr>
+<tr class="even">
+<td>Remove and keep the value</td>
+<td><code>d.pop(k)</code></td>
+<td>Returns the value or raises <code>KeyError</code> if absent.</td>
+</tr>
+<tr class="odd">
+<td>Remove with a fallback</td>
+<td><code>d.pop(k, default)</code></td>
+<td>Returns the fallback if absent.</td>
+</tr>
+<tr class="even">
+<td>Remove the last inserted pair</td>
+<td><code>d.popitem()</code></td>
+<td>Returns <code>(key, value)</code> or raises <code>KeyError</code> if empty.</td>
+</tr>
+<tr class="odd">
+<td>Remove every entry</td>
+<td><code>d.clear()</code></td>
+<td>Leaves the dictionary empty.</td>
+</tr>
+</tbody>
+</table>
+<p>The question we started with was “What was the time for trial B07?” A trial identifier works as a key because we expect one elapsed time per trial. If we use the cart identifier instead, several trials may share that key. We then have to decide what to store for each cart. A count tells us how many times it ran. A list of elapsed times lets us examine every run.</p>
+
+
 </section>
 
 </main> <!-- /main -->

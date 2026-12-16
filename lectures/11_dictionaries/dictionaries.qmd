@@ -1,20 +1,37 @@
 ---
 title: "11: Dictionaries"
 format: html
+toc-depth: 2
 ---
 
-## 
+Suppose we record the elapsed times for three cart trials in a list.
 
-## Dictionaries
+```python
+times = [2.5, 2.7, 2.5]
+```
 
-Dictionaries are another type of object that stores a collection of data. What makes them different from the other data structures we have seen so far is that each element is actually two parts: a **key** and a **value.**
+What was the second time we recorded? We can answer that immediately with `times[1]`. What was the time for trial `"B07"`? Unless we know where that trial appears in the list, we don't have enough information to answer.
 
-- Often referred to as **mapping** of key to value
-- Key must be an **immutable** object like an integer or a string
+If we expect to look up measurements by trial identifier, we can store each identifier alongside its measurement.
 
-To retrieve a specific value, we use the key associated with it.
+```python
+trial_times = {"A12": 2.5, "B07": 2.7, "C04": 2.5}
+print(trial_times["B07"])
+```
 
-The format for creating a dictionary is: *`dictionary`*`= {key1:val1, key2:val2}`
+The result is `2.7`. We didn't have to remember the order in which we ran the trials.
+
+## Looking up a value by name {#dictionaries}
+
+::: {.core-box}
+A **dictionary** associates each **key** with a **value**. We call this association a **mapping**. In `trial_times["B07"]`, the key is `"B07"` and its associated value is `2.7`.
+
+Each key identifies one entry. Different keys can have the same value. Trials `"A12"` and `"C04"` both took 2.5 seconds, and we can retrieve either measurement independently.
+:::
+
+### Creating a dictionary
+
+Enclose the entries in braces. Within each entry, a colon separates the key from its value. Commas separate the entries. Let's use a small inventory so we can easily follow the changes we make.
 
 ```{python}
 # Creating a dictionary with fruit names as keys and quantities as values
@@ -26,24 +43,13 @@ fruit_counts = {
 }
 ```
 
-## Creating an Empty Dictionary
+We can read the first entry as “the count for apples is four.” If we haven't counted anything yet, we can create an empty dictionary with `fruit_counts = {}` or `fruit_counts = dict()`.
 
-To create an empty dictionary:
+Throughout the following examples, we'll often start over with the same three entries. That lets us see the effect of each operation in isolation.
 
-- Use `{}`
-- Use the built-in function `dict()`
+### Retrieving a value from a dictionary
 
-As a dictionary is mutable elements can be added to the dictionary as program executes.
-
-## Retrieving a Value From a Dictionary
-
-Elements in a dictionary are **unsorted**. That is, there is no guaranteed order in how the elements exist inside the dictionary.
-
-General format for retrieving value from dictionary: *`dictionary`*`[key]`
-
-- If `key` exists in the dictionary, its associated value is returned, otherwise, KeyError exception is raised
-
-You can test whether a key is in a dictionary using the `in` and `not in` operators. This can be useful to prevent `KeyError` exceptions.
+Place the key in square brackets just as we did with the trial identifier.
 
 ```{python}
 fruit_counts = {
@@ -54,6 +60,12 @@ fruit_counts = {
 
 print(fruit_counts['apple'])
 ```
+
+The brackets look familiar from our work with lists. The difference is what we put inside them. For a list, `data[0]` selects the first item. For a dictionary, `data[0]` looks for the integer key `0`. That key might occur anywhere in the dictionary, or it might be missing altogether.
+
+### What happens when the key is missing?
+
+If we ask for the count of mangoes, should Python tell us we have zero? We may have counted the mangoes and found none, or we may have skipped that part of the inventory.
 
 ```{python}
 fruit_counts = {
@@ -68,6 +80,10 @@ try:
 except Exception as e:
     print(e)
 ```
+
+Looking up a missing key with square brackets raises a `KeyError`. The `try` and `except` statements let us display the missing key and continue with the examples. We'll study exception handling in Lecture 13.
+
+If we want to perform an action only when an entry exists, we can check membership first. Compare the next two examples.
 
 ```{python}
 fruit_counts = {
@@ -91,13 +107,17 @@ if 'mango' in fruit_counts:
   print(fruit_counts['mango'])
 ```
 
-## Adding Elements to an Existing Dictionary
+The first example displays `4`. The second displays nothing. Since `'mango' in fruit_counts` is false, Python skips the lookup inside the `if` block.
 
-As dictionaries are mutable objects we can alter their contents.
+::: {.note-box}
+The expressions `key in d` and `key not in d` test the **keys** of a dictionary. In our inventory, `4 in fruit_counts` is false even though we have four apples. To ask whether any fruit has a count of four, use `4 in fruit_counts.values()`.
+:::
 
-To add a new key-value pair: *`dictionary`*`[key] = value`
+## Changing a dictionary
 
-- If `key` exists in the dictionary, the value associated with it will be changed
+### Adding and updating entries {#adding-elements-to-an-existing-dictionary}
+
+Dictionaries are **mutable**. Suppose we've finished counting mangoes and want to record the result.
 
 ```{python}
 fruit_counts = {
@@ -111,11 +131,20 @@ fruit_counts['mango'] = 5
 print(fruit_counts)
 ```
 
-## Deleting Elements From an Existing Dictionary
+The assignment `fruit_counts['mango'] = 5` adds a fourth entry because the key is new. If we count again and find six mangoes, the statement `fruit_counts['mango'] = 6` replaces the previous count. We still have four entries.
 
-To delete a key-value pair: `del dictionary[key]`
+What if we receive six *additional* mangoes? Starting from the original count of five, compare these two instructions.
 
-- If `key` is not in the dictionary, a `KeyError` exception is raised
+| Statement | Meaning | New count |
+|---|---|---:|
+| `fruit_counts['mango'] = 6` | Record a new total. | 6 |
+| `fruit_counts['mango'] += 6` | Add six to the existing total. | 11 |
+
+The second instruction has to read the existing count before it can add six. If the key is missing, that lookup raises a `KeyError`.
+
+### Deleting an entry {#deleting-elements-from-an-existing-dictionary}
+
+Suppose we stop tracking cherries. We can remove the entire entry using `del`.
 
 ```{python}
 fruit_counts = {
@@ -129,9 +158,11 @@ del fruit_counts['cherry']
 print(fruit_counts)
 ```
 
-## Getting the Number of Elements and Mixing Data Types
+Compare this with `fruit_counts['cherry'] = 0`. A count of zero leaves the key in the dictionary. After deletion, `'cherry' in fruit_counts` is false. Attempting to delete the same key again would raise a `KeyError`.
 
-The `len` function can be used to obtain number of elements in a dictionary just like with lists:
+### What does `len()` count?
+
+Let's return to the three original entries. Before looking at the output, decide whether you expect 3 or 16.
 
 ```{python}
 fruit_counts = {
@@ -143,13 +174,11 @@ fruit_counts = {
 print(len(fruit_counts))
 ```
 
-Note that keys must be immutable objects, but their associated values can be any type of object.
+The length is the number of key–value pairs. We have three kinds of fruit. To count the individual pieces of fruit, we need to add the values. The expression `sum(fruit_counts.values())` gives us $4 + 2 + 10 = 16$.
 
-- One dictionary can include keys of several different immutable types
+### Choosing keys and values
 
-<!-- -->
-
-- Values stored in a single dictionary can be of different types
+A dictionary can hold values of different types. What would happen to our calculation of the total if we wrote the count for cherries as text?
 
 ```{python}
 fruit_counts = {
@@ -161,6 +190,10 @@ fruit_counts = {
 print(fruit_counts)
 ```
 
+Python can store and display this dictionary. Adding the integer counts to the string `'ten'` would raise a `TypeError`. The choice of representation depends on what we want to do with the values.
+
+We can even store a list as a value.
+
 ```{python}
 fruit_counts = {
 "apple": 4,
@@ -171,11 +204,17 @@ fruit_counts = {
 print(fruit_counts)
 ```
 
-## Using a `for` Loop to Iterate Over a Dictionary
+If `[1, 5, 7]` represents cherry counts from three locations, then `fruit_counts['cherry'][1]` gives us `5`. Read the brackets from left to right. The first lookup selects a list by key. The second selects one element of that list by position.
 
-We can use a `for` loop to iterate over a dictionary similar to how we would do so with other iterable structures.
+::: {.note-box}
+Dictionary keys must be **hashable**. For our purposes, strings and integers make convenient keys. A tuple can also serve as a key if all its elements are hashable. For example, `("B07", 2)` might identify the second reading from trial B07. A list cannot serve as a key, although we just saw that it can serve as a value.
+:::
 
-- General format: `for key in dictionary`
+## Traversing a dictionary {#using-a-for-loop-to-iterate-over-a-dictionary}
+
+### Visiting keys
+
+Recall that a `for` loop assigns each item from an iterable to its target variable. What does a dictionary supply on each pass?
 
 ```{python}
 fruit_counts = {
@@ -188,21 +227,11 @@ for key in fruit_counts:
   print(key, end='\t')
 ```
 
-## Some Common Dictionary Methods
+We see the three fruit names. Iterating directly over a dictionary gives us its keys, in **insertion order**. We entered `'apple'`, `'banana'`, and `'cherry'` in alphabetical order. Had we entered `'cherry'` first, it would have appeared first. Python doesn't sort the keys for us.
 
-`clear` method: deletes all the elements in a dictionary, leaving it empty.
+### Looking up a value with a fallback {#some-common-dictionary-methods}
 
-- Format: `dictionary.clear()`
-
-`get` method: gets a value associated with specified key from the dictionary.
-
-- Format: `dictionary.get(key, default)`
-
-  - *default* is returned if *key* is not found
-
-- Alternative to `[]` operator
-
-  - Cannot raise `KeyError` exception
+Suppose we want to display a count for every fruit on a checklist, including fruits we haven't recorded. The method `get()` lets us specify what to return when the key is missing.
 
 ```{python}
 fruit_counts = {
@@ -214,17 +243,20 @@ fruit_counts = {
 print(fruit_counts.get('mango',-1))
 ```
 
-`items` method: returns all the dictionaries keys and associated values.
+We chose `-1` because an actual count cannot be negative. The result tells us that the entry is missing. Calling `get()` leaves the dictionary unchanged.
 
-- Format: `dictionary.items()`
+| Expression | If the key exists | If the key is missing |
+|---|---|---|
+| `d[key]` | The stored value | Raises `KeyError` |
+| `d.get(key)` | The stored value | Returns `None` |
+| `d.get(key, -1)` | The stored value | Returns `-1` |
+| `key in d` | `True` | `False` |
 
-- Returned as a **dictionary view**
+A fallback of zero makes sense for some tasks. If we are counting observations as they arrive, the first observation for a new key brings its count from zero to one. If we're looking up the elapsed time of a trial, a missing measurement and a measured time of zero have different meanings.
 
-  - Each element in dictionary view is a tuple which contains a key and its associated value
+### Visiting keys and values together
 
-  - Use a for loop to iterate over the tuples in the sequence
-
-    - Can use a variable which receives a tuple, or can use two variables which receive key and value
+To print both the fruit name and its count, we can use `items()`.
 
 ```{python}
 fruit_counts = {
@@ -237,48 +269,56 @@ for key, value in fruit_counts.items():
   print(key, value, end='\t')
 ```
 
-`keys` method: returns all the dictionaries keys as a sequence.
+The first item supplied to the loop is the tuple `('apple', 4)`. Python unpacks it into `key` and `value`, just as we unpacked a tuple returned by a function in Lecture 5.
 
-- Format: `dictionary.keys()`
+::: {.reference-box}
+For the original three-entry inventory, choose the loop according to what you need on each pass.
 
-`pop` method: returns value associated with specified key and removes that key-value pair from the dictionary.
+| Loop header | First value or pair |
+|---|---|
+| `for key in fruit_counts:` | `'apple'` |
+| `for key in fruit_counts.keys():` | `'apple'` |
+| `for count in fruit_counts.values():` | `4` |
+| `for key, count in fruit_counts.items():` | `'apple'` and `4` |
 
-- Format: `dictionary.pop(key, default)`
+The methods `keys()`, `values()`, and `items()` return **views**. A view reflects later changes to the dictionary. If you need a separate list of the current keys, use `list(fruit_counts)`.
+:::
 
-  - *default* is returned if *key* is not found
+### Counting repeated observations
 
-`popitem` method: Returns, as a tuple, the key-value pair that was last added to the dictionary. The method also removes the key-value pair from the dictionary.
+::: {.example-box}
+**How many times did each cart run?**
 
-- Format: `dictionary.popitem()`
-- Key-value pair returned as a tuple
+Suppose an operator records the cart identifier at the end of each trial. The same cart can appear several times. We want one entry per cart with the number of completed trials.
 
-`values` method: returns all the dictionaries values as a sequence.
+```python
+cart_log = ["A", "B", "A", "C", "A"]
+counts = {}
 
-- Format: `dictionary.values()`
-- Use a for loop to iterate over the values
+for cart in cart_log:
+    counts[cart] = counts.get(cart, 0) + 1
 
-### Table of some common dictionary methods
+print(counts)
+```
 
-| **Method** | **Description** |
-|------------------------------------|------------------------------------|
-| clear | Clears the contents of a dictionary. |
-| get | Gets the value associated with a specified key. If the key is not found, the method does not raise an exception. Instead, it returns a default value. |
-| items | Returns all the keys in a dictionary and their associated values as a sequence of tuples. |
-| keys | Returns all the keys in a dictionary as a sequence of tuples. |
-| pop | Returns the value associated with a specified key and removes that key-value pair from the dictionary. If the key is not found, the method returns a default value. |
-| popitem | Returns, as a tuple, the key-value pair that was last added to the dictionary. The method also removes the key-value pair from the dictionary. |
-| values | Returns all the values in the dictionary as a sequence of tuples. |
+Trace the first three passes. Each time, Python evaluates the right side of the assignment before storing the new count.
 
-## The Dictionary Merge Operator (Python 3.9 or higher)
+| Cart | Previous count from `get()` | Dictionary after the assignment |
+|---|---:|---|
+| `"A"` | 0 | `{"A": 1}` |
+| `"B"` | 0 | `{"A": 1, "B": 1}` |
+| `"A"` | 1 | `{"A": 2, "B": 1}` |
 
-The dictionary merge operator is the `|` symbol.
+After all five passes, the result is `{'A': 3, 'B': 1, 'C': 1}`. We can check it two ways. The dictionary has three entries because three different carts ran. The counts add up to five because we recorded five trials.
+:::
 
-It merges two dictionaries into a single dictionary that is the combination of the two
+## Combining dictionaries
 
-- General format: `dict3 = dict1 | dict2`
-  - After this statement, `dict3` will have all the elements of `dict1` and `dict2`
+Python 3.9 introduced two operators for combining dictionaries. The choice depends on whether we want to preserve the original dictionary or change it.
 
-  - If the same key appears in `dict1` and `dict2`, the new dictionary keeps the value from the dictionary on the right-hand side of the `|` operator (in this case, `dict2`).
+### Creating a new dictionary
+
+The merge operator `|` creates a new dictionary containing entries from both inputs.
 
 ```{python}
 d1= {"apple": 4}
@@ -289,14 +329,11 @@ d3 = d1 | d2
 print(d3)
 ```
 
-## The Dictionary Update Operator (Python 3.9 or higher)
+The result `d3` contains both fruits. The original `d1` still contains only the entry for apples.
 
-The dictionary update operator is `|=` .
+### Updating an existing dictionary
 
-It works like the dictionary merge operator, but it assigns the new dictionary to the dictionary variable that appears on the left-hand side of the operator.
-
-- General format: `dict1 |= dict2`
-  - This statement merges `dict1` and `dict2`, and assigns the resulting dictionary back to `dict1`
+The update operator `|=` changes the dictionary on the left in place.
 
 ```{python}
 d1= {"apple": 4}
@@ -307,15 +344,36 @@ d1 |= d2
 print(d1)
 ```
 
-## Dictionary Comprehensions
+We see the same two entries as before. This time they're in `d1` itself. If we had assigned `inventory = d1` before the update, we would also see the new entry through `inventory`.
 
-A **dictionary comprehension** is an expression that reads a sequence of input elements and uses those input elements to produce a dictionary.
+### What if both dictionaries contain the same key?
 
-Dictionary comprehensions provide a more efficient way of adding elements to a dictionary over using a `for` loop.
+Suppose a second inventory contains a revised count for apples.
 
-For example, we want to create a dictionary in which the keys are the integers 1 through 4 and the values are the squares of the keys
+```python
+morning = {"apple": 4, "banana": 2}
+recount = {"apple": 6, "mango": 5}
+revised = morning | recount
+print(revised)
+```
 
-Using a `for` loop:
+```text
+{'apple': 6, 'banana': 2, 'mango': 5}
+```
+
+::: {.core-box}
+When the same key appears in both dictionaries, the value on the **right** wins. Both `|` and `|=` follow this rule. Updating an existing key leaves its position unchanged. New keys are added at the end.
+
+If the two counts came from separate storage rooms, we might want $4 + 6 = 10$ apples. A merge would give us 6. Decide whether the second measurement replaces the first or contributes to a total.
+:::
+
+## Dictionary comprehensions
+
+### Building a dictionary from a sequence
+
+Recall how a list comprehension produces one item for each input we keep. A **dictionary comprehension** specifies both a key and its associated value.
+
+Suppose we want to look up the squares of the integers 1 through 4. First we'll build the dictionary with a loop.
 
 ```{python}
 numbers = [1, 2, 3, 4]
@@ -327,7 +385,7 @@ for item in numbers:
 print(squares)
 ```
 
-Using a dictionary comprehension:
+Now compare the assignment inside the loop with the expression inside the braces.
 
 ```{python}
 squares = {item:item**2 for item in numbers}
@@ -335,15 +393,17 @@ squares = {item:item**2 for item in numbers}
 print(squares)
 ```
 
-The **iteration expression** `for item in numbers` iterates over the elements of numbers
+| Part of the comprehension | What it does |
+|---|---|
+| `for item in numbers` | Supplies one integer at a time. |
+| `item` before the colon | Selects the integer as the key. |
+| `item**2` after the colon | Calculates the value stored under that key. |
 
-Each time it iterates, the target variable `item` is assigned the value of an element
+On the third pass, the key is `3` and the value is `9`. Afterward, `squares[3]` retrieves that value.
 
-- At the end of each iteration, an element containing `item` as the key and `item**2` as the value is added to the new dictionary, this is the **result expression** `item:item**2`
+### Choosing a key that preserves the information we need
 
-### Examples
-
-You have an existing list of strings. Create a dictionary in which the keys are the stings in the list, and the values are the lengths of the strings
+Here we use each name as a key and the number of characters in the name as its value.
 
 ```{python}
 names = ['Jeremy', 'Kate', 'Peg']
@@ -353,7 +413,11 @@ str_lengths = {item:len(item) for item in names}
 print(str_lengths)
 ```
 
-Making a copy of a dictionary
+What if `'Kate'` appeared twice in the input list? We'd still have just one `'Kate'` entry. Each assignment to an existing key replaces its value. If we need to know how often a name occurred, we can use the counting pattern from the cart example.
+
+### Copying a dictionary
+
+We can also take the keys and values directly from another dictionary.
 
 ```{python}
 dict1 = {'A':1, 'B':2, 'C':3}
@@ -363,9 +427,11 @@ dict2 = {k:v for k,v in dict1.items()}
 print(dict2)
 ```
 
-You can use an `if` clause in a dictionary comprehension to select only certain elements of the input sequence
+This comprehension makes a **shallow copy**, as does `dict1.copy()`. Replacing an entry in `dict2` leaves the corresponding entry in `dict1` alone. If a value is a list, however, both dictionaries initially refer to that same list. Appending to it through either dictionary changes the list they share.
 
-A dictionary contains cities and their populations as key-value pairs. Select only the cities with a population greater than 2 million
+### Selecting entries with a condition
+
+Suppose we want to keep only the cities whose populations exceed two million in the following dataset. Read the condition first, then decide which key and value to keep when the condition succeeds.
 
 ```{python}
 populations = {'New York': 8398748, 'Los Angeles': 3990456, 'Chicago': 2705994, 'Houston': 2325502, 'Phoenix': 1660272, 'Philadelphia': 1584138}
@@ -374,3 +440,23 @@ largest = {k:v for k,v in populations.items() if v > 2000000}
 
 print(largest)
 ```
+
+Four cities meet the condition in this example. A city with exactly two million residents would be excluded because the comparison uses `>`. The original dictionary remains available if we want to try a different threshold.
+
+## Dictionary quick reference
+
+| Task | Expression | Effect |
+|---|---|---|
+| Start empty | `d = {}` or `d = dict()` | Creates a dictionary. |
+| Count entries | `len(d)` | Counts distinct keys. |
+| Check membership | `k in d` | Tests for a key. |
+| Retrieve a required value | `d[k]` | Raises `KeyError` if absent. |
+| Supply a fallback | `d.get(k, default)` | Leaves `d` unchanged. |
+| Add or replace an entry | `d[k] = v` | Stores `v` under `k`. |
+| Delete an entry | `del d[k]` | Raises `KeyError` if absent. |
+| Remove and keep the value | `d.pop(k)` | Returns the value or raises `KeyError` if absent. |
+| Remove with a fallback | `d.pop(k, default)` | Returns the fallback if absent. |
+| Remove the last inserted pair | `d.popitem()` | Returns `(key, value)` or raises `KeyError` if empty. |
+| Remove every entry | `d.clear()` | Leaves the dictionary empty. |
+
+The question we started with was “What was the time for trial B07?” A trial identifier works as a key because we expect one elapsed time per trial. If we use the cart identifier instead, several trials may share that key. We then have to decide what to store for each cart. A count tells us how many times it ran. A list of elapsed times lets us examine every run.

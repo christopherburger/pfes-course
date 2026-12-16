@@ -292,23 +292,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section"></a></li>
-  <li><a href="#control-structures" id="toc-control-structures" class="nav-link" data-scroll-target="#control-structures">Control Structures</a></li>
-  <li><a href="#the-if-statement" id="toc-the-if-statement" class="nav-link" data-scroll-target="#the-if-statement">The <code>if</code> Statement</a>
   <ul class="collapse">
-  <li><a href="#single-line-if-statements" id="toc-single-line-if-statements" class="nav-link" data-scroll-target="#single-line-if-statements">Single-Line <code>if</code> Statements</a></li>
-  </ul></li>
-  <li><a href="#the-if-else-statement" id="toc-the-if-else-statement" class="nav-link" data-scroll-target="#the-if-else-statement">The <code>if-else</code> Statement</a>
-  <ul class="collapse">
-  <li><a href="#conditional-expressions" id="toc-conditional-expressions" class="nav-link" data-scroll-target="#conditional-expressions">Conditional Expressions</a></li>
-  </ul></li>
-  <li><a href="#nested-and-compound-decision-structures" id="toc-nested-and-compound-decision-structures" class="nav-link" data-scroll-target="#nested-and-compound-decision-structures">Nested and Compound Decision Structures</a></li>
-  <li><a href="#the-if-elif-else-statement" id="toc-the-if-elif-else-statement" class="nav-link" data-scroll-target="#the-if-elif-else-statement">The <code>if-elif-else</code> Statement</a></li>
-  <li><a href="#assignment-expressions-and-the-walrus-operator" id="toc-assignment-expressions-and-the-walrus-operator" class="nav-link" data-scroll-target="#assignment-expressions-and-the-walrus-operator">Assignment Expressions and the Walrus Operator</a>
-  <ul class="collapse">
-  <li><a href="#precedence-of-the-walrus-operator" id="toc-precedence-of-the-walrus-operator" class="nav-link" data-scroll-target="#precedence-of-the-walrus-operator"><strong>Precedence of the walrus operator</strong></a></li>
-  </ul></li>
+  <li><a href="#control-structures" id="toc-control-structures" class="nav-link active" data-scroll-target="#control-structures">Controlling the order of execution</a></li>
+  <li><a href="#the-if-else-statement" id="toc-the-if-else-statement" class="nav-link" data-scroll-target="#the-if-else-statement">Choosing between two alternatives</a></li>
+  <li><a href="#nested-and-compound-decision-structures" id="toc-nested-and-compound-decision-structures" class="nav-link" data-scroll-target="#nested-and-compound-decision-structures">Combining and nesting decisions</a></li>
+  <li><a href="#the-if-elif-else-statement" id="toc-the-if-elif-else-statement" class="nav-link" data-scroll-target="#the-if-elif-else-statement">Choosing among several alternatives</a></li>
+  <li><a href="#assignment-expressions-and-the-walrus-operator" id="toc-assignment-expressions-and-the-walrus-operator" class="nav-link" data-scroll-target="#assignment-expressions-and-the-walrus-operator">Assignment expressions and the walrus operator</a></li>
+  <li><a href="#choosing-a-decision-structure" id="toc-choosing-a-decision-structure" class="nav-link" data-scroll-target="#choosing-a-decision-structure">Choosing a decision structure</a></li>
   </ul>
 </nav>
     </div>
@@ -334,279 +324,524 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section"></h2>
-</section>
+<p>At the end of Lecture 7, we had a way to check whether our cart met a target speed of 4 meters per second.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>qualifies <span class="op">=</span> (time_s <span class="op">&gt;</span> <span class="dv">0</span>) <span class="kw">and</span> (distance_m <span class="op">/</span> time_s <span class="op">&gt;=</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Consider two trials over a distance of 12 meters. In the first, the cart takes 4 seconds. In the second, the timer records zero seconds. Both trials give us <code>False</code>. Should we report the same result for each?</p>
+<p>We can calculate a speed for the first trial. For the second, we need to check the timer. In this lecture we’ll use the answers to Boolean questions to decide <strong>which instructions Python should execute</strong>.</p>
 <section id="control-structures" class="level2">
-<h2 class="anchored" data-anchor-id="control-structures">Control Structures</h2>
-<p>A <strong>control structure</strong> is a logical design that controls the order in which a set of statements executes.</p>
-<p>So far, we have been dealing with what is known as a <strong>sequence structure</strong>, where our set of statements executes in the order they appear. What we will learn now is how to implement <strong>decision</strong> (or <strong>selection</strong>) structures, where specific action(s) are performed only if some condition exists.</p>
-</section>
-<section id="the-if-statement" class="level2">
-<h2 class="anchored" data-anchor-id="the-if-statement">The <code>if</code> Statement</h2>
-<p>The <code>if</code> statement is the fundamental statement when it comes to creating a decision structure in Python (and in most other languages). It is a single alternative decision. Action(s) are performed should the condition be <code>True</code> and the program continues on the same after the block regardless of state of the condition.</p>
-<p>General Format:</p>
-<pre><code>if condition:
+<h2 class="anchored" data-anchor-id="control-structures">Controlling the order of execution</h2>
+<p>A <strong>control structure</strong> determines the order in which statements execute. We’ve already worked with a <strong>sequence structure</strong>, in which Python executes statements one after another in the order they appear.</p>
+<p>A <strong>decision structure</strong>, also called a <strong>selection structure</strong>, lets us choose which statements to execute based on a condition. We call each possible path through the decision a <strong>branch</strong>.</p>
+<section id="the-if-statement" class="level3">
+<h3 class="anchored" data-anchor-id="the-if-statement">The <code>if</code> statement</h3>
+<p>Suppose we want to display a message only when a value exceeds a limit. We can use an <code>if</code> statement to make this a <strong>single-alternative decision</strong>.</p>
+<pre class="text"><code>if condition:
+    statements to run when the condition is true
 
-    Statement
-
-    Statement
-
-    ...</code></pre>
-<p>The first line is known as the <strong>if clause</strong>. This is the keyword <code>if</code> followed by the condition that needs to be <code>True</code> for the statement(s) below to be executed. If the condition is <code>False</code> then all the statements inside the block are skipped.</p>
-<div id="627d3fa1" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">6</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value of x is: </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is greater than five"</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Continuing on..."</span>)   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+statements to run after the decision</code></pre>
+<p>The first line ends with a colon. The indented statements below it form a <strong>block</strong>. Before looking at the output, decide which of the three calls to <code>print()</code> belong to that block.</p>
+<div id="a77b094d" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">6</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value of x is: </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is greater than five"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Continuing on..."</span>)   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>The value of x is: 6
 x is greater than five
 Continuing on...</code></pre>
 </div>
 </div>
-<div id="a642ec0b" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value of x is: </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is greater than five"</span>)  </span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Continuing on..."</span>)   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Since <code>6 &gt; 5</code> is true, both indented statements run. We then reach the final statement and see <code>Continuing on...</code>.</p>
+<p>Now change just the value of <code>x</code>. Which lines will we still see?</p>
+<div id="094f951b" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value of x is: </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is greater than five"</span>)  </span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Continuing on..."</span>)   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Continuing on...</code></pre>
 </div>
 </div>
-<p>Note that the statements must be indented inside the block. If left on the same level, you will have a syntax error, or worse, they will be evaluated after the block ends.</p>
-<div id="36fd8bc4" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value of x is: </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x is greater than five"</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Continuing on..."</span>)   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The value 5 is equal to the limit, so <code>x &gt; 5</code> is false. Python skips both indented statements. We still see <code>Continuing on...</code> because that statement follows the decision.</p>
+<div class="core-box">
+<p><strong>Indentation determines which statements belong to a block.</strong> For a simple <code>if</code> statement, Python evaluates the condition once. If the condition is true, Python executes the block. If it is false, Python skips the block. In either case, normal execution continues with the next statement at the original indentation level.</p>
+</div>
+</section>
+<section id="when-indentation-changes-the-result" class="level3">
+<h3 class="anchored" data-anchor-id="when-indentation-changes-the-result">When indentation changes the result</h3>
+<p>In the next example, the value of <code>x</code> and the comparison are unchanged. Look carefully at where the second call to <code>print()</code> begins.</p>
+<div id="088ab08d" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'The value of x is: </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x is greater than five"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Continuing on..."</span>)   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>x is greater than five
 Continuing on...</code></pre>
 </div>
 </div>
-<p>The example above is missing the indent on the second print statement and so what is printed to the console is not reflective of what the value of <code>x</code> actually is.</p>
+<p>The program tells us that 5 is greater than 5. Did Python evaluate the comparison incorrectly?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Statement</th>
+<th>Inside the <code>if</code> block?</th>
+<th>Runs when <code>x = 5</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Display the value of <code>x</code></td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Display <code>x is greater than five</code></td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Display <code>Continuing on...</code></td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The comparison worked exactly as before. We moved the message outside the block, so it appears regardless of the comparison. This is a <strong>semantic error</strong>. If we had left the entire block empty after the colon, Python would instead report an indentation error, a type of syntax error.</p>
+</section>
 <section id="single-line-if-statements" class="level3">
-<h3 class="anchored" data-anchor-id="single-line-if-statements">Single-Line <code>if</code> Statements</h3>
-<p>An <code>if</code> statement can be written on a single line if it executes <strong>only one</strong> statement.</p>
-<div id="12f5fed3" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">70</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;</span> <span class="dv">60</span>: <span class="bu">print</span>(<span class="st">'You passed!'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="single-line-if-statements">Single-line <code>if</code> statements</h3>
+<p>You may encounter a short action on the same line as its condition.</p>
+<div id="5576fe09" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">70</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;</span> <span class="dv">60</span>: <span class="bu">print</span>(<span class="st">'You passed!'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>You passed!</code></pre>
 </div>
 </div>
-<p>Multiple statements require you to use the standard <code>if</code> structure.</p>
+<p>The score is 70, so the message appears. What happens at exactly 60? The comparison uses <code>&gt;</code>, so nothing is printed. When a decision controls several statements, we’ll put them on separate indented lines so we can see the extent of the block.</p>
 </section>
 </section>
 <section id="the-if-else-statement" class="level2">
-<h2 class="anchored" data-anchor-id="the-if-else-statement">The <code>if-else</code> Statement</h2>
-<p>The <code>if-else</code> statement is a dual alternative decision structure. Now, there are two possible paths of execution, one path is taken if the condition is <code>True</code>and the second path if the condition is <code>False</code>.</p>
-<p>Note that the <code>if</code> clause and <code>else</code> clause must be aligned and that all the statements must be consistently indented.</p>
-<div id="0c1ef6ae" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is greater than five"</span>)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is not greater than five"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="the-if-else-statement">Choosing between two alternatives</h2>
+<p>What if we want to display a message in either case? Adding an <code>else</code> clause gives us a <strong>dual-alternative decision</strong>. Align <code>else</code> with the <code>if</code> it belongs to.</p>
+<div id="d77d2d5e" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is greater than five"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is not greater than five"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>x is not greater than five</code></pre>
 </div>
 </div>
+<p>For <code>x = 5</code> the condition is false, so Python executes the <code>else</code> block. Notice the wording of the message. If we had printed <code>"x is less than five"</code>, the message would be wrong at exactly 5.</p>
+<div class="core-box">
+<p>An <code>if</code> with an <code>else</code> selects exactly one of two branches. The <code>else</code> covers <strong>every case in which the condition is false</strong>. To check whether the two branches describe the intended rule, try a value on each side of a boundary and one exactly on it.</p>
+</div>
 <div class="practice-box">
-<p>Convert the following scenario to Python code.</p>
-<p>If the temperature is below 40 degrees, print “It is cold outside.” Otherwise, print “The weather is nice.”</p>
+<p><strong>1. Decide which message to display</strong></p>
+<p>Assume <code>temperature</code> contains a temperature in degrees Fahrenheit. If it is below 40 degrees, print <code>"It is cold outside."</code> Otherwise, print <code>"The weather is nice."</code></p>
+<p>Before writing the code, decide which message should appear at exactly 40 degrees.</p>
 <details>
 <summary>
-Click to show answer
+Show solution
 </summary>
-<pre class="text"><code>if temperature &lt; 40:
-    print("It is cold outside.")
-else:
-    print("The weather is nice.")</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> temperature <span class="op">&lt;</span> <span class="dv">40</span>:</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"It is cold outside."</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"The weather is nice."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The word <em>below</em> excludes 40. A temperature of 39 gives the first message. Both 40 and 41 give the second. Using <code>&lt;=</code> would change the answer at the boundary.</p>
 </details>
 </div>
 <section id="conditional-expressions" class="level3">
-<h3 class="anchored" data-anchor-id="conditional-expressions">Conditional Expressions</h3>
-<p>A conditional expression is a terse way of performing a conditional assignment on a single line.</p>
-<p>The general format is:</p>
-<pre><code>value_1 if condition else value_2</code></pre>
-<ul>
-<li><p><code>condition</code> is a Boolean expression that is tested</p></li>
-<li><p>If <code>condition</code> is <code>True</code>, the expression gives us <code>value_1</code></p></li>
-<li><p>If <code>condition</code> is <code>False</code>, the expression gives us <code>value_2</code></p></li>
-</ul>
-<p>The following conditional expression reads: if score is greater than 59, grade is assigned ‘Pass’. Otherwise, grade is assigned ‘Fail’.</p>
-<div id="2845eb22" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">50</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>grade <span class="op">=</span> <span class="st">'Pass'</span> <span class="cf">if</span> score <span class="op">&gt;</span> <span class="dv">59</span> <span class="cf">else</span> <span class="st">'Fail'</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="conditional-expressions">Conditional expressions</h3>
+<p>Sometimes the only difference between two branches is the value we want to assign to a variable. We can make that choice with a <strong>conditional expression</strong>.</p>
+<pre class="text"><code>value_if_true if condition else value_if_false</code></pre>
+<p>Read the middle part first. Python tests the condition, evaluates the selected expression, and uses its value as the result.</p>
+<div id="85eed411" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">50</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>grade <span class="op">=</span> <span class="st">'Pass'</span> <span class="cf">if</span> score <span class="op">&gt;</span> <span class="dv">59</span> <span class="cf">else</span> <span class="st">'Fail'</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fail</code></pre>
 </div>
 </div>
-<p>Which is equivalent to:</p>
-<div id="ffa62b1f" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">50</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;</span> <span class="dv">59</span>:</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    grade <span class="op">=</span> <span class="st">'Pass'</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    grade <span class="op">=</span> <span class="st">'Fail'</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here <code>50 &gt; 59</code> is false, so <code>grade</code> receives <code>'Fail'</code>. The following version makes the same assignment using two blocks.</p>
+<div id="b58806ad" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">50</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;</span> <span class="dv">59</span>:</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    grade <span class="op">=</span> <span class="st">'Pass'</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    grade <span class="op">=</span> <span class="st">'Fail'</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fail</code></pre>
 </div>
+</div>
+<p>In both versions, the call to <code>print()</code> comes after the decision. We only have to write it once.</p>
+<div class="note-box">
+<p>Compare <code>score &gt; 59</code> here with <code>score &gt; 60</code> in the single-line example. For an integer score of 60, the first condition is true and the second is false. If the rule says <em>at least 60</em>, writing <code>score &gt;= 60</code> also works for fractional scores such as 59.5.</p>
 </div>
 <div class="practice-box">
-<p>Write a conditional expression to assign the larger of two numbers to a variable named “max”.</p>
+<p><strong>2. Keep the larger value</strong></p>
+<p>Given two numbers, <code>num1</code> and <code>num2</code>, write a conditional expression that assigns the larger value to <code>larger</code>. What happens when the numbers are equal?</p>
 <details>
 <summary>
-Click to show answer
+Show solution
 </summary>
-<pre class="text"><code>max = num1 if num1 &gt; num2 else num2</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>larger <span class="op">=</span> num1 <span class="cf">if</span> num1 <span class="op">&gt;</span> num2 <span class="cf">else</span> num2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If the two numbers are equal, the comparison is false. Python selects <code>num2</code>, which has the same numerical value as <code>num1</code>. We used the name <code>larger</code> to keep the built-in function <code>max()</code> available.</p>
 </details>
 </div>
 </section>
 </section>
 <section id="nested-and-compound-decision-structures" class="level2">
-<h2 class="anchored" data-anchor-id="nested-and-compound-decision-structures">Nested and Compound Decision Structures</h2>
-<p>Often we need to test multiple simultaneous conditions.</p>
-<p>For example, we need to determine if someone qualifies for a loan and they must meet two conditions:</p>
-<ul>
-<li>Must earn at least $30,000/year</li>
-<li>Must have been employed for at least two years</li>
-</ul>
-<p>We have to approaches here, we can use a compound Boolean expression:</p>
-<pre><code>if income &gt;= 30000 and length_employment &gt;= 2:
-    print('Qualified')</code></pre>
-<p>Where the <code>and</code> operator enforces that both expressions must be <code>True</code> for the overall expression to be <code>True</code>.</p>
-<p>Or, we can nest a decision structure inside of another:</p>
-<pre><code>if income &gt;= 30000:
-    if length_employment &gt;= 2:
-        print('Qualified')</code></pre>
-<p>We check the first (outer) condition to see if it is <code>True</code>, and if so, we then move inside the first statement and now test the second condition (the inner condition) to see if it is <code>True</code>.</p>
-<p>Note that it is very important to use proper indentation in a nested decision structure. It can be easy to write code that is syntax-correct, but logically invalid due to misplaced indentation.</p>
+<h2 class="anchored" data-anchor-id="nested-and-compound-decision-structures">Combining and nesting decisions</h2>
+<p>Suppose we want to print a message when a cart meets the speed target. We’ll assume that the distance is nonnegative and both readings are numeric. We need a positive elapsed time before we can use the measured time to calculate the speed.</p>
+<section id="one-action-with-two-requirements" class="level3">
+<h3 class="anchored" data-anchor-id="one-action-with-two-requirements">One action with two requirements</h3>
+<p>We can use the <strong>compound Boolean expression</strong> from the opening example directly in an <code>if</code> statement.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (time_s <span class="op">&gt;</span> <span class="dv">0</span>) <span class="kw">and</span> (distance_m <span class="op">/</span> time_s <span class="op">&gt;=</span> <span class="dv">4</span>):</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Target met."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Recall how short-circuit evaluation works. If the time is zero, the first comparison is false. Python skips the division and the message.</p>
+<p>We can express the same requirement by putting a second decision inside the first. This is called <strong>nesting</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> time_s <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> distance_m <span class="op">/</span> time_s <span class="op">&gt;=</span> <span class="dv">4</span>:</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Target met."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The outer decision controls whether we reach the inner decision. In both versions, a slow trial and a trial with an invalid time produce no message. That’s sufficient if our only task is to announce successful trials.</p>
+</section>
+<section id="different-actions-for-different-outcomes" class="level3">
+<h3 class="anchored" data-anchor-id="different-actions-for-different-outcomes">Different actions for different outcomes</h3>
+<p>Now let’s answer the question we started with. We want to distinguish a valid trial below the target from a trial we can’t evaluate.</p>
+<div class="example-box">
+<p><strong>Reporting a cart trial</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>distance_m <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>time_s <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> time_s <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    speed <span class="op">=</span> distance_m <span class="op">/</span> time_s</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> speed <span class="op">&gt;=</span> <span class="dv">4</span>:</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Target met."</span>)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Below target."</span>)</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Check the timer."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read the two <code>else</code> clauses by looking straight up the page for the <code>if</code> at the same indentation level. The inner <code>else</code> belongs to the speed test. The outer <code>else</code> belongs to the time check.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Time (s)</th>
+<th><code>time_s &gt; 0</code></th>
+<th style="text-align: right;">Speed (m/s)</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td><code>True</code></td>
+<td style="text-align: right;">4</td>
+<td>Target met.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td><code>True</code></td>
+<td style="text-align: right;">3</td>
+<td>Below target.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td><code>False</code></td>
+<td style="text-align: right;">Skipped</td>
+<td>Check the timer.</td>
+</tr>
+</tbody>
+</table>
+<p>For a time of zero, we never reach the assignment to <code>speed</code>. A fresh run with that input would raise a <code>NameError</code> if we added an unconditional <code>print(speed)</code> after the entire decision.</p>
+</div>
+<p>The nested version gives us a natural place to calculate the speed. Every statement that needs a valid time is inside the outer <code>if</code> block.</p>
+</section>
 </section>
 <section id="the-if-elif-else-statement" class="level2">
-<h2 class="anchored" data-anchor-id="the-if-elif-else-statement">The <code>if-elif-else</code> Statement</h2>
-<p>The logic of many nested decision structures can be difficult to implement without error. Python has a special statement that makes writing nested decision structures simpler.</p>
-<p>The <code>if-elif-else</code> statement links multiple <code>if</code> statements together in a chain of exclusive conditions.</p>
-<div id="0a5daed6" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is greater than five"</span>)</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> x <span class="op">&lt;</span> <span class="dv">5</span>:</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is less than five"</span>)</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is equal to five"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>x is equal to five</code></pre>
-</div>
-</div>
-<p>Note that the <code>if</code>, <code>elif</code>, and <code>else</code> clauses are all aligned and conditionally executed blocks are consistently indented.</p>
-<p>An <code>if-elif-else</code> statement is never required, but the logic is often easier to write and to follow.</p>
-<p>Consider the previous example converted into a purely nested decision structure using standard <code>if-else</code> statements.</p>
-<div id="97282c40" class="cell" data-execution_count="9">
+<h2 class="anchored" data-anchor-id="the-if-elif-else-statement">Choosing among several alternatives</h2>
+<p>Suppose we want to report whether an integer is greater than, less than, or equal to 5. We can arrange the tests in an <code>if</code>–<code>elif</code>–<code>else</code> chain. The keyword <code>elif</code> is short for <em>else if</em>.</p>
+<div id="adba9b37" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is greater than five"</span>)</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> x <span class="op">&lt;</span> <span class="dv">5</span>:</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"x is less than five"</span>)</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> x <span class="op">==</span> <span class="dv">5</span>:</span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">"x is equal to five"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> x <span class="op">&lt;</span> <span class="dv">5</span>:</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is less than five"</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is equal to five"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>x is equal to five</code></pre>
 </div>
 </div>
-<p>This code accomplishes the same thing, but is more prone to error due to its increased size and complexity.</p>
+<p>For <code>x = 5</code>, the first two comparisons are false. Given that <code>x</code> is an integer, the only remaining possibility is equality.</p>
+<div class="core-box">
+<p>Python tests the conditions in an <code>if</code>–<code>elif</code> chain from top to bottom. <strong>The first true condition selects the branch.</strong> Python skips the rest of the chain, even if a later condition would also be true.</p>
+<p>If every condition is false, Python executes the final <code>else</code> block when one is present. Without a final <code>else</code>, the entire chain can finish without selecting a branch.</p>
+</div>
+<section id="comparing-a-chain-with-nested-decisions" class="level3">
+<h3 class="anchored" data-anchor-id="comparing-a-chain-with-nested-decisions">Comparing a chain with nested decisions</h3>
+<p>We could make the same decision using nested <code>if</code> statements. Follow the indentation to see how far we have to go to reach the equality case.</p>
+<div id="72e54f40" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">5</span>:</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"x is greater than five"</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> x <span class="op">&lt;</span> <span class="dv">5</span>:</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"x is less than five"</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> x <span class="op">==</span> <span class="dv">5</span>:</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">"x is equal to five"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>x is equal to five</code></pre>
+</div>
+</div>
+<p>For the integer inputs we’re considering, the final <code>x == 5</code> test repeats something we already know. Once both earlier tests have failed, equality follows. The chain lets us read the alternatives at the same indentation level.</p>
+</section>
+<section id="when-several-conditions-can-be-true" class="level3">
+<h3 class="anchored" data-anchor-id="when-several-conditions-can-be-true">When several conditions can be true</h3>
+<p>Suppose we want to report every threshold a score has reached. How many messages will the following program display?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">92</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;=</span> <span class="dv">90</span>:</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Reached 90"</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;=</span> <span class="dv">80</span>:</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Reached 80"</span>)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;=</span> <span class="dv">70</span>:</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Reached 70"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>All three messages appear. Each <code>if</code> begins a separate decision. This makes sense if we want every applicable message. If we want to assign a single letter grade, we need a way to stop after the first match.</p>
 <div class="practice-box">
-<p>Construct a decision structure that takes in a grade (assumed to be an integer from 0 to 100) and prints the associated letter grade based on the following correspondence: A (at least 90), B (at least 80), C (at least 70), D (at least 60), F (otherwise).</p>
+<p><strong>3. Assign a letter grade</strong></p>
+<p>Read an integer grade from 0 through 100 and print exactly one letter according to the following scale. Assume the input is valid.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Minimum score</th>
+<th>Letter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">90</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">80</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">70</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">60</td>
+<td>D</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Below 60</td>
+<td>F</td>
+</tr>
+</tbody>
+</table>
+<p>Before writing the program, decide which minimum score to check first. Use 92 and 80 to test your reasoning.</p>
 <details>
 <summary>
-Click to show answer
+Show solution
 </summary>
-<pre class="text"><code>grade = int(input("Enter a grade: "))
-
-if grade &gt;= 90:
-    print("A")
-elif grade &gt;= 80:
-    print("B")
-elif grade &gt;= 70:
-    print("C")
-elif grade &gt;= 60:
-    print("D")
-else:
-    print("F")</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>grade <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a grade: "</span>))</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> grade <span class="op">&gt;=</span> <span class="dv">90</span>:</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"A"</span>)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> grade <span class="op">&gt;=</span> <span class="dv">80</span>:</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"B"</span>)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> grade <span class="op">&gt;=</span> <span class="dv">70</span>:</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"C"</span>)</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> grade <span class="op">&gt;=</span> <span class="dv">60</span>:</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"D"</span>)</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"F"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A score of 92 satisfies all four comparisons, but the first one succeeds and Python skips the rest. A score of 80 fails the first comparison and satisfies the second.</p>
+<p>By the time we reach <code>grade &gt;= 80</code>, we already know the grade is below 90. That’s why we can omit the upper bound. If we started with <code>grade &gt;= 60</code> and printed <code>"D"</code>, a 92 would receive a D.</p>
 </details>
 </div>
 <div class="practice-box">
-<p>Given a year stored in variable <code>year</code>, write a Python conditional statement to determine if the year is a leap year. Note that a leap year is divisible by 4 but not by 100, unless also divisible by 400. Then, store “Leap Year” or “Not a Leap Year” in a variable called <code>result</code>.</p>
+<p><strong>4. Identify a leap year</strong></p>
+<p>Assume <code>year</code> contains a positive integer year. Under the Gregorian calendar rule, a year divisible by 4 is a leap year unless it is divisible by 100. A year divisible by 400 is a leap year even though it is also divisible by 100.</p>
+<p>Store either <code>"Leap Year"</code> or <code>"Not a Leap Year"</code> in <code>result</code>. Use 2023, 2024, 1900, and 2000 to check the different cases.</p>
 <details>
 <summary>
-Click to show answer
+Show solution
 </summary>
-<pre class="text"><code>if year % 400 == 0:
-    result = "Leap Year"
-elif (year % 4 == 0) and (year % 100 != 0):
-    result = "Leap Year"
-else:
-    result = "Not a Leap Year"
-print(result)</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> year <span class="op">%</span> <span class="dv">400</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="st">"Leap Year"</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> (year <span class="op">%</span> <span class="dv">4</span> <span class="op">==</span> <span class="dv">0</span>) <span class="kw">and</span> (year <span class="op">%</span> <span class="dv">100</span> <span class="op">!=</span> <span class="dv">0</span>):</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="st">"Leap Year"</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="st">"Not a Leap Year"</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The remainder operator <code>%</code> gives zero when the division is exact. We check divisibility by 400 first so that the century exception is settled before we apply the ordinary rule.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Year</th>
+<th>Decisive fact</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2023</td>
+<td>Leaves a remainder when divided by 4</td>
+<td>Not a Leap Year</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2024</td>
+<td>Divisible by 4 and not by 100</td>
+<td>Leap Year</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1900</td>
+<td>Divisible by 100 and not by 400</td>
+<td>Not a Leap Year</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2000</td>
+<td>Divisible by 400</td>
+<td>Leap Year</td>
+</tr>
+</tbody>
+</table>
+<p>Testing only 2023 and 2024 would leave both century cases unchecked.</p>
 </details>
 </div>
 </section>
+</section>
 <section id="assignment-expressions-and-the-walrus-operator" class="level2">
-<h2 class="anchored" data-anchor-id="assignment-expressions-and-the-walrus-operator">Assignment Expressions and the Walrus Operator</h2>
-<p>The walrus operator <code>:=</code> is a combination operator that assigns a value to a variable and returns the value that was assigned to the variable. These are known as <strong>assignment expressions</strong>.</p>
-<div id="96e8f3f8" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(num <span class="op">:=</span> <span class="dv">99</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="assignment-expressions-and-the-walrus-operator">Assignment expressions and the walrus operator</h2>
+<p>Sometimes we want to calculate a value, give it a name, and immediately use it in a test. An <strong>assignment expression</strong> lets us do this with the operator <code>:=</code>, often called the <em>walrus operator</em>.</p>
+<div id="9bb3de45" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(num <span class="op">:=</span> <span class="dv">99</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>99</code></pre>
 </div>
 </div>
-<p>This statement does two things:</p>
-<ul>
-<li>It assigns 99 to the <code>num</code> variable</li>
-<li>It prints the value that was assigned to the <code>num</code> variable, 99</li>
-</ul>
-<p>Importantly, <code>num</code> now exists as a variable and can be referred to in future sections of code.</p>
-<pre><code>if (area := width * height) &gt; 100:
-    print('The area is too large')</code></pre>
-<p>This statement does the following:</p>
-<ul>
-<li>The area variable is assigned the value of <code>width * height</code></li>
-<li>If the value that was assigned to area is greater than 100, the message <code>The area is too large</code> is displayed.</li>
-</ul>
-<p>Note that an assignment expression is not a complete statement. All of our examples used the assignment expression as a component of some other statement. This is a requirement in Python as an assignment expression alone will cause an error:</p>
-<pre><code>num := 15</code></pre>
-<p>The code above is invalid, and the expression must be written as part of a larger statement like</p>
-<pre><code>print(num:= 15)</code></pre>
-<section id="precedence-of-the-walrus-operator" class="level3">
-<h3 class="anchored" data-anchor-id="precedence-of-the-walrus-operator"><strong>Precedence of the walrus operator</strong></h3>
-<p>The walrus operator has the <strong>lowest</strong> precedence of all the operators in Python.</p>
-<p>When using the walrus operator in a larger expression that also uses other operators, the walrus operator will work last. This means in most cases, you need to put parentheses around the assignment expression to make sure the walrus operator assigns the correct value to its variable</p>
-
-
+<p>The expression <code>num := 99</code> assigns <code>99</code> to <code>num</code> and supplies that same value to <code>print()</code>. After the statement finishes, we can still use <code>num</code>.</p>
+<section id="saving-a-calculation-while-testing-it" class="level3">
+<h3 class="anchored" data-anchor-id="saving-a-calculation-while-testing-it">Saving a calculation while testing it</h3>
+<p>Suppose we want to flag rectangles with an area greater than 100 square units. We can calculate the area first and then check it.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>area <span class="op">=</span> width <span class="op">*</span> height</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> area <span class="op">&gt;</span> <span class="dv">100</span>:</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"The area is too large"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We can also save the product as part of the test.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (area <span class="op">:=</span> width <span class="op">*</span> height) <span class="op">&gt;</span> <span class="dv">100</span>:</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"The area is too large"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Both versions assign the area even when the rectangle is small enough that no message appears. In the next lecture we’ll use the same idea to read a value and check whether a loop should continue.</p>
 </section>
+<section id="precedence-of-the-walrus-operator" class="level3">
+<h3 class="anchored" data-anchor-id="precedence-of-the-walrus-operator">Precedence of the walrus operator</h3>
+<p>The assignment expression has lower precedence than the comparison. Suppose <code>width = 12</code> and <code>height = 10</code>. Compare what the following conditions store.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>Value stored in <code>area</code></th>
+<th>Does the block run?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>if (area := width * height) &gt; 100:</code></td>
+<td><code>120</code></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><code>if area := width * height &gt; 100:</code></td>
+<td><code>True</code></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>In the second row, Python evaluates <code>width * height &gt; 100</code> first and assigns the answer to <code>area</code>. Checking only whether the message appeared would miss the error. Check the saved value as well.</p>
+<div class="note-box">
+<p>For an ordinary assignment on a line by itself, write <code>num = 15</code>. The bare expression <code>num := 15</code> is invalid as a standalone statement. Python accepts <code>(num := 15)</code>, but the ordinary assignment is clearer when all we need to do is store a value.</p>
+</div>
+</section>
+</section>
+<section id="choosing-a-decision-structure" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-a-decision-structure">Choosing a decision structure</h2>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What do we need to do?</th>
+<th>Structure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perform an action only when a test succeeds</td>
+<td><code>if</code></td>
+</tr>
+<tr class="even">
+<td>Choose one of two actions</td>
+<td><code>if</code> and <code>else</code></td>
+</tr>
+<tr class="odd">
+<td>Choose between two values for an assignment</td>
+<td><code>a if condition else b</code></td>
+</tr>
+<tr class="even">
+<td>Require several conditions for one action</td>
+<td>A compound condition using <code>and</code></td>
+</tr>
+<tr class="odd">
+<td>Act when any of several conditions holds</td>
+<td>A compound condition using <code>or</code></td>
+</tr>
+<tr class="even">
+<td>Ask a second question only on a particular branch</td>
+<td>A nested <code>if</code></td>
+</tr>
+<tr class="odd">
+<td>Select the first applicable alternative</td>
+<td>An <code>if</code>–<code>elif</code> chain</td>
+</tr>
+<tr class="even">
+<td>Perform every applicable action</td>
+<td>Separate <code>if</code> statements</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When checking a decision, choose an input that makes each branch run. Then try the exact boundary values. If two conditions can be true at the same time, decide whether the program should take one action or both. That last question often settles whether to use <code>elif</code> or another <code>if</code>.</p>
+
+
 </section>
 
 </main> <!-- /main -->
