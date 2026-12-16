@@ -109,49 +109,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
- var mathElements = document.getElementsByClassName("math");
- var macros = [];
- for (var i = 0; i < mathElements.length; i++) {
-  var texText = mathElements[i].firstChild;
-  if (mathElements[i].tagName == "SPAN") {
-   katex.render(texText.data, mathElements[i], {
-    displayMode: mathElements[i].classList.contains('display'),
-    throwOnError: false,
-    macros: macros,
-    fleqn: false
-   });
-}}});
-  </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../../custom.css">
 </head>
@@ -335,24 +292,13 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#boolean-variables" id="toc-boolean-variables" class="nav-link active" data-scroll-target="#boolean-variables">Boolean Variables</a></li>
-  <li><a href="#boolean-expressions-and-relational-operators" id="toc-boolean-expressions-and-relational-operators" class="nav-link" data-scroll-target="#boolean-expressions-and-relational-operators">Boolean Expressions and Relational Operators</a>
   <ul class="collapse">
-  <li><a href="#boolean-expressions-using-relational-operators" id="toc-boolean-expressions-using-relational-operators" class="nav-link" data-scroll-target="#boolean-expressions-using-relational-operators">Boolean expressions using relational operators</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
-  </ul></li>
-  <li><a href="#comparing-strings" id="toc-comparing-strings" class="nav-link" data-scroll-target="#comparing-strings">Comparing Strings</a></li>
-  <li><a href="#logical-operators" id="toc-logical-operators" class="nav-link" data-scroll-target="#logical-operators">Logical Operators</a>
-  <ul class="collapse">
-  <li><a href="#the-and-operator" id="toc-the-and-operator" class="nav-link" data-scroll-target="#the-and-operator">The <strong><code>and</code></strong> Operator</a></li>
-  <li><a href="#the-or-operator" id="toc-the-or-operator" class="nav-link" data-scroll-target="#the-or-operator">The <strong><code>or</code></strong> Operator</a></li>
-  <li><a href="#short-circuit-evaluation" id="toc-short-circuit-evaluation" class="nav-link" data-scroll-target="#short-circuit-evaluation">Short-Circuit Evaluation</a></li>
-  <li><a href="#the-not-operator" id="toc-the-not-operator" class="nav-link" data-scroll-target="#the-not-operator">The <code>not</code> Operator</a></li>
-  <li><a href="#checking-numeric-ranges-with-logical-operators" id="toc-checking-numeric-ranges-with-logical-operators" class="nav-link" data-scroll-target="#checking-numeric-ranges-with-logical-operators">Checking Numeric Ranges With Logical Operators</a></li>
-  </ul></li>
-  <li><a href="#the-in-keyword-membership-test" id="toc-the-in-keyword-membership-test" class="nav-link" data-scroll-target="#the-in-keyword-membership-test">The <code>in</code> Keyword (Membership Test)</a></li>
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a></li>
+  <li><a href="#boolean-variables" id="toc-boolean-variables" class="nav-link active" data-scroll-target="#boolean-variables">Boolean variables and expressions</a></li>
+  <li><a href="#boolean-expressions-and-relational-operators" id="toc-boolean-expressions-and-relational-operators" class="nav-link" data-scroll-target="#boolean-expressions-and-relational-operators">Comparing values</a></li>
+  <li><a href="#comparing-strings" id="toc-comparing-strings" class="nav-link" data-scroll-target="#comparing-strings">Comparing strings</a></li>
+  <li><a href="#logical-operators" id="toc-logical-operators" class="nav-link" data-scroll-target="#logical-operators">Combining conditions</a></li>
+  <li><a href="#checking-numeric-ranges-with-logical-operators" id="toc-checking-numeric-ranges-with-logical-operators" class="nav-link" data-scroll-target="#checking-numeric-ranges-with-logical-operators">Checking a numeric range</a></li>
+  <li><a href="#the-in-keyword-membership-test" id="toc-the-in-keyword-membership-test" class="nav-link" data-scroll-target="#the-in-keyword-membership-test">Testing membership</a></li>
   </ul>
 </nav>
     </div>
@@ -378,137 +324,154 @@ window.Quarto = {
 </header>
 
 
+<p>Suppose we want to identify trials in which our cart traveled at an average speed of at least 4 meters per second. We already know how to calculate the speed. Now we want Python to answer a question about it.</p>
+<p>Does a trial at exactly 4 meters per second qualify? What should we do if the timer recorded zero seconds?</p>
+<p>The first question asks us to translate <em>at least</em> into a precise comparison. The second asks us to think about the order in which Python performs our calculations. We’ll use both ideas to write a single test for a trial.</p>
 <section id="boolean-variables" class="level2">
-<h2 class="anchored" data-anchor-id="boolean-variables">Boolean Variables</h2>
-<p>A Boolean variable is a special type of variable that references one of two values, <code>True</code> or <code>False</code>. In Python it is represented by the bool data type.</p>
-<p>Boolean variables are commonly used as <strong>flags</strong> which is a variable whose purpose is to signal when some condition exists in a program.</p>
-<ul>
-<li>A flag set to <code>False</code> means the condition does not exist</li>
-<li>A flag set to <code>True</code> means the condition exists</li>
-</ul>
+<h2 class="anchored" data-anchor-id="boolean-variables">Boolean variables and expressions</h2>
+<p>The <strong>Boolean</strong> data type, <code>bool</code>, has two values, <code>True</code> and <code>False</code>. Both begin with a capital letter. If we put quotation marks around <code>"False"</code>, we have a string containing five characters.</p>
+<p>A <strong>Boolean expression</strong> produces a Boolean value. We can display that value, assign it to a variable, or use it as part of another expression.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>time_s <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>valid_time <span class="op">=</span> time_s <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(valid_time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Python evaluates <code>time_s &gt; 0</code> first. Since 3 is positive, it assigns <code>True</code> to <code>valid_time</code>. We often call a variable like this a <strong>flag</strong> because it signals whether a particular condition holds.</p>
+<div class="note-box">
+<p>What happens if we now write <code>time_s = 0</code>? The value of <code>valid_time</code> is still <code>True</code>. We stored the result of the earlier comparison. To check a new reading, we have to evaluate the comparison again.</p>
+</div>
 </section>
 <section id="boolean-expressions-and-relational-operators" class="level2">
-<h2 class="anchored" data-anchor-id="boolean-expressions-and-relational-operators">Boolean Expressions and Relational Operators</h2>
-<p>A <strong>Boolean expression</strong> is expression tested to determine if it is <code>True</code> or <code>False</code>.</p>
-<ul>
-<li><p>Example: <span class="math inline">a &gt; b</span></p>
-<ul>
-<li><code>True</code> if a is greater than b; <code>False</code> otherwise</li>
-</ul></li>
-</ul>
-<p>A <strong>Relational operator</strong> determines whether a specific relationship exists between two values</p>
-<ul>
-<li>Example: greater than (<code>&gt;</code>)</li>
-</ul>
-<p>The <code>&gt;=</code> and <code>&lt;=</code> operators test more than one relationship</p>
-<ul>
-<li>It is enough for one of the relationships to exist for the expression to be true</li>
-</ul>
-<p>The <code>==</code> operator determines whether the two operands are equal to one another</p>
-<ul>
-<li>Make sure not confuse it with the assignment operator (<code>=</code>)</li>
-</ul>
-<p>The <code>!=</code> operator determines whether the two operands are not equal</p>
-<section id="boolean-expressions-using-relational-operators" class="level3">
-<h3 class="anchored" data-anchor-id="boolean-expressions-using-relational-operators">Boolean expressions using relational operators</h3>
+<h2 class="anchored" data-anchor-id="boolean-expressions-and-relational-operators">Comparing values</h2>
+<p>A <strong>relational operator</strong> tests whether a particular relationship holds between two values. We’ll start with the six comparisons you’re likely to use most often.</p>
+<div class="reference-box">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th><strong>Expression</strong></th>
-<th><strong>Meaning</strong></th>
+<th>Expression</th>
+<th>Question</th>
+<th>Result when <code>x = 4</code> and <code>y = 4</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>x &gt; y</td>
-<td>Is x greater than y?</td>
+<td><code>x &gt; y</code></td>
+<td>Is <code>x</code> greater than <code>y</code>?</td>
+<td><code>False</code></td>
 </tr>
 <tr class="even">
-<td>x &lt; y</td>
-<td>Is x less than y?</td>
+<td><code>x &lt; y</code></td>
+<td>Is <code>x</code> less than <code>y</code>?</td>
+<td><code>False</code></td>
 </tr>
 <tr class="odd">
-<td>x &gt;= y</td>
-<td>Is x greater than or equal to y?</td>
+<td><code>x &gt;= y</code></td>
+<td>Is <code>x</code> at least as large as <code>y</code>?</td>
+<td><code>True</code></td>
 </tr>
 <tr class="even">
-<td>x &lt;= y</td>
-<td>Is x less than or equal to y?</td>
+<td><code>x &lt;= y</code></td>
+<td>Is <code>x</code> at most as large as <code>y</code>?</td>
+<td><code>True</code></td>
 </tr>
 <tr class="odd">
-<td>x == y</td>
-<td>Is x equal to y?</td>
+<td><code>x == y</code></td>
+<td>Are the values equal?</td>
+<td><code>True</code></td>
 </tr>
 <tr class="even">
-<td>x != y</td>
-<td>Is x not equal to y?</td>
+<td><code>x != y</code></td>
+<td>Are the values different?</td>
+<td><code>False</code></td>
 </tr>
 </tbody>
 </table>
+</div>
+<p>The equal values in the last column are deliberate. If we test a speed of 5, both <code>speed &gt; 4</code> and <code>speed &gt;= 4</code> give us <code>True</code>. Testing a speed of 4 reveals which expression implements <em>at least 4</em>.</p>
+<section id="assignment-and-comparison" class="level3">
+<h3 class="anchored" data-anchor-id="assignment-and-comparison">Assignment and comparison</h3>
+<p>In the following example, the first two statements assign values. The expression inside <code>print()</code> asks a question about those values.</p>
+<div id="10fbab28" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&gt;</span> y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True</code></pre>
+</div>
+</div>
+<p>The result is <code>True</code> because 10 is greater than 5. Neither value changes when we compare them.</p>
+<p>We can also ask whether two values differ.</p>
+<div id="473986e0" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">!=</span> b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True</code></pre>
+</div>
+</div>
+<p>Read <code>a != b</code> as “Is <code>a</code> different from <code>b</code>?” Since 3 and 5 are different, the answer is <code>True</code>.</p>
+<div class="core-box">
+<p>Use <code>=</code> to <strong>assign</strong> a value and <code>==</code> to <strong>compare</strong> two values for equality.</p>
+<p>In <code>at_limit = speed == 4</code>, the right side asks whether the speed equals 4. The assignment stores the answer in <code>at_limit</code>.</p>
+</div>
 </section>
-<section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
-<div id="c6bc05c4" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&gt;</span> y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="chaining-comparisons" class="level3">
+<h3 class="anchored" data-anchor-id="chaining-comparisons">Chaining comparisons</h3>
+<p>Python lets us write a pair of comparisons in much the same way we would write a mathematical inequality.</p>
+<div id="5b62702a" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="dv">15</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">&lt;</span> b <span class="op">&lt;</span> c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True</code></pre>
 </div>
 </div>
-<div id="0e2743a2" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">3</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">!=</span> b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>True</code></pre>
-</div>
-</div>
-<div id="60be820e" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="dv">15</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">&lt;</span> b <span class="op">&lt;</span> c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>True</code></pre>
-</div>
-</div>
+<p>For <code>a &lt; b &lt; c</code> to be true, both <code>a &lt; b</code> and <code>b &lt; c</code> must be true. Here 10 is strictly between 5 and 15. What would happen if <code>b</code> were 15? The first comparison would still succeed, but <code>15 &lt; 15</code> is false.</p>
+</section>
+<section id="comparing-numbers-and-text" class="level3">
+<h3 class="anchored" data-anchor-id="comparing-numbers-and-text">Comparing numbers and text</h3>
+<p>Remember from Lecture 2 that <code>input()</code> returns a string. Suppose we enter the characters <code>10</code> at the keyboard and compare the response with the integer <code>10</code>.</p>
 <div class="practice-box">
-<p>What is the output of the following code?</p>
-<pre><code>x = "10"
-y = 10
-
-print(x == y)</code></pre>
+<p><strong>1. Predict the result</strong></p>
+<p>What does the following code display? Identify the type of each value before deciding whether the two values are equal.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="st">"10"</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <details>
 <summary>
-Click to show answer
+Show solution
 </summary>
-<pre class="text"><code>False</code></pre>
+<p>The output is <code>False</code>. The name <code>x</code> refers to a string and <code>y</code> refers to an integer. Python doesn’t automatically convert the text <code>"10"</code> to a number when it performs this comparison.</p>
 </details>
 </div>
 <div class="practice-box">
-<p>What is the output of the following code?</p>
-<pre><code>x = "10"
-y = 10
-
-print(x == int(y))</code></pre>
+<p><strong>2. Which value did we convert?</strong></p>
+<p>Does the call to <code>int()</code> change the output? Explain what Python compares after the function returns.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="st">"10"</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="bu">int</span>(y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <details>
 <summary>
-Click to show answer
+Show solution
 </summary>
-<pre class="text"><code>True</code></pre>
+<p>The output is still <code>False</code>. The value of <code>y</code> is already the integer <code>10</code>, so <code>int(y)</code> gives us <code>10</code>. We are still comparing <code>"10"</code> with <code>10</code>.</p>
+<p>To compare the values numerically, convert the text.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(x) <span class="op">==</span> y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This displays <code>True</code>. The call to <code>int(x)</code> supplies an integer for the comparison. The name <code>x</code> still refers to the original string.</p>
 </details>
 </div>
 </section>
 </section>
 <section id="comparing-strings" class="level2">
-<h2 class="anchored" data-anchor-id="comparing-strings">Comparing Strings</h2>
-<p>Strings can be compared using all of the operators seen in the table above. Note that string comparisons are <strong>case sensitive</strong>. Strings are compared character by character based on the ASCII values for each character.</p>
-<p>The <code>ord()</code> function can be used to see the ASCII value for each character in a string.</p>
-<div id="3f577a8f" class="cell" data-execution_count="4">
+<h2 class="anchored" data-anchor-id="comparing-strings">Comparing strings</h2>
+<p>How should Python decide whether <code>"Mary"</code> comes before or after <code>"Mark"</code>? It compares corresponding characters from left to right. The first pair that differs determines the order. This is called <strong>lexicographic order</strong>.</p>
+<p>Python uses the numeric Unicode code point of each character. The built-in function <code>ord()</code> gives us that number for a single character. For the letters in this example, the numbers agree with the ASCII codes we discussed in Lecture 1.</p>
+<p>The next example uses a loop, which we’ll study in Lecture 9. For now, read <code>zip(s1, s2)</code> as pairing the first characters, then the second characters, and so on. Each line of output shows the two codes for one pair.</p>
+<div id="afd50992" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> <span class="st">"Mary"</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> <span class="st">"Mark"</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -521,9 +484,47 @@ Click to show answer
 121 107</code></pre>
 </div>
 </div>
-<p>We can see that the values above differ only on the last character, and that <code>y</code> has a greater ASCII value than <code>k</code> . Python will then determine <code>s1</code> to be larger than <code>s2</code>.</p>
-<p>If shorter word is substring of longer word, longer word is greater than shorter word.</p>
-<div id="211029f7" class="cell" data-execution_count="5">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Position</th>
+<th><code>"Mary"</code></th>
+<th><code>"Mark"</code></th>
+<th>What have we learned?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First</td>
+<td><code>M</code> (77)</td>
+<td><code>M</code> (77)</td>
+<td>Keep comparing.</td>
+</tr>
+<tr class="even">
+<td>Second</td>
+<td><code>a</code> (97)</td>
+<td><code>a</code> (97)</td>
+<td>Keep comparing.</td>
+</tr>
+<tr class="odd">
+<td>Third</td>
+<td><code>r</code> (114)</td>
+<td><code>r</code> (114)</td>
+<td>Keep comparing.</td>
+</tr>
+<tr class="even">
+<td>Fourth</td>
+<td><code>y</code> (121)</td>
+<td><code>k</code> (107)</td>
+<td><code>"Mary"</code> comes after <code>"Mark"</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The loop prints every pair. A string comparison can stop as soon as it encounters a difference.</p>
+<section id="when-one-string-ends-first" class="level3">
+<h3 class="anchored" data-anchor-id="when-one-string-ends-first">When one string ends first</h3>
+<p>What if all the characters we can pair are identical? If one string is a <strong>prefix</strong> of the other, the shorter string comes first.</p>
+<div id="51b11fea" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> <span class="st">"Mat"</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> <span class="st">"Matt"</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -532,57 +533,98 @@ Click to show answer
 <pre><code>True</code></pre>
 </div>
 </div>
+<p>The result is <code>True</code>. The first three characters match, and <code>"Matt"</code> has one more character. Being shorter by itself doesn’t determine the order. For example, <code>"at" &gt; "Matt"</code> is true because the lowercase <code>a</code> has a higher code point than the uppercase <code>M</code>.</p>
+<div class="note-box">
+<p>String comparisons are case sensitive. They also treat digits as characters. The expression <code>"10" &lt; "2"</code> is <code>True</code> because Python compares <code>"1"</code> with <code>"2"</code> first. If these strings represent measurements, convert them to numbers before asking which measurement is larger.</p>
+</div>
 <div class="practice-box">
-<p>Define the names <code>Mary</code> and <code>Mark</code> as strings and test the relational operators <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code> on them.</p>
+<p><strong>3. Compare two names</strong></p>
+<p>Assign <code>"Mary"</code> to <code>s1</code> and <code>"Mark"</code> to <code>s2</code>. Predict the results of <code>==</code>, <code>!=</code>, <code>&lt;</code>, and <code>&gt;</code> with <code>s1</code> on the left. Then write the four comparisons to check your answers.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> <span class="st">"Mary"</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> <span class="st">"Mark"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s1 <span class="op">==</span> s2)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s1 <span class="op">!=</span> s2)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s1 <span class="op">&lt;</span> s2)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s1 <span class="op">&gt;</span> s2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>False
+True
+False
+True</code></pre>
+<p>The names differ, so the equality test fails and the inequality test succeeds. For the ordering tests, the first difference is at index 3. Since <code>ord("y") &gt; ord("k")</code>, we have <code>s1 &gt; s2</code>.</p>
+</details>
 </div>
 </section>
+</section>
 <section id="logical-operators" class="level2">
-<h2 class="anchored" data-anchor-id="logical-operators">Logical Operators</h2>
-<p>Logical operators are constructs that can be used to create complex Boolean expressions. While there are many logical operators, we will only talk about the three most fundamental ones.</p>
-<ul>
-<li>The <code>and</code> operator and <code>or</code> operator are binary operators which connect two Boolean expressions into a compound Boolean expression</li>
-<li>The <code>not</code> operator is a unary operator which operates on only a single Boolean expression.</li>
-</ul>
-<section id="the-and-operator" class="level3">
-<h3 class="anchored" data-anchor-id="the-and-operator">The <strong><code>and</code></strong> Operator</h3>
-<p>Creates a compound Boolean expression that is <code>True</code> only when both sub-expressions are <code>True</code></p>
-<section id="truth-table-for-the-and-operator" class="level4">
-<h4 class="anchored" data-anchor-id="truth-table-for-the-and-operator">Truth table for the <code>and</code> operator</h4>
+<h2 class="anchored" data-anchor-id="logical-operators">Combining conditions</h2>
+<p>Suppose a trial has a positive elapsed time and a speed below our target. We can calculate the speed, but the trial doesn’t meet the target. How do we express a requirement that both conditions hold?</p>
+<p>The logical operators <code>and</code> and <code>or</code> combine two expressions. The operator <code>not</code> acts on one expression. We’ll work with Boolean inputs throughout this section.</p>
+<div class="core-box">
+<p>A <strong>truth table</strong> lists the result for every combination of Boolean inputs. Read across one row at a time.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th><strong>Expression</strong></th>
-<th><strong>Value of the Expression</strong></th>
+<th><code>x</code></th>
+<th><code>y</code></th>
+<th><code>x and y</code></th>
+<th><code>x or y</code></th>
+<th><code>not x</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>False and False</td>
-<td>False</td>
+<td><code>False</code></td>
+<td><code>False</code></td>
+<td><code>False</code></td>
+<td><code>False</code></td>
+<td><code>True</code></td>
 </tr>
 <tr class="even">
-<td>False and True</td>
-<td>False</td>
+<td><code>False</code></td>
+<td><code>True</code></td>
+<td><code>False</code></td>
+<td><code>True</code></td>
+<td><code>True</code></td>
 </tr>
 <tr class="odd">
-<td>True and False</td>
-<td>False</td>
+<td><code>True</code></td>
+<td><code>False</code></td>
+<td><code>False</code></td>
+<td><code>True</code></td>
+<td><code>False</code></td>
 </tr>
 <tr class="even">
-<td>True and True</td>
-<td>True</td>
+<td><code>True</code></td>
+<td><code>True</code></td>
+<td><code>True</code></td>
+<td><code>True</code></td>
+<td><code>False</code></td>
 </tr>
 </tbody>
 </table>
-<div id="e9c37446" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">and</span> y) </span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y <span class="kw">and</span> y)</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">and</span> x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>and</code> requires <strong>both</strong> conditions to hold.</li>
+<li><code>or</code> requires <strong>at least one</strong> condition to hold. Both can hold.</li>
+<li><code>not</code> reverses the truth value of the expression it acts on.</li>
+</ul>
+</div>
+<section id="requiring-both-conditions-with-and" class="level3">
+<h3 class="anchored" data-anchor-id="requiring-both-conditions-with-and">Requiring both conditions with <code>and</code></h3>
+<p>Before reading the output, locate each pair of inputs in the truth table. The calls to <code>print()</code> with no arguments simply leave blank lines between results.</p>
+<div id="656b0dad" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">and</span> y) </span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y <span class="kw">and</span> y)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">and</span> x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>False
 
@@ -591,48 +633,20 @@ False
 True</code></pre>
 </div>
 </div>
+<p>Only the last expression, <code>x and x</code>, has two true operands. A single false operand is enough to make the entire conjunction false.</p>
 </section>
-</section>
-<section id="the-or-operator" class="level3">
-<h3 class="anchored" data-anchor-id="the-or-operator">The <strong><code>or</code></strong> Operator</h3>
-<p>Creates a compound Boolean expression that is <code>True</code> when either of the sub-expressions is <code>True</code></p>
-<section id="truth-table-for-the-or-operator" class="level4">
-<h4 class="anchored" data-anchor-id="truth-table-for-the-or-operator">Truth table for the <code>or</code> operator</h4>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th><strong>Expression</strong></th>
-<th><strong>Value of the Expression</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>False or False</td>
-<td>False</td>
-</tr>
-<tr class="even">
-<td>False or True</td>
-<td>True</td>
-</tr>
-<tr class="odd">
-<td>True or False</td>
-<td>True</td>
-</tr>
-<tr class="even">
-<td>True or True</td>
-<td>True</td>
-</tr>
-</tbody>
-</table>
-<div id="5d9749e8" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">or</span> y) <span class="co">#y and x is the same here</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y <span class="kw">or</span> y)</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">or</span> x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="allowing-either-condition-with-or" class="level3">
+<h3 class="anchored" data-anchor-id="allowing-either-condition-with-or">Allowing either condition with <code>or</code></h3>
+<p>Now keep the inputs in the same order and change the operator.</p>
+<div id="bfe4883e" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">or</span> y) <span class="co">#y and x is the same here</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y <span class="kw">or</span> y)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">or</span> x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True
 
@@ -641,68 +655,108 @@ False
 True</code></pre>
 </div>
 </div>
-</section>
+<p>The first and last expressions are true. The last one illustrates why we call this an <em>inclusive</em> or. If a lab flags a trial because the timer failed <strong>or</strong> the distance is missing, a trial with both problems should certainly be flagged.</p>
 </section>
 <section id="short-circuit-evaluation" class="level3">
-<h3 class="anchored" data-anchor-id="short-circuit-evaluation">Short-Circuit Evaluation</h3>
-<p>A short circuit evaluation is an optimization done to decide the value of a compound Boolean expression after evaluating only one sub-expression.</p>
-<ul>
-<li><p>Performed by the <code>or</code> and <code>and</code> operators</p>
-<ul>
-<li>For <code>or</code> operator: If the left operand is <code>True</code>, then the compound expression is <code>True</code>. Otherwise, evaluate right operand</li>
-<li>For <code>and</code> operator: If the left operand is <code>False</code>, then the compound expression is <code>False</code>. Otherwise, evaluate right operand</li>
-</ul></li>
-</ul>
-<div id="d9179461" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">and</span> y <span class="kw">and</span> z)</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">or</span> y <span class="kw">or</span> z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="short-circuit-evaluation">Short-circuit evaluation</h3>
+<p>Do we always have to check every condition? Imagine that a trial requires three independent checks to pass. Once we find a failed check, we know the trial fails the combined test.</p>
+<p>Python evaluates <code>and</code> and <code>or</code> from left to right and stops as soon as the result is determined. This is called <strong>short-circuit evaluation</strong>.</p>
+<div id="7e81ef58" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">and</span> y <span class="kw">and</span> z)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">or</span> y <span class="kw">or</span> z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>False
 
 True</code></pre>
 </div>
 </div>
-</section>
-<section id="the-not-operator" class="level3">
-<h3 class="anchored" data-anchor-id="the-not-operator">The <code>not</code> Operator</h3>
-<p>Takes one Boolean expression as operand and reverses its logical value</p>
-<ul>
-<li>Sometimes it may be necessary to place parentheses around an expression to clarify to what you are applying the <code>not</code> operator</li>
-</ul>
-<section id="truth-table-for-the-not-operator" class="level4">
-<h4 class="anchored" data-anchor-id="truth-table-for-the-not-operator">Truth table for the <code>not</code> operator</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th><strong>Expression</strong></th>
-<th><strong>Value of the Expression</strong></th>
+<th>Expression</th>
+<th>What Python evaluates</th>
+<th>What it skips</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>True</td>
-<td>False</td>
+<td><code>x and y and z</code></td>
+<td><code>x</code> is true, then <code>y</code> is false.</td>
+<td><code>z</code></td>
 </tr>
 <tr class="even">
-<td>False</td>
-<td>True</td>
+<td><code>x or y or z</code></td>
+<td><code>x</code> is true.</td>
+<td><code>y</code> and <code>z</code></td>
 </tr>
 </tbody>
 </table>
-<div id="201ffd52" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">and</span> y)</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> (x <span class="kw">and</span> y))</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> x <span class="kw">and</span> y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In the first expression, no value of <code>z</code> could make all three inputs true. In the second, we already have the one true input we need.</p>
+<div class="example-box">
+<p><strong>Can we calculate the cart’s speed?</strong></p>
+<p>Return to our opening question. Assume the distance traveled is nonnegative and we have numeric readings. We want a positive elapsed time and an average speed of at least 4 m/s.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>distance_m <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>time_s <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>qualifies <span class="op">=</span> (time_s <span class="op">&gt;</span> <span class="dv">0</span>) <span class="kw">and</span> (distance_m <span class="op">/</span> time_s <span class="op">&gt;=</span> <span class="dv">4</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(qualifies)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Keep the distance fixed at 12 meters and trace the expression for four different times.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Time (s)</th>
+<th><code>time_s &gt; 0</code></th>
+<th>Speed comparison</th>
+<th><code>qualifies</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td><code>True</code></td>
+<td><code>6.0 &gt;= 4</code></td>
+<td><code>True</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td><code>True</code></td>
+<td><code>4.0 &gt;= 4</code></td>
+<td><code>True</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td><code>True</code></td>
+<td><code>3.0 &gt;= 4</code></td>
+<td><code>False</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td><code>False</code></td>
+<td>Skipped</td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>For a time of zero, the first comparison fails. Python skips the division entirely. Reversing the two conditions would make Python attempt the division first and raise a <code>ZeroDivisionError</code>.</p>
+<p>The last two trials both give us <code>False</code> for different reasons. If we need to distinguish a slow trial from an invalid reading, we should keep the time check as a separate flag.</p>
+</div>
+</section>
+<section id="negating-a-condition-with-not" class="level3">
+<h3 class="anchored" data-anchor-id="negating-a-condition-with-not">Negating a condition with <code>not</code></h3>
+<p>Consider the difference between saying “the two conditions aren’t both true” and saying “the first condition is false and the second is true.” Which part of the expression are we negating?</p>
+<div id="017da9e9" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">and</span> y)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> (x <span class="kw">and</span> y))</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> x <span class="kw">and</span> y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>False
 
@@ -711,56 +765,132 @@ True
 False</code></pre>
 </div>
 </div>
-<p>Note the operator precedence on the last expression, <code>not</code> acts first and so converts <code>x</code> to <code>False</code> immediately, then <code>x and y</code> is evaluated.</p>
+<p>Here <code>x</code> is <code>True</code> and <code>y</code> is <code>False</code>. Let’s work through all three expressions.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Evaluation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x and y</code></td>
+<td><code>True and False</code></td>
+<td><code>False</code></td>
+</tr>
+<tr class="even">
+<td><code>not (x and y)</code></td>
+<td><code>not (True and False)</code></td>
+<td><code>True</code></td>
+</tr>
+<tr class="odd">
+<td><code>not x and y</code></td>
+<td><code>(not True) and False</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>In the last row, <code>not x</code> is already false, so Python can skip evaluating <code>y</code>. The expression leaves the stored value of <code>x</code> unchanged.</p>
+<div class="reference-box">
+<p>For the operations in this lecture, work from the highest precedence to the lowest.</p>
+<ol type="1">
+<li>Arithmetic operations such as <code>/</code> and <code>+</code>, following their usual precedence.</li>
+<li>Comparisons and membership tests such as <code>&gt;=</code>, <code>==</code>, and <code>in</code>.</li>
+<li><code>not</code></li>
+<li><code>and</code></li>
+<li><code>or</code></li>
+</ol>
+<p>Parentheses make the intended grouping explicit. For example, <code>not (x and y)</code> applies <code>not</code> to the entire comparison of the two flags.</p>
+</div>
 </section>
 </section>
-<section id="checking-numeric-ranges-with-logical-operators" class="level3">
-<h3 class="anchored" data-anchor-id="checking-numeric-ranges-with-logical-operators">Checking Numeric Ranges With Logical Operators</h3>
-<p>To determine whether a numeric value is within a specific range of values, use <code>and</code></p>
-<ul>
-<li>Example: <code>x &gt;= 10 and x &lt;= 20</code></li>
-</ul>
-<p>To determine whether a numeric value is outside of a specific range of values, use <code>or</code></p>
-<ul>
-<li>Example: <code>x &lt; 10 or x &gt; 20</code></li>
-</ul>
-<div id="a27107df" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">25</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&gt;=</span> <span class="dv">10</span> <span class="kw">and</span> x <span class="op">&lt;=</span> <span class="dv">20</span>)</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&lt;</span> <span class="dv">10</span> <span class="kw">or</span> x <span class="op">&gt;</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="checking-numeric-ranges-with-logical-operators" class="level2">
+<h2 class="anchored" data-anchor-id="checking-numeric-ranges-with-logical-operators">Checking a numeric range</h2>
+<p>Suppose a reading is acceptable from 10 through 20, including both endpoints. A reading has to pass <strong>both</strong> bounds to fall inside the interval. It can fall outside by violating <strong>either</strong> bound.</p>
+<div id="f500c295" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">25</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&gt;=</span> <span class="dv">10</span> <span class="kw">and</span> x <span class="op">&lt;=</span> <span class="dv">20</span>)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&lt;</span> <span class="dv">10</span> <span class="kw">or</span> x <span class="op">&gt;</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>False
 
 True</code></pre>
 </div>
 </div>
-</section>
+<p>The value 25 passes the lower bound and fails the upper bound. The first expression therefore gives us <code>False</code> and the second gives us <code>True</code>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Python expression</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Is the reading inside, including both endpoints?</td>
+<td><code>10 &lt;= x &lt;= 20</code></td>
+</tr>
+<tr class="even">
+<td>Is it strictly between the endpoints?</td>
+<td><code>10 &lt; x &lt; 20</code></td>
+</tr>
+<tr class="odd">
+<td>Is it outside the inclusive interval?</td>
+<td><code>x &lt; 10 or x &gt; 20</code></td>
+</tr>
+<tr class="even">
+<td>Is it exactly at either endpoint?</td>
+<td><code>x == 10 or x == 20</code></td>
+</tr>
+</tbody>
+</table>
+<p>Check the first and third expressions with <code>x = 10</code>. The reading is inside the interval, so the outside test must be false. This is a useful way to catch a misplaced equals sign.</p>
+<p>Why wouldn’t <code>x &gt;= 10 or x &lt;= 20</code> work for the inside test? Try 5 and 25. Each passes one of the two comparisons. In fact, every real number passes at least one of them.</p>
 </section>
 <section id="the-in-keyword-membership-test" class="level2">
-<h2 class="anchored" data-anchor-id="the-in-keyword-membership-test">The <code>in</code> Keyword (Membership Test)</h2>
-<p>The <code>in</code> keyword checks whether a value exists inside a collection, such as a list.</p>
-<ul>
-<li>Returns <code>True</code> or <code>False</code></li>
-<li>Commonly used with lists (also works with strings and other iterable sequences).</li>
-<li>Does not change the original data</li>
-</ul>
-<div id="a453f8af" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">20</span>]</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">12</span> <span class="kw">in</span> numbers) <span class="co"># True</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">5</span> <span class="kw">in</span> numbers) <span class="co"># False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="the-in-keyword-membership-test">Testing membership</h2>
+<p>Suppose we have a list of the trials we selected for review. We want to know whether a particular trial appears in that list.</p>
+<div id="370bc306" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">20</span>]</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">12</span> <span class="kw">in</span> numbers) <span class="co"># True</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">5</span> <span class="kw">in</span> numbers) <span class="co"># False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True
 
 False</code></pre>
 </div>
 </div>
-</section>
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section"></h2>
+<p>The operator <code>in</code> checks membership without changing the collection. Trial 12 appears in the list and trial 5 does not. We can ask the opposite question directly with <code>5 not in numbers</code>.</p>
+<p>A membership test and a range test can look similar in English. Compare these two questions for trial 10.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Expression</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Is the trial number between 3 and 20?</td>
+<td><code>3 &lt;= 10 &lt;= 20</code></td>
+<td><code>True</code></td>
+</tr>
+<tr class="even">
+<td>Was the trial selected for review?</td>
+<td><code>10 in numbers</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>For a list or tuple, <code>in</code> looks for a matching element. For a string, it looks for a consecutive sequence of characters. For example, <code>"Cart" in "Cart-03"</code> is true, while <code>"Cart" in ["Cart-03", "Cart-04"]</code> is false. Neither list element equals the complete string <code>"Cart"</code>.</p>
+<p>We have now seen how to ask whether a measurement is valid, a trial meets a target, or a record belongs to a particular group. In the next lecture, we will use those answers to decide which instructions Python should execute.</p>
 
 
 </section>

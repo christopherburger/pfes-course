@@ -1,51 +1,53 @@
 ---
 title: "7: Boolean Logic"
 format: html
+toc-depth: 2
 ---
 
-## Boolean Variables
+Suppose we want to identify trials in which our cart traveled at an average speed of at least 4 meters per second. We already know how to calculate the speed. Now we want Python to answer a question about it.
 
-A Boolean variable is a special type of variable that references one of two values, `True` or `False`. In Python it is represented by the bool data type.
+Does a trial at exactly 4 meters per second qualify? What should we do if the timer recorded zero seconds?
 
-Boolean variables are commonly used as **flags** which is a variable whose purpose is to signal when some condition exists in a program.
+The first question asks us to translate *at least* into a precise comparison. The second asks us to think about the order in which Python performs our calculations. We'll use both ideas to write a single test for a trial.
 
-- A flag set to `False` means the condition does not exist
-- A flag set to `True` means the condition exists
+## Boolean variables and expressions {#boolean-variables}
 
-## Boolean Expressions and Relational Operators
+The **Boolean** data type, `bool`, has two values, `True` and `False`. Both begin with a capital letter. If we put quotation marks around `"False"`, we have a string containing five characters.
 
-A **Boolean expression** is expression tested to determine if it is `True` or `False`.
+A **Boolean expression** produces a Boolean value. We can display that value, assign it to a variable, or use it as part of another expression.
 
-- Example: $a > b$
+```python
+time_s = 3
+valid_time = time_s > 0
+print(valid_time)
+```
 
-  - `True` if a is greater than b; `False` otherwise
+Python evaluates `time_s > 0` first. Since 3 is positive, it assigns `True` to `valid_time`. We often call a variable like this a **flag** because it signals whether a particular condition holds.
 
-A **Relational operator** determines whether a specific relationship exists between two values
+::: {.note-box}
+What happens if we now write `time_s = 0`? The value of `valid_time` is still `True`. We stored the result of the earlier comparison. To check a new reading, we have to evaluate the comparison again.
+:::
 
-- Example: greater than (`>`)
+## Comparing values {#boolean-expressions-and-relational-operators}
 
-The `>=` and `<=` operators test more than one relationship
+A **relational operator** tests whether a particular relationship holds between two values. We'll start with the six comparisons you're likely to use most often.
 
-- It is enough for one of the relationships to exist for the expression to be true
+::: {.reference-box}
+| Expression | Question | Result when `x = 4` and `y = 4` |
+|---|---|---|
+| `x > y` | Is `x` greater than `y`? | `False` |
+| `x < y` | Is `x` less than `y`? | `False` |
+| `x >= y` | Is `x` at least as large as `y`? | `True` |
+| `x <= y` | Is `x` at most as large as `y`? | `True` |
+| `x == y` | Are the values equal? | `True` |
+| `x != y` | Are the values different? | `False` |
+:::
 
-The `==` operator determines whether the two operands are equal to one another
+The equal values in the last column are deliberate. If we test a speed of 5, both `speed > 4` and `speed >= 4` give us `True`. Testing a speed of 4 reveals which expression implements *at least 4*.
 
-- Make sure not confuse it with the assignment operator (`=`)
+### Assignment and comparison
 
-The `!=` operator determines whether the two operands are not equal
-
-### Boolean expressions using relational operators
-
-| **Expression** | **Meaning**                      |
-|----------------|----------------------------------|
-| x \> y         | Is x greater than y?             |
-| x \< y         | Is x less than y?                |
-| x \>= y        | Is x greater than or equal to y? |
-| x \<= y        | Is x less than or equal to y?    |
-| x == y         | Is x equal to y?                 |
-| x != y         | Is x not equal to y?             |
-
-### Examples
+In the following example, the first two statements assign values. The expression inside `print()` asks a question about those values.
 
 ```{python}
 x = 10
@@ -54,12 +56,28 @@ y = 5
 print(x > y)
 ```
 
+The result is `True` because 10 is greater than 5. Neither value changes when we compare them.
+
+We can also ask whether two values differ.
+
 ```{python}
 a = 3
 b = 5
 
 print(a != b)
 ```
+
+Read `a != b` as “Is `a` different from `b`?” Since 3 and 5 are different, the answer is `True`.
+
+::: {.core-box}
+Use `=` to **assign** a value and `==` to **compare** two values for equality.
+
+In `at_limit = speed == 4`, the right side asks whether the speed equals 4. The assignment stores the answer in `at_limit`.
+:::
+
+### Chaining comparisons
+
+Python lets us write a pair of comparisons in much the same way we would write a mathematical inequality.
 
 ```{python}
 a = 5
@@ -69,10 +87,18 @@ c = 15
 print(a < b < c)
 ```
 
-::: practice-box
-What is the output of the following code?
+For `a < b < c` to be true, both `a < b` and `b < c` must be true. Here 10 is strictly between 5 and 15. What would happen if `b` were 15? The first comparison would still succeed, but `15 < 15` is false.
 
-```         
+### Comparing numbers and text
+
+Remember from Lecture 2 that `input()` returns a string. Suppose we enter the characters `10` at the keyboard and compare the response with the integer `10`.
+
+::: {.practice-box}
+**1. Predict the result**
+
+What does the following code display? Identify the type of each value before deciding whether the two values are equal.
+
+```python
 x = "10"
 y = 10
 
@@ -80,20 +106,19 @@ print(x == y)
 ```
 
 <details>
+<summary>Show solution</summary>
 
-<summary>Click to show answer</summary>
-
-``` text
-False
-```
+The output is `False`. The name `x` refers to a string and `y` refers to an integer. Python doesn't automatically convert the text `"10"` to a number when it performs this comparison.
 
 </details>
 :::
 
-::: practice-box
-What is the output of the following code?
+::: {.practice-box}
+**2. Which value did we convert?**
 
-```         
+Does the call to `int()` change the output? Explain what Python compares after the function returns.
+
+```python
 x = "10"
 y = 10
 
@@ -101,21 +126,28 @@ print(x == int(y))
 ```
 
 <details>
+<summary>Show solution</summary>
 
-<summary>Click to show answer</summary>
+The output is still `False`. The value of `y` is already the integer `10`, so `int(y)` gives us `10`. We are still comparing `"10"` with `10`.
 
-``` text
-True
+To compare the values numerically, convert the text.
+
+```python
+print(int(x) == y)
 ```
+
+This displays `True`. The call to `int(x)` supplies an integer for the comparison. The name `x` still refers to the original string.
 
 </details>
 :::
 
-## Comparing Strings
+## Comparing strings
 
-Strings can be compared using all of the operators seen in the table above. Note that string comparisons are **case sensitive**. Strings are compared character by character based on the ASCII values for each character.
+How should Python decide whether `"Mary"` comes before or after `"Mark"`? It compares corresponding characters from left to right. The first pair that differs determines the order. This is called **lexicographic order**.
 
-The `ord()` function can be used to see the ASCII value for each character in a string.
+Python uses the numeric Unicode code point of each character. The built-in function `ord()` gives us that number for a single character. For the letters in this example, the numbers agree with the ASCII codes we discussed in Lecture 1.
+
+The next example uses a loop, which we'll study in Lecture 9. For now, read `zip(s1, s2)` as pairing the first characters, then the second characters, and so on. Each line of output shows the two codes for one pair.
 
 ```{python}
 s1 = "Mary"
@@ -125,9 +157,18 @@ for i,j in zip(s1,s2):
     print(ord(i),ord(j))
 ```
 
-We can see that the values above differ only on the last character, and that `y` has a greater ASCII value than `k` . Python will then determine `s1` to be larger than `s2`.
+| Position | `"Mary"` | `"Mark"` | What have we learned? |
+|---|---|---|---|
+| First | `M` (77) | `M` (77) | Keep comparing. |
+| Second | `a` (97) | `a` (97) | Keep comparing. |
+| Third | `r` (114) | `r` (114) | Keep comparing. |
+| Fourth | `y` (121) | `k` (107) | `"Mary"` comes after `"Mark"`. |
 
-If shorter word is substring of longer word, longer word is greater than shorter word.
+The loop prints every pair. A string comparison can stop as soon as it encounters a difference.
+
+### When one string ends first
+
+What if all the characters we can pair are identical? If one string is a **prefix** of the other, the shorter string comes first.
 
 ```{python}
 s1 = "Mat"
@@ -136,29 +177,66 @@ s2 = "Matt"
 print(s2 > s1)
 ```
 
-::: practice-box
-Define the names `Mary` and `Mark` as strings and test the relational operators `==`, `!=`, `<`, `>` on them.
+The result is `True`. The first three characters match, and `"Matt"` has one more character. Being shorter by itself doesn't determine the order. For example, `"at" > "Matt"` is true because the lowercase `a` has a higher code point than the uppercase `M`.
+
+::: {.note-box}
+String comparisons are case sensitive. They also treat digits as characters. The expression `"10" < "2"` is `True` because Python compares `"1"` with `"2"` first. If these strings represent measurements, convert them to numbers before asking which measurement is larger.
 :::
 
-## Logical Operators
+::: {.practice-box}
+**3. Compare two names**
 
-Logical operators are constructs that can be used to create complex Boolean expressions. While there are many logical operators, we will only talk about the three most fundamental ones.
+Assign `"Mary"` to `s1` and `"Mark"` to `s2`. Predict the results of `==`, `!=`, `<`, and `>` with `s1` on the left. Then write the four comparisons to check your answers.
 
-- The `and` operator and `or` operator are binary operators which connect two Boolean expressions into a compound Boolean expression
-- The `not` operator is a unary operator which operates on only a single Boolean expression.
+<details>
+<summary>Show solution</summary>
 
-### The **`and`** Operator
+```python
+s1 = "Mary"
+s2 = "Mark"
 
-Creates a compound Boolean expression that is `True` only when both sub-expressions are `True`
+print(s1 == s2)
+print(s1 != s2)
+print(s1 < s2)
+print(s1 > s2)
+```
 
-#### Truth table for the `and` operator
+```text
+False
+True
+False
+True
+```
 
-| **Expression**  | **Value of the Expression** |
-|-----------------|-----------------------------|
-| False and False | False                       |
-| False and True  | False                       |
-| True and False  | False                       |
-| True and True   | True                        |
+The names differ, so the equality test fails and the inequality test succeeds. For the ordering tests, the first difference is at index 3. Since `ord("y") > ord("k")`, we have `s1 > s2`.
+
+</details>
+:::
+
+## Combining conditions {#logical-operators}
+
+Suppose a trial has a positive elapsed time and a speed below our target. We can calculate the speed, but the trial doesn't meet the target. How do we express a requirement that both conditions hold?
+
+The logical operators `and` and `or` combine two expressions. The operator `not` acts on one expression. We'll work with Boolean inputs throughout this section.
+
+::: {.core-box}
+A **truth table** lists the result for every combination of Boolean inputs. Read across one row at a time.
+
+| `x` | `y` | `x and y` | `x or y` | `not x` |
+|---|---|---|---|---|
+| `False` | `False` | `False` | `False` | `True` |
+| `False` | `True` | `False` | `True` | `True` |
+| `True` | `False` | `False` | `True` | `False` |
+| `True` | `True` | `True` | `True` | `False` |
+
+- `and` requires **both** conditions to hold.
+- `or` requires **at least one** condition to hold. Both can hold.
+- `not` reverses the truth value of the expression it acts on.
+:::
+
+### Requiring both conditions with `and`
+
+Before reading the output, locate each pair of inputs in the truth table. The calls to `print()` with no arguments simply leave blank lines between results.
 
 ```{python}
 x = True
@@ -171,18 +249,11 @@ print()
 print(x and x)
 ```
 
-### The **`or`** Operator
+Only the last expression, `x and x`, has two true operands. A single false operand is enough to make the entire conjunction false.
 
-Creates a compound Boolean expression that is `True` when either of the sub-expressions is `True`
+### Allowing either condition with `or`
 
-#### Truth table for the `or` operator
-
-| **Expression** | **Value of the Expression** |
-|----------------|-----------------------------|
-| False or False | False                       |
-| False or True  | True                        |
-| True or False  | True                        |
-| True or True   | True                        |
+Now keep the inputs in the same order and change the operator.
 
 ```{python}
 x = True
@@ -195,14 +266,13 @@ print()
 print(x or x)
 ```
 
-### Short-Circuit Evaluation
+The first and last expressions are true. The last one illustrates why we call this an *inclusive* or. If a lab flags a trial because the timer failed **or** the distance is missing, a trial with both problems should certainly be flagged.
 
-A short circuit evaluation is an optimization done to decide the value of a compound Boolean expression after evaluating only one sub-expression.
+### Short-circuit evaluation
 
-- Performed by the `or` and `and` operators
+Do we always have to check every condition? Imagine that a trial requires three independent checks to pass. Once we find a failed check, we know the trial fails the combined test.
 
-  - For `or` operator: If the left operand is `True`, then the compound expression is `True`. Otherwise, evaluate right operand
-  - For `and` operator: If the left operand is `False`, then the compound expression is `False`. Otherwise, evaluate right operand
+Python evaluates `and` and `or` from left to right and stops as soon as the result is determined. This is called **short-circuit evaluation**.
 
 ```{python}
 x = True
@@ -214,18 +284,42 @@ print()
 print(x or y or z)
 ```
 
-### The `not` Operator
+| Expression | What Python evaluates | What it skips |
+|---|---|---|
+| `x and y and z` | `x` is true, then `y` is false. | `z` |
+| `x or y or z` | `x` is true. | `y` and `z` |
 
-Takes one Boolean expression as operand and reverses its logical value
+In the first expression, no value of `z` could make all three inputs true. In the second, we already have the one true input we need.
 
-- Sometimes it may be necessary to place parentheses around an expression to clarify to what you are applying the `not` operator
+::: {.example-box}
+**Can we calculate the cart's speed?**
 
-#### Truth table for the `not` operator
+Return to our opening question. Assume the distance traveled is nonnegative and we have numeric readings. We want a positive elapsed time and an average speed of at least 4 m/s.
 
-| **Expression** | **Value of the Expression** |
-|----------------|-----------------------------|
-| True           | False                       |
-| False          | True                        |
+```python
+distance_m = 12
+time_s = 3
+qualifies = (time_s > 0) and (distance_m / time_s >= 4)
+print(qualifies)
+```
+
+Keep the distance fixed at 12 meters and trace the expression for four different times.
+
+| Time (s) | `time_s > 0` | Speed comparison | `qualifies` |
+|---:|---|---|---|
+| 2 | `True` | `6.0 >= 4` | `True` |
+| 3 | `True` | `4.0 >= 4` | `True` |
+| 4 | `True` | `3.0 >= 4` | `False` |
+| 0 | `False` | Skipped | `False` |
+
+For a time of zero, the first comparison fails. Python skips the division entirely. Reversing the two conditions would make Python attempt the division first and raise a `ZeroDivisionError`.
+
+The last two trials both give us `False` for different reasons. If we need to distinguish a slow trial from an invalid reading, we should keep the time check as a separate flag.
+:::
+
+### Negating a condition with `not`
+
+Consider the difference between saying “the two conditions aren't both true” and saying “the first condition is false and the second is true.” Which part of the expression are we negating?
 
 ```{python}
 x = True
@@ -238,17 +332,31 @@ print()
 print(not x and y)
 ```
 
-Note the operator precedence on the last expression, `not` acts first and so converts `x` to `False` immediately, then `x and y` is evaluated.
+Here `x` is `True` and `y` is `False`. Let's work through all three expressions.
 
-### Checking Numeric Ranges With Logical Operators
+| Expression | Evaluation | Result |
+|---|---|---|
+| `x and y` | `True and False` | `False` |
+| `not (x and y)` | `not (True and False)` | `True` |
+| `not x and y` | `(not True) and False` | `False` |
 
-To determine whether a numeric value is within a specific range of values, use `and`
+In the last row, `not x` is already false, so Python can skip evaluating `y`. The expression leaves the stored value of `x` unchanged.
 
-- Example: `x >= 10 and x <= 20`
+::: {.reference-box}
+For the operations in this lecture, work from the highest precedence to the lowest.
 
-To determine whether a numeric value is outside of a specific range of values, use `or`
+1. Arithmetic operations such as `/` and `+`, following their usual precedence.
+2. Comparisons and membership tests such as `>=`, `==`, and `in`.
+3. `not`
+4. `and`
+5. `or`
 
-- Example: `x < 10 or x > 20`
+Parentheses make the intended grouping explicit. For example, `not (x and y)` applies `not` to the entire comparison of the two flags.
+:::
+
+## Checking a numeric range {#checking-numeric-ranges-with-logical-operators}
+
+Suppose a reading is acceptable from 10 through 20, including both endpoints. A reading has to pass **both** bounds to fall inside the interval. It can fall outside by violating **either** bound.
 
 ```{python}
 x = 25
@@ -258,13 +366,22 @@ print()
 print(x < 10 or x > 20)
 ```
 
-## The `in` Keyword (Membership Test)
+The value 25 passes the lower bound and fails the upper bound. The first expression therefore gives us `False` and the second gives us `True`.
 
-The `in` keyword checks whether a value exists inside a collection, such as a list.
+| Question | Python expression |
+|---|---|
+| Is the reading inside, including both endpoints? | `10 <= x <= 20` |
+| Is it strictly between the endpoints? | `10 < x < 20` |
+| Is it outside the inclusive interval? | `x < 10 or x > 20` |
+| Is it exactly at either endpoint? | `x == 10 or x == 20` |
 
-- Returns `True` or `False`
-- Commonly used with lists (also works with strings and other iterable sequences).
-- Does not change the original data
+Check the first and third expressions with `x = 10`. The reading is inside the interval, so the outside test must be false. This is a useful way to catch a misplaced equals sign.
+
+Why wouldn't `x >= 10 or x <= 20` work for the inside test? Try 5 and 25. Each passes one of the two comparisons. In fact, every real number passes at least one of them.
+
+## Testing membership {#the-in-keyword-membership-test}
+
+Suppose we have a list of the trials we selected for review. We want to know whether a particular trial appears in that list.
 
 ```{python}
 numbers = [3, 8, 12, 20]
@@ -274,4 +391,15 @@ print()
 print(5 in numbers) # False
 ```
 
-##
+The operator `in` checks membership without changing the collection. Trial 12 appears in the list and trial 5 does not. We can ask the opposite question directly with `5 not in numbers`.
+
+A membership test and a range test can look similar in English. Compare these two questions for trial 10.
+
+| Question | Expression | Result |
+|---|---|---|
+| Is the trial number between 3 and 20? | `3 <= 10 <= 20` | `True` |
+| Was the trial selected for review? | `10 in numbers` | `False` |
+
+For a list or tuple, `in` looks for a matching element. For a string, it looks for a consecutive sequence of characters. For example, `"Cart" in "Cart-03"` is true, while `"Cart" in ["Cart-03", "Cart-04"]` is false. Neither list element equals the complete string `"Cart"`.
+
+We have now seen how to ask whether a measurement is valid, a trial meets a target, or a record belongs to a particular group. In the next lecture, we will use those answers to decide which instructions Python should execute.
