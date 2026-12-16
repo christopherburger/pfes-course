@@ -13,78 +13,111 @@
   {
     "objectID": "Managing Python Installations.html",
     "href": "Managing Python Installations.html",
-    "title": "Managing a Python Installation",
+    "title": "Getting Started with Python",
     "section": "",
-    "text": "One of the great benefits of Python is its extensive network of packages. But with so many different packages comes interdependency and the difficulty of ensuring there are no conflicts with all the different possible configurations between package and Python versions.",
+    "text": "You can start this course without installing Python. If you have a Google account that can use Colab, start with Google Colab. You can write and save programs in your browser. If you just want to try a few lines right now, open the online editor.\nIf you already have a working Python setup, keep using it. Try the first program and make sure you can find your saved work.",
     "crumbs": [
       "Course Info",
-      "Managing a Python Installation"
+      "Getting Started with Python"
     ]
   },
   {
-    "objectID": "Managing Python Installations.html#overview",
-    "href": "Managing Python Installations.html#overview",
-    "title": "Managing a Python Installation",
-    "section": "",
-    "text": "One of the great benefits of Python is its extensive network of packages. But with so many different packages comes interdependency and the difficulty of ensuring there are no conflicts with all the different possible configurations between package and Python versions.",
+    "objectID": "Managing Python Installations.html#choose",
+    "href": "Managing Python Installations.html#choose",
+    "title": "Getting Started with Python",
+    "section": "Choose one way to work",
+    "text": "Choose one way to work\n\n\n\nIf this describes you…\nStart here\n\n\n\n\nI want to keep my work online, use a Chromebook, or switch between computers.\nGoogle Colab\n\n\nI want to try a short example without signing in.\nProgramiz online editor\n\n\nI want to work offline or create Python scripts directly on my own Windows computer or Mac.\nThonny\n\n\nI’m using a campus computer that already has a Python editor.\nOpen that editor and try the first program. Save a copy somewhere you can access later.\n\n\n\nYou only need one of these options to begin. An editor is where you type your program. An IDE (integrated development environment) gives you an editor and tools for running your program in the same application.\nIf an assignment specifies a particular environment or file type, follow those instructions. For a .py assignment, Thonny lets you save the required file directly. You can also download a Python file from Colab.",
     "crumbs": [
       "Course Info",
-      "Managing a Python Installation"
+      "Getting Started with Python"
     ]
   },
   {
-    "objectID": "Managing Python Installations.html#the-golden-rule-of-python-environments",
-    "href": "Managing Python Installations.html#the-golden-rule-of-python-environments",
-    "title": "Managing a Python Installation",
-    "section": "The Golden Rule of Python Environments",
-    "text": "The Golden Rule of Python Environments\nWhen you want to install a package for Python (like pandas), many guides often tell you to open the terminal and type pip install pandas. Do not do this.\nOperating systems like MacOS and Linux rely on a hidden, system-level Python installation to run core operating system background tasks. If you use global pip to install or upgrade packages, you risk overwriting the dependencies your operating system relies on. This leads to a broken OS, or at best, conflicting dependencies between your own projects (often called “Dependency Hell”).\nPreventing Dependecy Hell: Every project must live in its own isolated “Virtual Environment.”\nThis is one of the downsides to Python, in order to prevent dependency conflicts you need to manage what amounts to different Python installations. Fortunately, there are solutions that make this less tedious and prone to complication.",
+    "objectID": "Managing Python Installations.html#first-program",
+    "href": "Managing Python Installations.html#first-program",
+    "title": "Getting Started with Python",
+    "section": "Your first program",
+    "text": "Your first program\nUse this same test whichever option you choose. The instructions below show where to put it.\nprint(\"Hello world\")\nprint(12 / 3)\nWhen you run it, look for these two lines of output.\nHello world\n4.0\nNow change 12 to 18 in the program and run it again. If the second line changes to 6.0, you’ve found the editor, run the code, and confirmed that you’re seeing the result of your latest change.\n\nCopy only the Python instructions from the first block. The second block shows what the computer should display. If a lecture shows a prompt such as &gt;&gt;&gt;, leave that out of your program too.",
     "crumbs": [
       "Course Info",
-      "Managing a Python Installation"
+      "Getting Started with Python"
     ]
   },
   {
-    "objectID": "Managing Python Installations.html#uv",
-    "href": "Managing Python Installations.html#uv",
-    "title": "Managing a Python Installation",
-    "section": "uv",
-    "text": "uv\nHistorically, managing Python safely required juggling several different tools (pyenv for Python versions, venv for environments, pip for packages, and pipx for global apps).\nThere are multiple solutions to managing different Python installations (Conda/Miniconda are very popular), a recent one is uv. This replaces all of the traditional tools with a single tool. It operates entirely in user-space, meaning it requires no administrator privileges and generally can be installed without friction on computers that you do not have full control over.\n\n1. Installing uv\nOpen your terminal and run the official standalone installer:\n# On macOS/Linux\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n\n# On Windows\npowershell -c \"irm https://astral.sh/uv/install.ps1 | more\"\n\n\n2. Installing Python Versions\nYou do not need to download Python from the official website. uv will download and isolate whatever version of Python you need for a project.\nFor example, if you need a Python version of 3.12 as a requirement:\n# Install the latest version of Python 3.12\nuv python install 3.12\n\n\n3. Creating a Project\nWhen creating a new project, uv makes environment isolation automatic.\n# Create a new project directory\nmkdir data_analysis_project\ncd data_analysis_project\n\n# Initialize the project structure\nuv init\n\n# Add a package (this automatically creates the virtual environment!)\nuv add pandas matplotlib\nNotice that we never had to manually “activate” an environment. By using uv add, the tool automatically handles the creation and linkage of the isolated environment.\n\n\n4. Running Your Code\nTo run a script using the isolated environment, simply prefix your command with uv run.\n# Runs script.py using the isolated pandas/matplotlib installation\nuv run script.py",
+    "objectID": "Managing Python Installations.html#colab",
+    "href": "Managing Python Installations.html#colab",
+    "title": "Getting Started with Python",
+    "section": "Option 1 — Google Colab",
+    "text": "Option 1 — Google Colab\nColab runs Python on a computer provided by Google. You interact with it through a browser. You’ll need an internet connection and a Google account with access to Colab. If your school account blocks access, you can use Programiz for the first example or Thonny on a computer where you can install software.\n\nCreate and run a notebook\n\nOpen Google Colab and sign in if prompted.\nChoose New notebook. If you’re already looking at a notebook, open the File menu to find the option for creating a new one.\nClick the notebook name near the top and give it a name you’ll recognize, such as Lecture_01_Practice.ipynb.\nFind the code cell, a box with a triangular run button on its left. If you don’t see a blank one, select + Code.\nPaste the first program into that box. Click the triangle or press Shift+Enter. The first run may take a moment while Colab connects.\nLook directly below the cell for the output. Change 12 to 18 and run that cell again.\n\nA notebook is a document that can contain code, explanations, and output. Its filename ends in .ipynb. For the first few programs, keep all the lines of each program together in one code cell. This makes it easier to tell which instructions ran.\n\n\nSave your work and find it again\nOpen File and select Save. If you opened an example that belongs to someone else, choose Save a copy in Drive and work in your own copy. Wait for the save to finish.\nOpen Google Drive in another tab and search for the name you gave the notebook. Reopen it and check that your edited line is there. Doing this once early in the course is worth the minute it takes.\n\nColab keeps your saved notebook and your running Python session in different places. The session is also called the runtime.\n\n\n\n\n\n\n\nWhat did you create?\nWhat happens when you return to a fresh session?\n\n\n\n\nCode saved in the notebook\nYou can open and run it again.\n\n\nVariables and functions created by running code\nRun the cells that create them again.\n\n\nA data file uploaded to the session\nUpload it again if it’s missing.\n\n\nA file your program wrote in the session\nDownload a copy before the session ends if you need to keep it.\n\n\n\nA notebook can still show output from an earlier session. Seeing yesterday’s answer doesn’t mean today’s session has run the code.\n\n\n\nWhy does the order of the cells matter?\nSuppose the first cell contains\ndistance_m = 12\ntime_s = 3\nand the second contains\nprint(distance_m / time_s)\nRun the first cell, then the second. You should see 4.0. Now change time_s to 2 in the first cell and run only the second cell. You may be surprised to see 4.0 again. Editing the first cell changed the text on the page. You still have to run it to change the value Python is using.\nRun both cells in order. You should now see 6.0. If a longer notebook behaves unexpectedly, save your work, restart the session, and run the cells from top to bottom. Look for Run all in the Runtime menu. Upload any required data first.\nYou can stop here for now. Skip the other setup options. Return to libraries, data files, or submitting work when you need them.",
     "crumbs": [
       "Course Info",
-      "Managing a Python Installation"
+      "Getting Started with Python"
     ]
   },
   {
-    "objectID": "Managing Python Installations.html#installing-global-tools",
-    "href": "Managing Python Installations.html#installing-global-tools",
-    "title": "Managing a Python Installation",
-    "section": "Installing Global Tools",
-    "text": "Installing Global Tools\nSometimes you need to install a Python application that you want to use everywhere, not just in one project. A good example is something like Jupyter Lab.\nInstalling an application into a specific project’s virtual environment is tedious, but installing them globally via pip breaks the Golden Rule.\nThe solution is an isolated tool runner.\n# Install Jupyter Lab in its own isolated global environment\nuv tool install jupyterlab\n\n# You can now launch Jupyter from anywhere on your computer\njupyter lab\nIf you are working on a legacy system without uv, the traditional equivalent of this command is pipx install jupyterlab.",
+    "objectID": "Managing Python Installations.html#online",
+    "href": "Managing Python Installations.html#online",
+    "title": "Getting Started with Python",
+    "section": "Option 2 — A quick online editor",
+    "text": "Option 2 — A quick online editor\nThe Programiz Python editor is useful when you want to try a few lines from a lecture without setting up an account or installing software.\n\nOpen the link. Find the editor labeled main.py.\nSelect the sample code in the editor and replace it with the first program.\nSelect Run. Find the Output area and check for Hello world and 4.0.\nChange the calculation and select Run again.\n\nIf a program uses input(), it may be waiting for you to type a response in the output area. Click after the prompt, type your answer, and press Enter.\nBefore leaving the page, copy any code you want to keep into a saved notebook or a Python file. Don’t rely on finding it in the browser tab later.\nFor exercises involving plots, packages, or files from Blackboard, use Colab or Thonny. Online editors differ in the libraries they provide and the files they let you access. You can spend a lot of time troubleshooting a perfectly good program in an editor that doesn’t support the task.",
     "crumbs": [
       "Course Info",
-      "Managing a Python Installation"
+      "Getting Started with Python"
     ]
   },
   {
-    "objectID": "Managing Python Installations.html#working-with-older-codebases",
-    "href": "Managing Python Installations.html#working-with-older-codebases",
-    "title": "Managing a Python Installation",
-    "section": "Working with Older Codebases",
-    "text": "Working with Older Codebases\nWhile uv is the modern standard, you will inevitably encounter older codebases or tutorials that use the standard library tools. Adjusting them to use uv is straightforward.\nIf a repository contains a requirements.txt file, the traditional setup workflow looks like this:\n\nCreate the Environment:\n\npython3 -m venv .venv\n\nActivate the Environment: (You must do this every time you open a new terminal)\n\n# macOS / Linux\nsource .venv/bin/activate\n\n# Windows\n.venv\\Scripts\\activate\n\nInstall the Dependencies:\n\npip install -r requirements.txt\n\nDeactivate:\n\ndeactivate",
+    "objectID": "Managing Python Installations.html#thonny",
+    "href": "Managing Python Installations.html#thonny",
+    "title": "Getting Started with Python",
+    "section": "Option 3 — Thonny on your computer",
+    "text": "Option 3 — Thonny on your computer\nThonny is a Python IDE designed for beginners. The standard Windows and macOS installers include Python, so you can get started with one installation. Once the software and any needed libraries are installed, you can work offline with local files.\n\nInstall once\n\nOn your own computer, open thonny.org.\nChoose the installer for your operating system. Use the installer that includes Python.\nOpen the downloaded installer and follow its instructions. The usual defaults are fine for this course.\nStart Thonny from the Windows Start menu or the Mac Applications folder.\n\n\n\nWhich Windows or Mac download do I choose?\n\nOn Windows, open Settings → System → About and look for System type. For an x64-based processor, choose the Intel/AMD x64 installer. For an ARM-based processor, choose the Arm installer.\nOn a Mac, open the Apple menu and select About This Mac. If the chip name begins with Apple M, choose Apple Silicon. If the processor is Intel, choose the Intel installer.\nIf you’re using a managed computer and installation is blocked, use an available campus editor or the browser options above. You can leave the computer’s settings alone.\n\n\n\nWrite, save, and run a script\nThonny normally opens with two areas. The editor at the top is where you write the program. The Shell below it is where you see results and answer input prompts.\n\nCreate a folder called PythonCourse inside your Documents folder. Inside it, create a folder called Practice.\nIn Thonny, choose File → New. Enter the first program in the upper editor.\nChoose File → Save As. Open the Practice folder and save the file as first_program.py. If asked where to save, choose your computer.\nSelect Run → Run current script or click the green run button. Look in the Shell for the two lines of output.\nEdit the calculation, save, and run again. Check that you see 6.0.\n\nA file ending in .py is a Python script. To continue another day, start Thonny, choose File → Open, and select the saved script. You can practice this now by closing the editor tab after saving and reopening the file.\n\nIf you see &gt;&gt;&gt; next to the cursor, you’re typing in the Shell. That’s useful for a quick calculation. For a program you want to save, click in the upper editor. The Shell’s prompts, output, and error messages don’t belong in your script.",
     "crumbs": [
       "Course Info",
-      "Managing a Python Installation"
+      "Getting Started with Python"
     ]
   },
   {
-    "objectID": "Managing Python Installations.html#recap",
-    "href": "Managing Python Installations.html#recap",
-    "title": "Managing a Python Installation",
-    "section": "Recap",
-    "text": "Recap\nNeed a library for a script? (e.g., numpy, pandas) -&gt; Use uv add or a local venv.\nNeed a standalone app? (e.g., jupyter) -&gt; Use uv tool install or pipx.\nNever use: pip install [package] outside of an active virtual environment.",
+    "objectID": "Managing Python Installations.html#packages",
+    "href": "Managing Python Installations.html#packages",
+    "title": "Getting Started with Python",
+    "section": "When a lecture imports a library",
+    "text": "When a lecture imports a library\nYou can complete the first three lectures using the tools built into Python. When you reach Lecture 4, you’ll see instructions such as import numpy as np. A package or library gives us additional tools. Installing a package makes it available to a Python environment. Importing it lets a particular program use it.\n\n\n\n\n\n\n\n\nFirst used in\nPackage name to look for\nLine in the program\n\n\n\n\nLecture 4, vectors and arrays\nnumpy\nimport numpy as np\n\n\nLecture 6, plotting\nmatplotlib\nimport matplotlib.pyplot as plt\n\n\nLecture 15, tables of data\npandas\nimport pandas as pd\n\n\n\nStart by trying the import from the lecture. If it runs without an error, you’re ready. An import by itself usually displays nothing. Here’s a check that also produces visible output.\nimport numpy as np\n\nscores = np.array([85, 90, 78])\nprint(scores + 2)\nYou should see the following output.\n[87 92 80]\n\nIf the import fails\nIn Colab, try the import in a new code cell. The standard Python session usually includes all three course packages. If you see ModuleNotFoundError, check the spelling first. If the package really is missing, you can install it in the current notebook session. For example, run this in its own Colab cell for NumPy.\n%pip install numpy\nAfter it finishes, run the import again. Follow any prompt to restart the session and rerun earlier cells. Keep the %pip command out of a .py script.\nIn Thonny, choose Tools → Manage packages. Search for the package name in the middle column of the table, select the matching package, and choose Install. Wait for it to finish, restart Thonny, and try the program again. You need an internet connection to download the package.\nIn a quick online editor, switch to Colab if the library is unavailable.\n\n\nWhy can the same program work in one editor and fail in another?\n\nAn environment is the particular Python installation and collection of packages your program uses. Thonny and Colab can run the same code in separate environments. Installing NumPy in Thonny on your laptop doesn’t change what a different computer can import.\nIf you already use another IDE, check which Python interpreter it has selected. Use that environment’s package manager. For larger projects, tools such as uv can keep separate sets of packages for different projects. You can leave that topic for later if your course examples run.\n\n\n\nIf a plot doesn’t appear\nIn Lecture 6, try this small example. You should see a line joining three points. Colab usually displays the graph below the cell. On your computer, look for a separate plot window, which may be behind the editor.\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [1, 4, 9], marker=\"o\")\nplt.show()\nIn a script, keep plt.show() after the drawing commands. Close the graph window when you’re ready to return to the editor.",
     "crumbs": [
       "Course Info",
-      "Managing a Python Installation"
+      "Getting Started with Python"
+    ]
+  },
+  {
+    "objectID": "Managing Python Installations.html#data-files",
+    "href": "Managing Python Installations.html#data-files",
+    "title": "Getting Started with Python",
+    "section": "Using files from Blackboard",
+    "text": "Using files from Blackboard\nA file downloaded from Blackboard usually lands in your computer’s Downloads folder. Python needs to know where to find it. The important question is which computer is running Python?\n\nIn Colab\nThe Python session runs on a different computer. Downloading a file to your laptop doesn’t put it in the Colab session.\n\nDownload the required file from Blackboard. For Lecture 15, look for superstore.csv.\nIn Colab, click the folder icon on the left to open Files.\nUse the upload button in that panel and choose the file you downloaded. Wait for its name to appear.\nCheck the spelling of the filename, including its extension. For example, superstore (1).csv and superstore.csv are different names.\n\n\n\nI can’t find the upload button.\n\nRun the following in a separate Colab cell and choose the file when prompted.\nfrom google.colab import files\nuploaded = files.upload()\nThis is a Colab helper. Keep it separate from the Python program you plan to submit.\n\nIf your program creates a file you want to keep, find it in Files, open the menu beside its name, and select Download. Do this before you leave the session. Saving the notebook does not save a separate copy of those files.\n\n\nIn Thonny\nFor each lab, make a folder inside PythonCourse. Save your script there and move the downloaded data file into the same folder. Open the script in Thonny and run it. If Python still can’t find the data, use the check below to see which folder it’s actually using.\n\n\nCheck where Python is looking\nThis short program works in either environment. Change the filename if you’re using a different dataset.\nfrom pathlib import Path\n\nprint(Path.cwd())\nprint(Path(\"superstore.csv\").is_file())\nThe first line gives the folder Python is using. The second should say True. If it says False, check whether the file is in that folder and whether its name matches. If the data came in a ZIP archive, extract the files first.\nOnce you see True, you can try the start of Lecture 15.\nimport pandas as pd\n\ndf = pd.read_csv(\"superstore.csv\")\nprint(df.shape)\nThe copy of the dataset used in these notes gives (10800, 21) before any cleaning. If you see two numbers in parentheses, you’ve successfully opened a table. A different version of the data may have different dimensions.",
+    "crumbs": [
+      "Course Info",
+      "Getting Started with Python"
+    ]
+  },
+  {
+    "objectID": "Managing Python Installations.html#submit",
+    "href": "Managing Python Installations.html#submit",
+    "title": "Getting Started with Python",
+    "section": "Saving and turning in work",
+    "text": "Saving and turning in work\nFirst check what the assignment asks you to turn in. A Python script, a notebook, and a screenshot contain different information.\n\n\n\n\n\n\n\nRequested file\nHow to get it\n\n\n\n\nPython script, .py\nSave the script in Thonny, or in Colab choose File → Download → Download .py.\n\n\nNotebook, .ipynb\nIn Colab choose File → Download → Download .ipynb.\n\n\nData or output file, such as .txt or .csv\nLocate the file your program wrote. In Colab, download it separately from Files.\n\n\n\n\nChanging the letters at the end of a filename doesn’t convert the file. Renaming lab.ipynb to lab.py leaves the notebook’s internal formatting in place. Use the download option for the requested format.\n\n\nIf you wrote a script in Colab\nDownloading a notebook as a Python script can include code from multiple cells. An old experiment or a second copy of the same program can end up in the submission.\n\nCreate a fresh notebook for the final version. Put the program in one code cell, including the imports and starting values it needs.\nLeave out notebook-only commands such as %pip and the Colab file picker. If the program needs a data file, upload it using the Files panel.\nRun the program from the beginning. Check that it works without variables from another notebook or earlier attempt.\nDownload the .py version. Open the downloaded file in a text editor or Python IDE and make sure it contains the intended program. If you have a local Python editor, run the downloaded script there too.\n\n\n\nBefore you submit\n\nI used the filename and file type requested in the assignment.\nI saved the latest changes and ran the program from the beginning.\nI can find the file on my computer and open it again.\nI selected the correct file for upload and checked the submission confirmation.",
+    "crumbs": [
+      "Course Info",
+      "Getting Started with Python"
+    ]
+  },
+  {
+    "objectID": "Managing Python Installations.html#help",
+    "href": "Managing Python Installations.html#help",
+    "title": "Getting Started with Python",
+    "section": "When something goes wrong",
+    "text": "When something goes wrong\n\n\n\nWhat you see\nWhat to try first\n\n\n\n\nNothing happens after input().\nClick the input area, type a response, and press Enter.\n\n\nA cell or program keeps running.\nUse the stop button. Look for a waiting input prompt or a loop that never ends.\n\n\nYesterday’s output still appears.\nSave and rerun the edited script or rerun the notebook cells in order.\n\n\nNameError\nCheck the spelling and capitalization. In a notebook, run the cell that defines the name first.\n\n\nModuleNotFoundError\nCheck the package name and environment.\n\n\nFileNotFoundError\nCheck the working folder and actual filename.\n\n\nSyntaxError or IndentationError\nCheck quotes, parentheses, and indentation. Make sure you didn’t copy prompts or output into the editor.\n\n\nA file opens in a text editor instead of running.\nOpen your Python editor first, then use File → Open and run the script there.\n\n\n\nIf you’re still stuck, include the editor you’re using, what you tried, what you expected, and the complete error message when asking for help. A screenshot showing the code and the error together can help us identify the problem quickly. Leave account details and unrelated personal information out of the screenshot.\n\nHelp from the tools themselves\n\nColab notebook controls and code cells\nColab file uploads and downloads\nColab questions about saving and sessions\nThonny package installation",
+    "crumbs": [
+      "Course Info",
+      "Getting Started with Python"
     ]
   },
   {
