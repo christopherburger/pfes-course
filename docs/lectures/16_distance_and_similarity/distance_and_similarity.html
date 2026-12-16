@@ -335,32 +335,13 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section"></a></li>
-  <li><a href="#vector-spaces-and-distance" id="toc-vector-spaces-and-distance" class="nav-link" data-scroll-target="#vector-spaces-and-distance">Vector Spaces and Distance</a>
   <ul class="collapse">
-  <li><a href="#distance-and-the-feature-space" id="toc-distance-and-the-feature-space" class="nav-link" data-scroll-target="#distance-and-the-feature-space">Distance and the Feature Space</a></li>
-  <li><a href="#how-close-are-two-data-points" id="toc-how-close-are-two-data-points" class="nav-link" data-scroll-target="#how-close-are-two-data-points">How Close Are Two Data Points?</a>
-  <ul class="collapse">
-  <li><a href="#distance-measures" id="toc-distance-measures" class="nav-link" data-scroll-target="#distance-measures">Distance Measures</a></li>
-  <li><a href="#euclidean-distance-straight-line-distance" id="toc-euclidean-distance-straight-line-distance" class="nav-link" data-scroll-target="#euclidean-distance-straight-line-distance">Euclidean Distance (Straight-line Distance)</a></li>
-  <li><a href="#manhattan-distance-city-block-distance" id="toc-manhattan-distance-city-block-distance" class="nav-link" data-scroll-target="#manhattan-distance-city-block-distance">Manhattan Distance (City Block Distance)</a></li>
-  <li><a href="#finding-the-closest-match" id="toc-finding-the-closest-match" class="nav-link" data-scroll-target="#finding-the-closest-match">Finding the Closest Match</a></li>
-  <li><a href="#not-every-feature-needs-to-count-equally" id="toc-not-every-feature-needs-to-count-equally" class="nav-link" data-scroll-target="#not-every-feature-needs-to-count-equally">Not Every Feature Needs to Count Equally</a></li>
-  <li><a href="#distance-is-everywhere." id="toc-distance-is-everywhere." class="nav-link" data-scroll-target="#distance-is-everywhere.">Distance is everywhere.</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#similarity-measures" id="toc-similarity-measures" class="nav-link" data-scroll-target="#similarity-measures">Similarity Measures</a>
-  <ul class="collapse">
-  <li><a href="#everything-can-become-a-vector" id="toc-everything-can-become-a-vector" class="nav-link" data-scroll-target="#everything-can-become-a-vector">Everything Can Become a Vector</a></li>
-  <li><a href="#images-as-vectors" id="toc-images-as-vectors" class="nav-link" data-scroll-target="#images-as-vectors">Images as Vectors</a></li>
-  <li><a href="#direction-and-magnitude" id="toc-direction-and-magnitude" class="nav-link" data-scroll-target="#direction-and-magnitude">Direction and Magnitude</a>
-  <ul class="collapse">
-  <li><a href="#the-dot-product" id="toc-the-dot-product" class="nav-link" data-scroll-target="#the-dot-product">The Dot Product</a></li>
-  <li><a href="#cosine-similarity" id="toc-cosine-similarity" class="nav-link" data-scroll-target="#cosine-similarity">Cosine Similarity</a></li>
-  </ul></li>
-  <li><a href="#comparing-measures" id="toc-comparing-measures" class="nav-link" data-scroll-target="#comparing-measures">Comparing Measures</a></li>
-  </ul></li>
+  <li><a href="#vector-spaces-and-distance" id="toc-vector-spaces-and-distance" class="nav-link active" data-scroll-target="#vector-spaces-and-distance">Representing an observation as a vector</a></li>
+  <li><a href="#how-close-are-two-data-points" id="toc-how-close-are-two-data-points" class="nav-link" data-scroll-target="#how-close-are-two-data-points">Measuring the distance between two points</a></li>
+  <li><a href="#finding-the-closest-match" id="toc-finding-the-closest-match" class="nav-link" data-scroll-target="#finding-the-closest-match">Finding the closest match</a></li>
+  <li><a href="#images-as-vectors" id="toc-images-as-vectors" class="nav-link" data-scroll-target="#images-as-vectors">Images as vectors</a></li>
+  <li><a href="#direction-and-magnitude" id="toc-direction-and-magnitude" class="nav-link" data-scroll-target="#direction-and-magnitude">Direction and magnitude</a></li>
+  <li><a href="#comparing-measures" id="toc-comparing-measures" class="nav-link" data-scroll-target="#comparing-measures">Comparing measures</a></li>
   </ul>
 </nav>
     </div>
@@ -386,18 +367,47 @@ window.Quarto = {
 </header>
 
 
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section"></h2>
-</section>
-<section id="vector-spaces-and-distance" class="level1">
-<h1>Vector Spaces and Distance</h1>
-<section id="distance-and-the-feature-space" class="level2">
-<h2 class="anchored" data-anchor-id="distance-and-the-feature-space">Distance and the Feature Space</h2>
-<p>So far, we have viewed vectors as arrows in 2D or 3D physical space. In modern computing, a vector is just a list of features.</p>
-<p>If an object has 5 attributes, they can be viewed as a single point in a <strong>5-Dimensional Vector Space</strong>. While we cannot draw 5D space, the mathematics work the same. The exact same NumPy addition and dot products we used for 2D apply to 5D or 10,000-dimensional data.</p>
-<p>A row in a DataFrame is just a point in a high-dimensional space.</p>
-<p>The DataFrame below has a dimension of three, since it contains three features.</p>
-<div id="afcf0c26" class="cell" data-execution_count="1">
+<p>Suppose we record the position of a cart at three equally spaced times. We want to find the earlier trial that most closely resembles today’s run. All three trials started at the same point, and the positions below are in meters.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Trial</th>
+<th style="text-align: right;">After 1 s</th>
+<th style="text-align: right;">After 2 s</th>
+<th style="text-align: right;">After 3 s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Today</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>Earlier trial A</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td>Earlier trial B</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>Which trial would you choose?</p>
+<p>Trial B agrees with today’s measurements for the first two seconds and differs by just one meter at the end. On the other hand, every position in trial A is exactly twice the corresponding position today. If we care about the relative pattern of movement, that’s an interesting match.</p>
+<p>We’ll return to this choice after we develop three ways to compare observations. Along the way, we’ll use the vectors from Lecture 4, the loops from Lecture 9, and the DataFrames from Lecture 15.</p>
+<section id="vector-spaces-and-distance" class="level2">
+<h2 class="anchored" data-anchor-id="vector-spaces-and-distance">Representing an observation as a vector</h2>
+<section id="distance-and-the-feature-space" class="level3">
+<h3 class="anchored" data-anchor-id="distance-and-the-feature-space">Distance and the feature space</h3>
+<p>When we first studied vectors, the components often represented movement along physical axes. We can also use each coordinate to record a different characteristic of an observation. We call such a characteristic a <strong>feature</strong>.</p>
+<p>Consider this small table of example measurements.</p>
+<div id="75a21d18" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>patients <span class="op">=</span> pd.DataFrame({</span>
@@ -406,8 +416,48 @@ window.Quarto = {
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"BloodPressure"</span>: [<span class="dv">120</span>, <span class="dv">125</span>, <span class="dv">118</span>, <span class="dv">131</span>]</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>We can think of the <span class="math inline">x</span>-coordinate as age, the <span class="math inline">y</span>-coordinate as heart rate, and the <span class="math inline">z</span>-coordinate as blood pressure.</p>
-<div id="14cee387" class="cell" data-execution_count="2">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Row</th>
+<th style="text-align: right;">Age</th>
+<th style="text-align: right;">Heart rate</th>
+<th style="text-align: right;">Blood pressure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">125</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">118</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">131</td>
+</tr>
+</tbody>
+</table>
+<div class="core-box">
+<p>Once we’ve chosen the numeric features, <strong>each row gives us one point</strong> and <strong>each feature gives us one coordinate</strong>. The DataFrame has shape <code>(4, 3)</code>. It holds four observations in a three-dimensional <strong>feature space</strong>.</p>
+<p>The first row corresponds to the vector <span class="math inline">[45,72,120]</span>. To compare it with another observation, we need the same features in the same order and units.</p>
+</div>
+<p>The plot uses age for the horizontal <span class="math inline">x</span> coordinate, heart rate for <span class="math inline">y</span>, and blood pressure for <span class="math inline">z</span>. Look for the pair of points with the lowest ages. Are they also the pair with the lowest blood pressure readings?</p>
+<div id="91b4ec50" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show Python plotting code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -445,9 +495,9 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Note that we can switch any of these labels between axes, the specific choice is not important for calculations.</p>
-<p>We can also see that every row is one point and every column is one feature.</p>
-<div id="59516ffa" class="cell" data-execution_count="3">
+<p>The two lowest ages belong to rows 0 and 1. The two lowest blood pressure readings belong to rows 2 and 0. Which observations look close depends in part on which features we’re examining. The viewing angle can also make points look closer together than they are.</p>
+<p>We can retrieve the first observation by its row position.</p>
+<div id="b0dcfcd4" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(patients.iloc[<span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Age               45
@@ -456,27 +506,74 @@ BloodPressure    120
 Name: 0, dtype: int64</code></pre>
 </div>
 </div>
+<p>The plotting code creates a second DataFrame named <code>df</code> with the same rows and columns as <code>patients</code>. You’ll see both names in the examples that follow. If you’re working in a script and skipped the plotting code, use <code>df = patients</code> before the exercises.</p>
+</section>
+<section id="what-else-can-we-represent-this-way" class="level3">
+<h3 class="anchored" data-anchor-id="what-else-can-we-represent-this-way">What else can we represent this way?</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Possible features</th>
+<th>What needs to match across observations?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cart trial</td>
+<td>Positions at successive times</td>
+<td>Time points, units, and starting reference</td>
+</tr>
+<tr class="even">
+<td>House</td>
+<td>Bedrooms, bathrooms, floor area</td>
+<td>Definitions and units</td>
+</tr>
+<tr class="odd">
+<td>Image</td>
+<td>Pixel intensities</td>
+<td>Image size and pixel order</td>
+</tr>
+<tr class="even">
+<td>Audio recording</td>
+<td>Amplitude samples</td>
+<td>Sampling times and alignment</td>
+</tr>
+<tr class="odd">
+<td>Document</td>
+<td>Counts of selected words</td>
+<td>Vocabulary and word order in the feature list</td>
+</tr>
+</tbody>
+</table>
+<p>With five features we have a point in five-dimensional space. We can’t draw all five axes on a sheet of paper, but we can still subtract vectors and calculate dot products.</p>
+</section>
 </section>
 <section id="how-close-are-two-data-points" class="level2">
-<h2 class="anchored" data-anchor-id="how-close-are-two-data-points">How Close Are Two Data Points?</h2>
-<p>To find similar things, we measure the distance between their vectors. The closer the distance, the more similar the objects are.</p>
-<p>The question is, how to calculate the distance?</p>
-<section id="distance-measures" class="level3">
-<h3 class="anchored" data-anchor-id="distance-measures">Distance Measures</h3>
-<p>There are many ways to calculate the distance in a vector space.</p>
-<p>We will talk about the two most commonly used methods.</p>
-<ul>
-<li>Euclidean Distance (Straight-line Distance)</li>
-<li>Manhattan Distance (City Block Distance)</li>
-</ul>
-</section>
-<section id="euclidean-distance-straight-line-distance" class="level3">
-<h3 class="anchored" data-anchor-id="euclidean-distance-straight-line-distance">Euclidean Distance (Straight-line Distance)</h3>
-<p>Euclidean distance is defined as</p>
-<p><span class="math display">D_E(x,y) = \sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2 + ... + (x_n - y_n)^2}</span></p>
-<p>and is used for measurements that are numerical and continuous.</p>
-<p>Note that this is just an application of familiar Pythagorean theorem.</p>
-<div id="c992543b" class="cell" data-execution_count="4">
+<h2 class="anchored" data-anchor-id="how-close-are-two-data-points">Measuring the distance between two points</h2>
+<p>Suppose we want to compare the first two rows of our DataFrame. Let’s subtract the corresponding entries before choosing how to summarize the differences.</p>
+<p><span class="math display">
+[45,72,120] - [48,75,125] = [-3,-3,-5].
+</span></p>
+<p>This difference vector tells us how the rows differ, one feature at a time. How can we turn those three numbers into one measure of separation?</p>
+<section id="euclidean-distance" class="level3">
+<h3 class="anchored" data-anchor-id="euclidean-distance">Euclidean distance</h3>
+<p>Recall that the magnitude of a displacement gives us the straight-line distance between its endpoints. The <strong>Euclidean distance</strong> between two feature vectors is the magnitude of their difference.</p>
+<p><span class="math display">
+D_E(x,y) = \lVert x-y \rVert_2
+= \sqrt{\sum_{i=1}^{n}(x_i-y_i)^2}.
+</span></p>
+<p>For our two rows, we have</p>
+<p><span class="math display">
+D_E = \sqrt{(-3)^2 + (-3)^2 + (-5)^2}
+= \sqrt{43} \approx 6.56.
+</span></p>
+<div id="25e395d6" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two patients: [Age, Heart_Rate, Blood_Pressure]</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -487,12 +584,20 @@ Name: 0, dtype: int64</code></pre>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>distance <span class="op">=</span> np.linalg.norm(patient_A <span class="op">-</span> patient_B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>The subtraction produces a vector. The call to <code>np.linalg.norm()</code> produces a scalar. The code stores that scalar in <code>distance</code>. Use <code>print(distance)</code> to display it.</p>
 </section>
-<section id="manhattan-distance-city-block-distance" class="level3">
-<h3 class="anchored" data-anchor-id="manhattan-distance-city-block-distance">Manhattan Distance (City Block Distance)</h3>
-<p>Sometimes a straight line is impossible or gives too much weight to certain large differences. Manhattan distance can then be used, which is the sum of the absolute differences.</p>
-<p><span class="math display">D_M(x,y) = |x_1 - y_1| + |x_2 - y_2| + ... + |x_n - y_n|</span></p>
-<div id="9de462c8" class="cell" data-execution_count="5">
+<section id="manhattan-distance" class="level3">
+<h3 class="anchored" data-anchor-id="manhattan-distance">Manhattan distance</h3>
+<p>Imagine walking between two locations on a rectangular street grid. If we have to follow the streets, we add the distance traveled along each direction. The <strong>Manhattan distance</strong>, also called city block distance, extends that idea to any number of coordinates.</p>
+<p><span class="math display">
+D_M(x,y) = \lVert x-y \rVert_1
+= \sum_{i=1}^{n}|x_i-y_i|.
+</span></p>
+<p>For the same two observations, we get</p>
+<p><span class="math display">
+D_M = |-3| + |-3| + |-5| = 11.
+</span></p>
+<div id="db31700c" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two patients: [Age, Heart_Rate, Blood_Pressure]</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>patient_A <span class="op">=</span> np.array([<span class="dv">45</span>, <span class="dv">72</span>, <span class="dv">120</span>])</span>
@@ -500,209 +605,348 @@ Name: 0, dtype: int64</code></pre>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>distance <span class="op">=</span> np.linalg.norm(patient_A <span class="op">-</span> patient_B, <span class="bu">ord</span><span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="finding-the-closest-match" class="level3">
-<h3 class="anchored" data-anchor-id="finding-the-closest-match">Finding the Closest Match</h3>
-<p>How does a computer classify something new?</p>
-<ul>
-<li>It finds the closest historical data point.</li>
-</ul>
-<p>We will develop an algorithm to find the closest match in our DataFrame for a given point.</p>
-<ul>
-<li>We need to iterate through every row in the DataFrame, as we will not know if there is a closer pair unless we examine every pair.</li>
-<li>We then need to calculate the distance between each pair.</li>
-<li>We will need to keep track of the smallest distance.</li>
-</ul>
-<p><code>best_distance = infinity</code></p>
-<p><code>for every row:</code></p>
-<p><code>compute distance</code></p>
-<p><code>if smaller:</code></p>
-<p><code>remember row</code></p>
-<div class="practice-box">
-<p>Try converting the pseudocode above before looking at this solution.</p>
-<div id="194432d2" class="cell" data-execution_count="6">
-<details class="code-fold">
-<summary>Show Solution</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>unknown <span class="op">=</span> np.array([<span class="dv">46</span>,<span class="dv">74</span>,<span class="dv">121</span>])</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>smallest_distance <span class="op">=</span> np.inf</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> df.iterrows():</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> np.linalg.norm(row.to_numpy() <span class="op">-</span> unknown)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> d <span class="op">&lt;</span> smallest_distance:</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        smallest_distance <span class="op">=</span> d</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(smallest_distance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>2.449489742783178</code></pre>
-</div>
-</div>
-</div>
-<p>We can find the same answer by using the min() method if we calculate all the distances beforehand. One of the benefits of arrays in NumPy is the ability to perform operations on every object in the array.</p>
-<div id="aefc6d23" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>unknown <span class="op">=</span> np.array([<span class="dv">46</span>,<span class="dv">74</span>,<span class="dv">121</span>])</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> np.linalg.norm( patients.to_numpy() <span class="op">-</span> unknown,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>                            axis<span class="op">=</span><span class="dv">1</span> <span class="co">#this specifies we calculate across the columns</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>                          )</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(distances.<span class="bu">min</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>2.449489742783178</code></pre>
-</div>
-</div>
-<p>What about finding the two closest points?</p>
-<p>Most of our code can be reused, but we will need to keep track of the second smallest distance.</p>
-<div class="practice-box">
-<p>Try developing this on your own using the solution to the single closest point.</p>
-<div id="468fe7b7" class="cell" data-execution_count="8">
-<details class="code-fold">
-<summary>Show Solution</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>smallest_distance, second_smallest_distance <span class="op">=</span> np.inf, np.inf</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> patients.iterrows():</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> np.linalg.norm(row.to_numpy() <span class="op">-</span> unknown)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> d <span class="op">&lt;</span> smallest_distance:</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        second_smallest_distance <span class="op">=</span> smallest_distance</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>        smallest_distance <span class="op">=</span> d</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> d <span class="op">&lt;</span> second_smallest_distance:</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        second_smallest_distance <span class="op">=</span> d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</div>
-<p>What about finding the three closest points?</p>
-<p>We now need to have conditions that handle:</p>
-<ul>
-<li>the observation is the smallest overall</li>
-<li>the observation is the second smallest overall</li>
-<li>the observation is the third smallest overall</li>
-</ul>
-<p>We need a better solution than continuing to create conditional statements. What we can do is collect all the distances in a list, then sort the list.</p>
-<div id="41059c84" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>unknown <span class="op">=</span> np.array([<span class="dv">46</span>,<span class="dv">74</span>,<span class="dv">121</span>])</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> []</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> patients.iterrows():</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> np.linalg.norm(row.to_numpy() <span class="op">-</span> unknown)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    distances.append(d)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>distances.sort()</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(distances)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[np.float64(2.449489742783178), np.float64(4.58257569495584), np.float64(9.0), np.float64(11.575836902790225)]</code></pre>
-</div>
-</div>
-<p>Again, we can simply the code needed by leveraging the capability in NumPy to operate across an entire array.</p>
-<div id="3a7e1cd6" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> np.linalg.norm( df.to_numpy() <span class="op">-</span> unknown,</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>                            axis<span class="op">=</span><span class="dv">1</span> <span class="co">#this specifies we calculate across the columns</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>                            )</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> np.sort(distances)</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(distances)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[ 2.44948974  4.58257569  9.         11.5758369 ]</code></pre>
-</div>
-</div>
-</section>
-<section id="not-every-feature-needs-to-count-equally" class="level3">
-<h3 class="anchored" data-anchor-id="not-every-feature-needs-to-count-equally">Not Every Feature Needs to Count Equally</h3>
-<p>Suppose we have two data points with the following features:</p>
-<ul>
-<li><p><strong>Age</strong> = 45 and <strong>Income</strong> = $900,000</p></li>
-<li><p><strong>Age</strong> = 46 and <strong>Income</strong> = $901,000</p></li>
-</ul>
-<p>In terms of raw numbers, income dominates because the units are much larger.</p>
-<p>Does a difference of $1,000 matter more than a year of age? It depends, but this is is why we often rescale data before measuring distance. This is outside of the scope of this course but is important in applications.</p>
-</section>
-<section id="distance-is-everywhere." class="level3">
-<h3 class="anchored" data-anchor-id="distance-is-everywhere.">Distance is everywhere.</h3>
-<p>Finding similar customers, movie recommendations, fraud detection, facial recognition, spell checking are all calculating distances. Most of “AI” involves measuring distance as a core component. If you can turn it into a vector, you can measure distance.</p>
-</section>
-</section>
-</section>
-<section id="similarity-measures" class="level1">
-<h1>Similarity Measures</h1>
-<section id="everything-can-become-a-vector" class="level2">
-<h2 class="anchored" data-anchor-id="everything-can-become-a-vector">Everything Can Become a Vector</h2>
-<p>Once something is represented as a vector, we can compare it mathematically.</p>
+<p>The argument <code>ord=1</code> selects the sum of absolute values. This assignment replaces our earlier value of <code>distance</code>. The two answers have different scales, so comparing 11 with 6.56 doesn’t tell us which method is better.</p>
+<div class="example-box">
+<p><strong>Can the choice of distance change the closest match?</strong></p>
+<p>Suppose two sensors measure position along perpendicular axes in meters. The target is the origin. One reading gives us <span class="math inline">[3,0]</span> and the other gives us <span class="math inline">[2,2]</span>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th><strong>Data</strong></th>
-<th><strong>Vector</strong></th>
+<th>Reading</th>
+<th style="text-align: right;">Euclidean distance</th>
+<th style="text-align: right;">Manhattan distance</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Patient</td>
-<td>age, pulse, blood pressure</td>
+<td><span class="math inline">[3,0]</span></td>
+<td style="text-align: right;"><span class="math inline">3</span></td>
+<td style="text-align: right;"><span class="math inline">3</span></td>
 </tr>
 <tr class="even">
-<td>House</td>
-<td>bedrooms, bathrooms, square feet</td>
-</tr>
-<tr class="odd">
-<td>Image</td>
-<td>pixel brightness values</td>
-</tr>
-<tr class="even">
-<td>Music</td>
-<td>amplitude samples</td>
-</tr>
-<tr class="odd">
-<td>Document</td>
-<td>counts of different words</td>
+<td><span class="math inline">[2,2]</span></td>
+<td style="text-align: right;"><span class="math inline">\sqrt{8} \approx 2.83</span></td>
+<td style="text-align: right;"><span class="math inline">4</span></td>
 </tr>
 </tbody>
 </table>
+<p>If we can move directly toward the origin, the second reading is closer. If a positioning device must finish moving along one axis before it can move along the other, the first requires less total travel. The device gives us a reason to choose a measure.</p>
+</div>
+</section>
+<section id="not-every-feature-needs-to-count-equally" class="level3">
+<h3 class="anchored" data-anchor-id="not-every-feature-needs-to-count-equally">How much should each feature count?</h3>
+<p>Our first calculation combined differences in age, heart rate, and blood pressure. What units should we attach to 6.56? It isn’t a length in any one of those units. We computed a distance using the raw numbers to illustrate the arithmetic. The calculation alone doesn’t establish that the resulting comparison is useful.</p>
+<p>Consider two records that differ by one year of age and 1,000 dollars of annual income. What happens if we express income in thousands of dollars?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Income units</th>
+<th>Absolute differences</th>
+<th style="text-align: right;">Euclidean distance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dollars</td>
+<td><span class="math inline">[1,1000]</span></td>
+<td style="text-align: right;"><span class="math inline">\sqrt{1+1000^2} \approx 1000</span></td>
+</tr>
+<tr class="even">
+<td>Thousands of dollars</td>
+<td><span class="math inline">[1,1]</span></td>
+<td style="text-align: right;"><span class="math inline">\sqrt{2} \approx 1.41</span></td>
+</tr>
+</tbody>
+</table>
+<p>The records haven’t changed. Changing the units of one feature changed its contribution relative to the other feature. With several candidates, this can change which one we select.</p>
+<div class="note-box">
+<p>Before interpreting a distance, check what each coordinate measures and how large a meaningful change would be. Rescaling features is one way to control their relative influence. Choosing a scaling procedure is beyond the scope of this lecture. We’ll keep the original numbers below so we can check the calculations by hand.</p>
+</div>
+</section>
+</section>
+<section id="finding-the-closest-match" class="level2">
+<h2 class="anchored" data-anchor-id="finding-the-closest-match">Finding the closest match</h2>
+<p>Suppose a new observation has the feature vector <code>[46, 74, 121]</code>. Which row in our table is closest under Euclidean distance?</p>
+<p>A <strong>nearest neighbor</strong> is an observation with the smallest distance to the new point. If the reference observations also carry category labels, one simple classification rule is to assign the nearest neighbor’s label to the new point. Our table contains measurements only, so the result of this search is a matching row and a distance.</p>
+<section id="keeping-a-running-minimum" class="level3">
+<h3 class="anchored" data-anchor-id="keeping-a-running-minimum">Keeping a running minimum</h3>
+<p>In Lecture 9 we updated a running total each time we encountered another value. Here we want to remember the smallest distance we’ve seen so far.</p>
+<pre class="text"><code>Set the smallest distance to infinity
+For each row in the table:
+    Calculate its distance from the new point
+    If this distance is smaller than the one we saved:
+        Replace the saved distance</code></pre>
+<div class="practice-box">
+<p><strong>1. Find the smallest distance</strong></p>
+<p>Use <code>unknown = np.array([46, 74, 121])</code> and the four rows in <code>df</code>. Translate the pseudocode into Python. Use <code>np.inf</code> for the initial minimum. Why would initializing the minimum to zero cause a problem?</p>
+<p>The loop <code>for index, row in df.iterrows():</code> supplies the row label and a Series on each pass. Use <code>row.to_numpy()</code> to obtain the numeric entries.</p>
+<details>
+<summary>
+Check your reasoning and result
+</summary>
+<div id="f4bee409" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Show Solution</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>unknown <span class="op">=</span> np.array([<span class="dv">46</span>,<span class="dv">74</span>,<span class="dv">121</span>])</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>smallest_distance <span class="op">=</span> np.inf</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> df.iterrows():</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> np.linalg.norm(row.to_numpy() <span class="op">-</span> unknown)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> d <span class="op">&lt;</span> smallest_distance:</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        smallest_distance <span class="op">=</span> d</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(smallest_distance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>2.449489742783178</code></pre>
+</div>
+</div>
+<p>All distances are nonnegative. If we start at zero, no distance can pass the strict less-than test. Starting at infinity allows the first finite distance to become our current minimum.</p>
+<p>The first row differs from the new observation by <span class="math inline">[-1,-2,-1]</span>. Its distance is <span class="math inline">\sqrt{6} \approx 2.45</span>. Here’s the complete trace.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Row</th>
+<th>Squared differences added together</th>
+<th style="text-align: right;">Distance</th>
+<th style="text-align: right;">Minimum so far</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td><span class="math inline">1+4+1=6</span></td>
+<td style="text-align: right;">2.45</td>
+<td style="text-align: right;">2.45</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td><span class="math inline">4+1+16=21</span></td>
+<td style="text-align: right;">4.58</td>
+<td style="text-align: right;">2.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td><span class="math inline">36+36+9=81</span></td>
+<td style="text-align: right;">9.00</td>
+<td style="text-align: right;">2.45</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td><span class="math inline">25+9+100=134</span></td>
+<td style="text-align: right;">11.58</td>
+<td style="text-align: right;">2.45</td>
+</tr>
+</tbody>
+</table>
+<p>The first row happens to be closest. We had to check the remaining rows to establish that.</p>
+</details>
+</div>
+</section>
+<section id="calculating-one-distance-per-row" class="level3">
+<h3 class="anchored" data-anchor-id="calculating-one-distance-per-row">Calculating one distance per row</h3>
+<p>NumPy lets us perform the same calculation for every row at once. Before reading the output, predict the shape of <code>distances</code>. How many distances should four observations produce?</p>
+<div id="a229110e" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>unknown <span class="op">=</span> np.array([<span class="dv">46</span>,<span class="dv">74</span>,<span class="dv">121</span>])</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> np.linalg.norm( patients.to_numpy() <span class="op">-</span> unknown,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>                            axis<span class="op">=</span><span class="dv">1</span> <span class="co">#this specifies we calculate across the columns</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>                          )</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(distances.<span class="bu">min</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2.449489742783178</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Shape</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>patients.to_numpy()</code></td>
+<td><code>(4, 3)</code></td>
+<td>Four rows with three features each</td>
+</tr>
+<tr class="even">
+<td><code>unknown</code></td>
+<td><code>(3,)</code></td>
+<td>One value per feature</td>
+</tr>
+<tr class="odd">
+<td><code>patients.to_numpy() - unknown</code></td>
+<td><code>(4, 3)</code></td>
+<td>One difference vector per row</td>
+</tr>
+<tr class="even">
+<td><code>np.linalg.norm(..., axis=1)</code></td>
+<td><code>(4,)</code></td>
+<td>One length per row</td>
+</tr>
+</tbody>
+</table>
+<p>Subtracting the same three values from every row is an example of <strong>broadcasting</strong>. The argument <code>axis=1</code> tells NumPy to combine the entries across the columns of each row. Without the axis argument, the default norm of this two-dimensional array would give us a single number for the whole table.</p>
+</section>
+<section id="which-row-produced-the-minimum" class="level3">
+<h3 class="anchored" data-anchor-id="which-row-produced-the-minimum">Which row produced the minimum?</h3>
+<p>Both solutions so far give us the smallest distance. The loop uses <code>_</code> in place of the row label because it never uses that label. If we want to retrieve the observation as well, we need to preserve the connection between the distances and the rows.</p>
+<div class="core-box">
+<p>For a one-dimensional array of distances in the original row order, <code>distances.min()</code> answers <em>how close?</em> and <code>distances.argmin()</code> answers <em>at which position?</em> Use that position with <code>iloc</code> to retrieve the corresponding row.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>position <span class="op">=</span> distances.argmin()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(position)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(patients.iloc[position])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here we get position 0, the row containing 45, 72, and 120. If several entries share the minimum, <code>argmin()</code> returns the first position where it occurs.</p>
+</div>
+</section>
+<section id="keeping-the-two-smallest-distances" class="level3">
+<h3 class="anchored" data-anchor-id="keeping-the-two-smallest-distances">Keeping the two smallest distances</h3>
+<div class="practice-box">
+<p><strong>2. Find the two nearest distances</strong></p>
+<p>Modify the running-minimum loop to keep the two smallest distances from different rows. Assume at least two rows are available. If two rows are equally close, keep both distances.</p>
+<p>What happens to the previous minimum when we find a new one? Test your reasoning with distances arriving in the order 5, 8, 3.</p>
+<details>
+<summary>
+Check your reasoning and result
+</summary>
+<div id="28059697" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Show Solution</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>smallest_distance, second_smallest_distance <span class="op">=</span> np.inf, np.inf</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> patients.iterrows():</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> np.linalg.norm(row.to_numpy() <span class="op">-</span> unknown)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> d <span class="op">&lt;</span> smallest_distance:</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        second_smallest_distance <span class="op">=</span> smallest_distance</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        smallest_distance <span class="op">=</span> d</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> d <span class="op">&lt;</span> second_smallest_distance:</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        second_smallest_distance <span class="op">=</span> d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>When a new minimum appears, save the old minimum in second place <strong>before</strong> replacing it. Otherwise we lose a value we still need.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Incoming distance</th>
+<th style="text-align: right;">Smallest</th>
+<th style="text-align: right;">Second smallest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><span class="math inline">\infty</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>If a distance equals the current minimum, it can still take second place through the <code>elif</code> branch. For our four observations, the two saved distances are <span class="math inline">\sqrt{6}</span> and <span class="math inline">\sqrt{21}</span>. The loop stores both values. To display them, use <code>print(smallest_distance, second_smallest_distance)</code>.</p>
+</details>
+</div>
+</section>
+<section id="finding-several-neighbors" class="level3">
+<h3 class="anchored" data-anchor-id="finding-several-neighbors">Finding several neighbors</h3>
+<p>What if we need the three closest observations? We could add a third variable and another set of conditions. For a small table, it’s simpler to collect the distances and sort them.</p>
+<div id="b980976d" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>unknown <span class="op">=</span> np.array([<span class="dv">46</span>,<span class="dv">74</span>,<span class="dv">121</span>])</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> []</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> patients.iterrows():</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> np.linalg.norm(row.to_numpy() <span class="op">-</span> unknown)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    distances.append(d)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>distances.sort()</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(distances)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[np.float64(2.449489742783178), np.float64(4.58257569495584), np.float64(9.0), np.float64(11.575836902790225)]</code></pre>
+</div>
+</div>
+<p>The list method <code>sort()</code> changes the list in place. We can also calculate the distances in NumPy and use <code>np.sort()</code> to produce a sorted array.</p>
+<div id="c6500386" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> np.linalg.norm( df.to_numpy() <span class="op">-</span> unknown,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                            axis<span class="op">=</span><span class="dv">1</span> <span class="co">#this specifies we calculate across the columns</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>                            )</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> np.sort(distances)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(distances)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[ 2.44948974  4.58257569  9.         11.5758369 ]</code></pre>
+</div>
+</div>
+<p>Both versions give us the distances in increasing order. Sorting the distances alone loses the original row positions. In this particular example the rows happen to be in nearest-to-farthest order already, so the problem is easy to miss.</p>
+<p>If we need the actual observations, we can sort their <strong>positions</strong> instead. Recalculate the distances in the original row order before calling <code>argsort()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> np.linalg.norm(patients.to_numpy() <span class="op">-</span> unknown, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>positions <span class="op">=</span> np.argsort(distances)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>nearest_three <span class="op">=</span> positions[:<span class="dv">3</span>]</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(patients.iloc[nearest_three])</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(distances[nearest_three])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The same three positions select the rows and their corresponding distances. We can change the number of neighbors by changing the slice.</p>
+</section>
 </section>
 <section id="images-as-vectors" class="level2">
-<h2 class="anchored" data-anchor-id="images-as-vectors">Images as Vectors</h2>
-<p>For example, we can represent images as vectors fairly easily. Each image exists in two dimensions and we need some value to indicate the color or intensity. So something like a 3-tuple <span class="math inline">x, y, i</span> can be used to specify an individual pixel value.</p>
-<p>But a more convenient representation from a programming perspective is to flatten these values down into a single vector. If we keep a consistent way of ordering the values in the vector, then this directly corresponds to the pixel location and we only need to keep track of the intensity.</p>
-<p>The image below holds a (fairly crude) version of the number seven. We then can transform it into a flattened vector simply by merging all the individual arrays into one large array.</p>
-<div id="0afc1b09" class="cell" data-execution_count="11">
+<h2 class="anchored" data-anchor-id="images-as-vectors">Images as vectors</h2>
+<p>A grayscale image is a two-dimensional grid of intensities. Suppose we want to compare two images of handwritten digits. We could compare the pixels in the first row, then the second row, and so on. That is exactly the ordering we get from the default behavior of <code>flatten()</code> in NumPy.</p>
+<p>The figure shows an <span class="math inline">8 \times 8</span> image of a seven alongside its 64 entries in a one-dimensional array. Before looking at the right panel, predict the values of the first eight entries from the top row of the image.</p>
+<div id="79f31066" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Show Python plotting code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Simple "7"</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> np.array([</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>],</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>],</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>]</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>])</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>vector <span class="op">=</span> image.flatten()</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">5</span>))</span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>)</span>
-<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>plt.imshow(image, cmap<span class="op">=</span><span class="st">"gray_r"</span>)</span>
-<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"8×8 Image"</span>,fontsize<span class="op">=</span><span class="dv">20</span>)</span>
-<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>plt.xticks([])</span>
-<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>plt.yticks([])</span>
-<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>plt.plot(vector, <span class="st">'o'</span>)</span>
-<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Flattened Vector"</span>, fontsize<span class="op">=</span><span class="dv">20</span>)</span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Index"</span>, fontsize<span class="op">=</span><span class="dv">18</span>)</span>
-<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Pixel Value"</span>, fontsize<span class="op">=</span><span class="dv">18</span>)</span>
-<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Simple "7"</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> np.array([</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>],</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>],</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>],</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>]</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>vector <span class="op">=</span> image.flatten()</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">5</span>))</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>)</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>plt.imshow(image, cmap<span class="op">=</span><span class="st">"gray_r"</span>)</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"8×8 Image"</span>,fontsize<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>plt.xticks([])</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>plt.yticks([])</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>plt.plot(vector, <span class="st">'o'</span>)</span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Flattened Vector"</span>, fontsize<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Index"</span>, fontsize<span class="op">=</span><span class="dv">18</span>)</span>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Pixel Value"</span>, fontsize<span class="op">=</span><span class="dv">18</span>)</span>
+<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -712,46 +956,53 @@ Name: 0, dtype: int64</code></pre>
 </div>
 </div>
 </div>
+<p>The first eight values are all 1. In the next row, the only 1 is in column 6, counting from zero. Its position in the flattened array is <span class="math inline">1 \times 8 + 6 = 14</span>.</p>
+<p>For these binary images, each matching pixel contributes zero to the squared Euclidean distance. Each differing pixel contributes one. If two images differ in nine pixel positions, their Euclidean distance is <span class="math inline">\sqrt{9}=3</span>.</p>
+<p>What if we shift the seven one pixel to the right? We might still recognize it immediately, even though many corresponding pixels now differ. The distance measures agreement at fixed pixel locations. Whether that captures what we mean by similar handwriting is a separate question.</p>
 </section>
 <section id="direction-and-magnitude" class="level2">
-<h2 class="anchored" data-anchor-id="direction-and-magnitude">Direction and Magnitude</h2>
-<p>Looking at the plot we can see that vector A points in the same direction as vector B. But vectors A and C are much closer according to Euclidean distance.</p>
-<div id="5af562dd" class="cell" data-execution_count="12">
+<h2 class="anchored" data-anchor-id="direction-and-magnitude">Direction and magnitude</h2>
+<p>Consider three vectors drawn from the origin.</p>
+<p><span class="math display">
+A=[1,1], \qquad B=[4,4], \qquad C=[-1,1].
+</span></p>
+<p>Which endpoint is closer to the tip of <span class="math inline">A</span>? Which arrow points in the same direction as <span class="math inline">A</span>? Try answering both questions from the plot before calculating anything.</p>
+<div id="f970c537" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Show Python plotting code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">1</span>])</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.array([<span class="dv">4</span>,<span class="dv">4</span>])</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>])</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> {<span class="st">'A'</span>:<span class="st">'red'</span>, </span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>          <span class="st">'B'</span>:<span class="st">'blue'</span>,</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>          <span class="st">'C'</span>:<span class="st">'green'</span>}</span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> vec, label <span class="kw">in</span> <span class="bu">zip</span>([B,A,C],[<span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>]):</span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>    ax.quiver(</span>
-<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span>,<span class="dv">0</span>,</span>
-<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>        vec[<span class="dv">0</span>],vec[<span class="dv">1</span>],</span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>        angles<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>        scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
-<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>        scale<span class="op">=</span><span class="dv">1</span>,</span>
-<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>        width<span class="op">=</span><span class="fl">0.008</span>,</span>
-<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>colors[label]</span>
-<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>    ax.text(vec[<span class="dv">0</span>]<span class="op">-</span><span class="fl">0.5</span>, vec[<span class="dv">1</span>]<span class="op">-</span><span class="fl">0.0</span>, label, fontsize<span class="op">=</span><span class="dv">22</span>)</span>
-<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">2</span>,<span class="dv">5</span>)</span>
-<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="dv">1</span>,<span class="dv">5</span>)</span>
-<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>)</span>
-<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
-<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">1</span>])</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.array([<span class="dv">4</span>,<span class="dv">4</span>])</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>])</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> {<span class="st">'A'</span>:<span class="st">'red'</span>, </span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>          <span class="st">'B'</span>:<span class="st">'blue'</span>,</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>          <span class="st">'C'</span>:<span class="st">'green'</span>}</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> vec, label <span class="kw">in</span> <span class="bu">zip</span>([B,A,C],[<span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>]):</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    ax.quiver(</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span>,<span class="dv">0</span>,</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>        vec[<span class="dv">0</span>],vec[<span class="dv">1</span>],</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>        angles<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>        scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>        scale<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>        width<span class="op">=</span><span class="fl">0.008</span>,</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>colors[label]</span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>    ax.text(vec[<span class="dv">0</span>]<span class="op">-</span><span class="fl">0.5</span>, vec[<span class="dv">1</span>]<span class="op">-</span><span class="fl">0.0</span>, label, fontsize<span class="op">=</span><span class="dv">22</span>)</span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">2</span>,<span class="dv">5</span>)</span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="dv">1</span>,<span class="dv">5</span>)</span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>)</span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -761,56 +1012,59 @@ Name: 0, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="703905b5" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">1</span>])</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.array([<span class="dv">4</span>,<span class="dv">4</span>])</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>])</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A - B = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>norm(A <span class="op">-</span> B)<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A - C = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>norm(A <span class="op">-</span> C)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="comparing-the-endpoints" class="level3">
+<h3 class="anchored" data-anchor-id="comparing-the-endpoints">Comparing the endpoints</h3>
+<p>The vector <span class="math inline">B</span> is four times <span class="math inline">A</span>. Their endpoints differ by 3 units along each axis. Moving from the tip of <span class="math inline">A</span> to the tip of <span class="math inline">C</span> requires only a horizontal movement of 2 units.</p>
+<div id="0e83053c" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">1</span>])</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.array([<span class="dv">4</span>,<span class="dv">4</span>])</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>])</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A - B = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>norm(A <span class="op">-</span> B)<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A - C = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>norm(A <span class="op">-</span> C)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>A - B = 4.242640687119285
 A - C = 2.0</code></pre>
 </div>
 </div>
-<p>Changing to Manhattan distance, we see that A and B are even further apart than Euclidean.</p>
-<div id="b4cee8b3" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A - B = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>norm((A <span class="op">-</span> B), <span class="bu">ord</span> <span class="op">=</span> <span class="dv">1</span>)<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A - C = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>norm((A <span class="op">-</span> C), <span class="bu">ord</span> <span class="op">=</span> <span class="dv">1</span>)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The printed labels <code>A - B</code> and <code>A - C</code> identify the differences whose lengths we calculated. The Euclidean distances are <span class="math inline">\sqrt{18} \approx 4.24</span> and <span class="math inline">2</span>, respectively. What happens if we use Manhattan distance?</p>
+<div id="9fc9771f" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A - B = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>norm((A <span class="op">-</span> B), <span class="bu">ord</span> <span class="op">=</span> <span class="dv">1</span>)<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'A - C = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>norm((A <span class="op">-</span> C), <span class="bu">ord</span> <span class="op">=</span> <span class="dv">1</span>)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>A - B = 6.0
 A - C = 2.0</code></pre>
 </div>
 </div>
-<p>A better way to approach this is to avoid distance and instead look at the angle between the two vectors. The closer the angle is to zero, the more the vectors point in the same direction. So, the closer the angle to zero, the more similar the vectors are.</p>
-<div id="712f7c81" class="cell" data-execution_count="15">
+<p>The distances are now 6 and 2. Both measures put <span class="math inline">C</span> closer to <span class="math inline">A</span>. Yet <span class="math inline">A</span> and <span class="math inline">B</span> point in exactly the same direction. The segment in the next figure shows the separation of their endpoints.</p>
+<div id="ada29a84" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Show Python plotting code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,A[<span class="dv">0</span>],A[<span class="dv">1</span>],</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,scale_units<span class="op">=</span><span class="st">'xy'</span>,scale<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,B[<span class="dv">0</span>],B[<span class="dv">1</span>],</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,scale_units<span class="op">=</span><span class="st">'xy'</span>,scale<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>ax.plot([A[<span class="dv">0</span>],B[<span class="dv">0</span>]],</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>        [A[<span class="dv">1</span>],B[<span class="dv">1</span>]],</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>        linewidth<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>A,s<span class="op">=</span><span class="dv">100</span>)</span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>B,s<span class="op">=</span><span class="dv">100</span>)</span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">2.5</span>,<span class="fl">2.7</span>,<span class="st">"Large Euclidean</span><span class="ch">\n</span><span class="st">Distance"</span>,</span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>        ha<span class="op">=</span><span class="st">'right'</span>,</span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>        bbox<span class="op">=</span><span class="bu">dict</span>(facecolor<span class="op">=</span><span class="st">'white'</span>))</span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>,<span class="dv">5</span>)</span>
-<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>,<span class="dv">5</span>)</span>
-<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>)</span>
-<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
-<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,A[<span class="dv">0</span>],A[<span class="dv">1</span>],</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,scale_units<span class="op">=</span><span class="st">'xy'</span>,scale<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,B[<span class="dv">0</span>],B[<span class="dv">1</span>],</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,scale_units<span class="op">=</span><span class="st">'xy'</span>,scale<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>ax.plot([A[<span class="dv">0</span>],B[<span class="dv">0</span>]],</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>        [A[<span class="dv">1</span>],B[<span class="dv">1</span>]],</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>        linewidth<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>A,s<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>B,s<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">2.5</span>,<span class="fl">2.7</span>,<span class="st">"Large Euclidean</span><span class="ch">\n</span><span class="st">Distance"</span>,</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>        ha<span class="op">=</span><span class="st">'right'</span>,</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>        bbox<span class="op">=</span><span class="bu">dict</span>(facecolor<span class="op">=</span><span class="st">'white'</span>))</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>,<span class="dv">5</span>)</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>,<span class="dv">5</span>)</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>)</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -820,44 +1074,54 @@ A - C = 2.0</code></pre>
 </div>
 </div>
 </div>
+</section>
 <section id="the-dot-product" class="level3">
-<h3 class="anchored" data-anchor-id="the-dot-product">The Dot Product</h3>
-<p>Recall that the dot product (scalar product) measures how much one vector is aligned in the direction of another.</p>
-<p>This is best seen with the definition that uses the lengths of the vectors and the cosine of the angle between them:</p>
-<p><span class="math display">u \cdot v = |u| |v| \cos{\theta}</span></p>
+<h3 class="anchored" data-anchor-id="the-dot-product">The dot product</h3>
+<p>Recall the geometric form of the dot product from Lecture 4. For nonzero vectors <span class="math inline">u</span> and <span class="math inline">v</span> with angle <span class="math inline">\theta</span> between them,</p>
+<p><span class="math display">
+u \cdot v = \lVert u \rVert\,\lVert v \rVert \cos\theta.
+</span></p>
+<p>If we want to compare directions, we can divide out the two magnitudes. The result gives us the cosine of the angle directly. We don’t need to calculate the angle itself.</p>
 </section>
 <section id="cosine-similarity" class="level3">
-<h3 class="anchored" data-anchor-id="cosine-similarity">Cosine Similarity</h3>
-<p>From this form of the dot product definition, we can simultaneously find the angle between the vectors and translate it to a convenient range.</p>
-<div id="241511f7" class="cell" data-execution_count="16">
+<h3 class="anchored" data-anchor-id="cosine-similarity">Cosine similarity</h3>
+<div class="core-box">
+<p>For two nonzero real vectors, <strong>cosine similarity</strong> is</p>
+<p><span class="math display">
+S(u,v) = \frac{u \cdot v}{\lVert u \rVert\,\lVert v \rVert}.
+</span></p>
+<p>Multiplying either vector by a positive scalar leaves its direction unchanged. Its cosine similarity with the other vector therefore stays the same. The zero vector has no direction, so this formula is undefined if either magnitude is zero.</p>
+</div>
+<p>The next figure shows <span class="math inline">A</span> and <span class="math inline">C</span>. The angle between them is a right angle. What should their dot product be?</p>
+<div id="fc2ac5e0" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Show Python plotting code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">0.5</span>,<span class="fl">0.5</span>,<span class="dv">100</span>)</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,A[<span class="dv">0</span>],A[<span class="dv">1</span>],</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,scale_units<span class="op">=</span><span class="st">'xy'</span>,scale<span class="op">=</span><span class="dv">1</span>,color<span class="op">=</span><span class="st">'red'</span>)</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,C[<span class="dv">0</span>],C[<span class="dv">1</span>],</span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,scale_units<span class="op">=</span><span class="st">'xy'</span>,scale<span class="op">=</span><span class="dv">1</span>,color<span class="op">=</span><span class="st">'green'</span>)</span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>ax.plot(</span>
-<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    [<span class="op">-</span><span class="fl">0.5</span>,<span class="fl">0.5</span>],</span>
-<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.5</span>,<span class="fl">0.5</span>],</span>
-<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>    linewidth<span class="op">=</span><span class="dv">3</span></span>
-<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="op">-</span><span class="fl">0.05</span>,<span class="fl">0.20</span>,<span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs">"</span>,</span>
-<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="dv">18</span>)</span>
-<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="fl">0.5</span>,<span class="dv">2</span>)</span>
-<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>)</span>
-<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
-<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">0.5</span>,<span class="fl">0.5</span>,<span class="dv">100</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,A[<span class="dv">0</span>],A[<span class="dv">1</span>],</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,scale_units<span class="op">=</span><span class="st">'xy'</span>,scale<span class="op">=</span><span class="dv">1</span>,color<span class="op">=</span><span class="st">'red'</span>)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>ax.quiver(<span class="dv">0</span>,<span class="dv">0</span>,C[<span class="dv">0</span>],C[<span class="dv">1</span>],</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>          angles<span class="op">=</span><span class="st">'xy'</span>,scale_units<span class="op">=</span><span class="st">'xy'</span>,scale<span class="op">=</span><span class="dv">1</span>,color<span class="op">=</span><span class="st">'green'</span>)</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>ax.plot(</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>    [<span class="op">-</span><span class="fl">0.5</span>,<span class="fl">0.5</span>],</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.5</span>,<span class="fl">0.5</span>],</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>    linewidth<span class="op">=</span><span class="dv">3</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="op">-</span><span class="fl">0.05</span>,<span class="fl">0.20</span>,<span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs">"</span>,</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="dv">18</span>)</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="fl">0.5</span>,<span class="dv">2</span>)</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>)</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -867,90 +1131,147 @@ A - C = 2.0</code></pre>
 </div>
 </div>
 </div>
-<p>By a simple rearrangement of the dot product definition we have:</p>
-<p><span class="math display">\cos(\theta) = \frac{u \cdot v}{|u||v|}</span></p>
-<p>With our cosine similarity definition, we can now calculate the similarity between two vectors in a way that ignores differences in magnitude and considers only direction.</p>
-<p>Looking at our original vectors, we see that the results of cosine similarity are better matched to our intuition of how far the vectors are apart.</p>
-<div id="f78c113d" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> similarity(A,B):</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.dot(A,B) <span class="op">/</span> (np.linalg.norm(A) <span class="op">*</span> np.linalg.norm(B))</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">1</span>])</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.array([<span class="dv">4</span>,<span class="dv">4</span>])</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>])</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Cosine similarity between A and B: </span><span class="sc">{</span>similarity(A, B)<span class="sc">}</span><span class="ch">\n</span><span class="ss">'</span>)</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Cosine similarity between A and C: </span><span class="sc">{</span>similarity(A, C)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For <span class="math inline">A</span> and <span class="math inline">C</span>, we get <span class="math inline">1(-1)+1(1)=0</span>. For <span class="math inline">A</span> and <span class="math inline">B</span>, the dot product is 8. Dividing by the magnitudes gives us</p>
+<p><span class="math display">
+\begin{aligned}
+S(A,B) &amp;= \frac{8}{\sqrt{2}\sqrt{32}} = 1, \\[4pt]
+S(A,C) &amp;= \frac{0}{\sqrt{2}\sqrt{2}} = 0.
+\end{aligned}
+</span></p>
+<div id="6efb3711" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> similarity(A,B):</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.dot(A,B) <span class="op">/</span> (np.linalg.norm(A) <span class="op">*</span> np.linalg.norm(B))</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">1</span>])</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.array([<span class="dv">4</span>,<span class="dv">4</span>])</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>])</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Cosine similarity between A and B: </span><span class="sc">{</span>similarity(A, B)<span class="sc">}</span><span class="ch">\n</span><span class="ss">'</span>)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Cosine similarity between A and C: </span><span class="sc">{</span>similarity(A, C)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Cosine similarity between A and B: 0.9999999999999998
 
 Cosine similarity between A and C: 0.0</code></pre>
 </div>
 </div>
-<p>Note that a cosine similarity of -1 means the two vectors are closely related, they are just in opposite directions.</p>
-<p>If we had vectors of words, <strong>good</strong> and <strong>bad</strong> are related words, one is the opposite of the other. These words would likely have a cosine similarity of about -1.</p>
+<p>You may see <code>0.9999999999999998</code> for the first result. Recall the small floating-point discrepancy we saw when rotating a vector in Lecture 10. The exact value here is 1.</p>
+<div class="reference-box">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th><strong>Cosine Similarity</strong></th>
-<th><strong>Meaning</strong></th>
+<th style="text-align: right;">Cosine similarity</th>
+<th>Geometric interpretation</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1</td>
+<td style="text-align: right;"><span class="math inline">1</span></td>
 <td>Same direction</td>
 </tr>
 <tr class="even">
-<td>0.8</td>
-<td>Very similar</td>
+<td style="text-align: right;">Between <span class="math inline">0</span> and <span class="math inline">1</span></td>
+<td>Acute angle</td>
 </tr>
 <tr class="odd">
-<td>0</td>
-<td>Unrelated directions</td>
+<td style="text-align: right;"><span class="math inline">0</span></td>
+<td>Perpendicular directions</td>
 </tr>
 <tr class="even">
-<td>-1</td>
+<td style="text-align: right;">Between <span class="math inline">-1</span> and <span class="math inline">0</span></td>
+<td>Obtuse angle</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">-1</span></td>
 <td>Opposite directions</td>
 </tr>
 </tbody>
 </table>
-<p>If we had vectors of the words, <strong>good</strong> and <strong>brick</strong>, there is no obvious relationship between the two. As these words are unrelated, we would expect a cosine similarity around zero.</p>
+<p>These are geometric statements. A value of zero by itself doesn’t establish that two observations are unrelated. A value of <span class="math inline">-1</span> doesn’t imply that two words are antonyms. For example, vectors of ordinary word counts have no negative entries, so their cosine similarity cannot be negative when defined.</p>
+</div>
 </section>
 </section>
 <section id="comparing-measures" class="level2">
-<h2 class="anchored" data-anchor-id="comparing-measures">Comparing Measures</h2>
-<p>Different measures answer different questions and one measure is not always better than another.</p>
+<h2 class="anchored" data-anchor-id="comparing-measures">Comparing measures</h2>
+<div class="example-box">
+<p><strong>Which cart trial is the better match?</strong></p>
+<p>Today’s positions were <span class="math inline">[1,2,3]</span>. Trial A recorded <span class="math inline">[2,4,6]</span>, and trial B recorded <span class="math inline">[1,2,4]</span>. Let’s calculate all three measures for the same pairs.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>today <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>trial_a <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>])</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>trial_b <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>])</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> trial <span class="kw">in</span> [trial_a, trial_b]:</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    difference <span class="op">=</span> today <span class="op">-</span> trial</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(np.linalg.norm(difference),</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>          np.linalg.norm(difference, <span class="bu">ord</span><span class="op">=</span><span class="dv">1</span>),</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>          similarity(today, trial))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 71%">
-<col style="width: 28%">
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compared with today</th>
+<th style="text-align: right;">Euclidean distance</th>
+<th style="text-align: right;">Manhattan distance</th>
+<th style="text-align: right;">Cosine similarity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Trial A</td>
+<td style="text-align: right;"><span class="math inline">\sqrt{14} \approx 3.74</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Trial B</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><span class="math inline">17/\sqrt{294} \approx 0.991</span></td>
+</tr>
+</tbody>
+</table>
+<p>If we want to reproduce the measured positions as closely as possible, both distances favor <strong>trial B</strong>. If we allow the entire position record to be scaled by a positive factor, <strong>trial A</strong> is an exact directional match. Dividing each of its positions by two reproduces today’s record.</p>
+<p>The two trials give different answers because we changed what counts as a good match.</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Question</th>
 <th>Measure</th>
+<th>Better match</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>How far apart are these vectors?</td>
-<td>Euclidean Distance</td>
+<td>How far apart are the points along a straight line in feature space?</td>
+<td>Euclidean distance</td>
+<td>Smaller value</td>
 </tr>
 <tr class="even">
-<td>How much do they differ coordinate-by-coordinate?</td>
-<td>Manhattan Distance</td>
+<td>What is the sum of the absolute differences across features?</td>
+<td>Manhattan distance</td>
+<td>Smaller value</td>
 </tr>
 <tr class="odd">
-<td>Do they point in the same direction?</td>
-<td>Cosine Similarity</td>
+<td>How closely do the directions agree?</td>
+<td>Cosine similarity</td>
+<td>Larger value</td>
 </tr>
 </tbody>
 </table>
+<p>At the start of the course, we asked whether a program had worked simply because it ran and printed a number. Here we have three calculations that all run correctly. To decide which result to report, we still need to explain what each coordinate represents, which differences matter, and what we intend to do with the answer.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

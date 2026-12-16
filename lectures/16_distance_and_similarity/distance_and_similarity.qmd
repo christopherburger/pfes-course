@@ -1,21 +1,30 @@
 ---
 title: "16: Distance and Similarity"
 format: html
+toc-depth: 2
 ---
 
-## 
+Suppose we record the position of a cart at three equally spaced times. We want to find the earlier trial that most closely resembles today's run. All three trials started at the same point, and the positions below are in meters.
 
-# Vector Spaces and Distance
+| Trial | After 1 s | After 2 s | After 3 s |
+|---|---:|---:|---:|
+| Today | 1 | 2 | 3 |
+| Earlier trial A | 2 | 4 | 6 |
+| Earlier trial B | 1 | 2 | 4 |
 
-## Distance and the Feature Space
+Which trial would you choose?
 
-So far, we have viewed vectors as arrows in 2D or 3D physical space. In modern computing, a vector is just a list of features.
+Trial B agrees with today's measurements for the first two seconds and differs by just one meter at the end. On the other hand, every position in trial A is exactly twice the corresponding position today. If we care about the relative pattern of movement, that's an interesting match.
 
-If an object has 5 attributes, they can be viewed as a single point in a **5-Dimensional Vector Space**. While we cannot draw 5D space, the mathematics work the same. The exact same NumPy addition and dot products we used for 2D apply to 5D or 10,000-dimensional data.
+We'll return to this choice after we develop three ways to compare observations. Along the way, we'll use the vectors from Lecture 4, the loops from Lecture 9, and the DataFrames from Lecture 15.
 
-A row in a DataFrame is just a point in a high-dimensional space.
+## Representing an observation as a vector {#vector-spaces-and-distance}
 
-The DataFrame below has a dimension of three, since it contains three features.
+### Distance and the feature space
+
+When we first studied vectors, the components often represented movement along physical axes. We can also use each coordinate to record a different characteristic of an observation. We call such a characteristic a **feature**.
+
+Consider this small table of example measurements.
 
 ```{python}
 import pandas as pd
@@ -27,7 +36,20 @@ patients = pd.DataFrame({
 })
 ```
 
-We can think of the $x$-coordinate as age, the $y$-coordinate as heart rate, and the $z$-coordinate as blood pressure.
+| Row | Age | Heart rate | Blood pressure |
+|---:|---:|---:|---:|
+| 0 | 45 | 72 | 120 |
+| 1 | 48 | 75 | 125 |
+| 2 | 52 | 68 | 118 |
+| 3 | 51 | 77 | 131 |
+
+::: {.core-box}
+Once we've chosen the numeric features, **each row gives us one point** and **each feature gives us one coordinate**. The DataFrame has shape `(4, 3)`. It holds four observations in a three-dimensional **feature space**.
+
+The first row corresponds to the vector $[45,72,120]$. To compare it with another observation, we need the same features in the same order and units.
+:::
+
+The plot uses age for the horizontal $x$ coordinate, heart rate for $y$, and blood pressure for $z$. Look for the pair of points with the lowest ages. Are they also the pair with the lowest blood pressure readings?
 
 ```{python}
 #| code-fold: true
@@ -61,38 +83,53 @@ ax.zaxis.pane.fill = False
 plt.show()
 ```
 
-Note that we can switch any of these labels between axes, the specific choice is not important for calculations.
+The two lowest ages belong to rows 0 and 1. The two lowest blood pressure readings belong to rows 2 and 0. Which observations look close depends in part on which features we're examining. The viewing angle can also make points look closer together than they are.
 
-We can also see that every row is one point and every column is one feature.
+We can retrieve the first observation by its row position.
 
 ```{python}
 print(patients.iloc[0])
 ```
 
-## How Close Are Two Data Points?
+The plotting code creates a second DataFrame named `df` with the same rows and columns as `patients`. You'll see both names in the examples that follow. If you're working in a script and skipped the plotting code, use `df = patients` before the exercises.
 
-To find similar things, we measure the distance between their vectors. The closer the distance, the more similar the objects are.
+### What else can we represent this way?
 
-The question is, how to calculate the distance?
+| Observation | Possible features | What needs to match across observations? |
+|---|---|---|
+| Cart trial | Positions at successive times | Time points, units, and starting reference |
+| House | Bedrooms, bathrooms, floor area | Definitions and units |
+| Image | Pixel intensities | Image size and pixel order |
+| Audio recording | Amplitude samples | Sampling times and alignment |
+| Document | Counts of selected words | Vocabulary and word order in the feature list |
 
-### Distance Measures
+With five features we have a point in five-dimensional space. We can't draw all five axes on a sheet of paper, but we can still subtract vectors and calculate dot products.
 
-There are many ways to calculate the distance in a vector space.
+## Measuring the distance between two points {#how-close-are-two-data-points}
 
-We will talk about the two most commonly used methods.
+Suppose we want to compare the first two rows of our DataFrame. Let's subtract the corresponding entries before choosing how to summarize the differences.
 
-- Euclidean Distance (Straight-line Distance)
-- Manhattan Distance (City Block Distance)
+$$
+[45,72,120] - [48,75,125] = [-3,-3,-5].
+$$
 
-### Euclidean Distance (Straight-line Distance)
+This difference vector tells us how the rows differ, one feature at a time. How can we turn those three numbers into one measure of separation?
 
-Euclidean distance is defined as
+### Euclidean distance
 
-$$D_E(x,y) = \sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2 + ... + (x_n - y_n)^2}$$
+Recall that the magnitude of a displacement gives us the straight-line distance between its endpoints. The **Euclidean distance** between two feature vectors is the magnitude of their difference.
 
-and is used for measurements that are numerical and continuous.
+$$
+D_E(x,y) = \lVert x-y \rVert_2
+= \sqrt{\sum_{i=1}^{n}(x_i-y_i)^2}.
+$$
 
-Note that this is just an application of familiar Pythagorean theorem.
+For our two rows, we have
+
+$$
+D_E = \sqrt{(-3)^2 + (-3)^2 + (-5)^2}
+= \sqrt{43} \approx 6.56.
+$$
 
 ```{python}
 # Two patients: [Age, Heart_Rate, Blood_Pressure]
@@ -106,11 +143,22 @@ patient_B = np.array([48, 75, 125])
 distance = np.linalg.norm(patient_A - patient_B)
 ```
 
-### Manhattan Distance (City Block Distance)
+The subtraction produces a vector. The call to `np.linalg.norm()` produces a scalar. The code stores that scalar in `distance`. Use `print(distance)` to display it.
 
-Sometimes a straight line is impossible or gives too much weight to certain large differences. Manhattan distance can then be used, which is the sum of the absolute differences.
+### Manhattan distance
 
-$$D_M(x,y) = |x_1 - y_1| + |x_2 - y_2| + ... + |x_n - y_n|$$
+Imagine walking between two locations on a rectangular street grid. If we have to follow the streets, we add the distance traveled along each direction. The **Manhattan distance**, also called city block distance, extends that idea to any number of coordinates.
+
+$$
+D_M(x,y) = \lVert x-y \rVert_1
+= \sum_{i=1}^{n}|x_i-y_i|.
+$$
+
+For the same two observations, we get
+
+$$
+D_M = |-3| + |-3| + |-5| = 11.
+$$
 
 ```{python}
 # Two patients: [Age, Heart_Rate, Blood_Pressure]
@@ -121,30 +169,65 @@ patient_B = np.array([48, 75, 125])
 distance = np.linalg.norm(patient_A - patient_B, ord=1)
 ```
 
-### Finding the Closest Match
+The argument `ord=1` selects the sum of absolute values. This assignment replaces our earlier value of `distance`. The two answers have different scales, so comparing 11 with 6.56 doesn't tell us which method is better.
 
-How does a computer classify something new?
+::: {.example-box}
+**Can the choice of distance change the closest match?**
 
-- It finds the closest historical data point.
+Suppose two sensors measure position along perpendicular axes in meters. The target is the origin. One reading gives us $[3,0]$ and the other gives us $[2,2]$.
 
-We will develop an algorithm to find the closest match in our DataFrame for a given point.
+| Reading | Euclidean distance | Manhattan distance |
+|---|---:|---:|
+| $[3,0]$ | $3$ | $3$ |
+| $[2,2]$ | $\sqrt{8} \approx 2.83$ | $4$ |
 
-- We need to iterate through every row in the DataFrame, as we will not know if there is a closer pair unless we examine every pair.
-- We then need to calculate the distance between each pair.
-- We will need to keep track of the smallest distance.
+If we can move directly toward the origin, the second reading is closer. If a positioning device must finish moving along one axis before it can move along the other, the first requires less total travel. The device gives us a reason to choose a measure.
+:::
 
-`best_distance = infinity`
+### How much should each feature count? {#not-every-feature-needs-to-count-equally}
 
-`for every row:`
+Our first calculation combined differences in age, heart rate, and blood pressure. What units should we attach to 6.56? It isn't a length in any one of those units. We computed a distance using the raw numbers to illustrate the arithmetic. The calculation alone doesn't establish that the resulting comparison is useful.
 
-`compute distance`
+Consider two records that differ by one year of age and 1,000 dollars of annual income. What happens if we express income in thousands of dollars?
 
-`if smaller:`
+| Income units | Absolute differences | Euclidean distance |
+|---|---|---:|
+| Dollars | $[1,1000]$ | $\sqrt{1+1000^2} \approx 1000$ |
+| Thousands of dollars | $[1,1]$ | $\sqrt{2} \approx 1.41$ |
 
-`remember row`
+The records haven't changed. Changing the units of one feature changed its contribution relative to the other feature. With several candidates, this can change which one we select.
 
-::: practice-box
-Try converting the pseudocode above before looking at this solution.
+::: {.note-box}
+Before interpreting a distance, check what each coordinate measures and how large a meaningful change would be. Rescaling features is one way to control their relative influence. Choosing a scaling procedure is beyond the scope of this lecture. We'll keep the original numbers below so we can check the calculations by hand.
+:::
+
+## Finding the closest match
+
+Suppose a new observation has the feature vector `[46, 74, 121]`. Which row in our table is closest under Euclidean distance?
+
+A **nearest neighbor** is an observation with the smallest distance to the new point. If the reference observations also carry category labels, one simple classification rule is to assign the nearest neighbor's label to the new point. Our table contains measurements only, so the result of this search is a matching row and a distance.
+
+### Keeping a running minimum
+
+In Lecture 9 we updated a running total each time we encountered another value. Here we want to remember the smallest distance we've seen so far.
+
+```text
+Set the smallest distance to infinity
+For each row in the table:
+    Calculate its distance from the new point
+    If this distance is smaller than the one we saved:
+        Replace the saved distance
+```
+
+::: {.practice-box}
+**1. Find the smallest distance**
+
+Use `unknown = np.array([46, 74, 121])` and the four rows in `df`. Translate the pseudocode into Python. Use `np.inf` for the initial minimum. Why would initializing the minimum to zero cause a problem?
+
+The loop `for index, row in df.iterrows():` supplies the row label and a Series on each pass. Use `row.to_numpy()` to obtain the numeric entries.
+
+<details>
+<summary>Check your reasoning and result</summary>
 
 ```{python}
 #| code-fold: true
@@ -161,9 +244,26 @@ for _, row in df.iterrows():
 
 print(smallest_distance)
 ```
+
+All distances are nonnegative. If we start at zero, no distance can pass the strict less-than test. Starting at infinity allows the first finite distance to become our current minimum.
+
+The first row differs from the new observation by $[-1,-2,-1]$. Its distance is $\sqrt{6} \approx 2.45$. Here's the complete trace.
+
+| Row | Squared differences added together | Distance | Minimum so far |
+|---:|---|---:|---:|
+| 0 | $1+4+1=6$ | 2.45 | 2.45 |
+| 1 | $4+1+16=21$ | 4.58 | 2.45 |
+| 2 | $36+36+9=81$ | 9.00 | 2.45 |
+| 3 | $25+9+100=134$ | 11.58 | 2.45 |
+
+The first row happens to be closest. We had to check the remaining rows to establish that.
+
+</details>
 :::
 
-We can find the same answer by using the min() method if we calculate all the distances beforehand. One of the benefits of arrays in NumPy is the ability to perform operations on every object in the array.
+### Calculating one distance per row
+
+NumPy lets us perform the same calculation for every row at once. Before reading the output, predict the shape of `distances`. How many distances should four observations produce?
 
 ```{python}
 unknown = np.array([46,74,121])
@@ -174,12 +274,42 @@ distances = np.linalg.norm( patients.to_numpy() - unknown,
 print(distances.min())
 ```
 
-What about finding the two closest points?
+| Expression | Shape | Meaning |
+|---|---|---|
+| `patients.to_numpy()` | `(4, 3)` | Four rows with three features each |
+| `unknown` | `(3,)` | One value per feature |
+| `patients.to_numpy() - unknown` | `(4, 3)` | One difference vector per row |
+| `np.linalg.norm(..., axis=1)` | `(4,)` | One length per row |
 
-Most of our code can be reused, but we will need to keep track of the second smallest distance.
+Subtracting the same three values from every row is an example of **broadcasting**. The argument `axis=1` tells NumPy to combine the entries across the columns of each row. Without the axis argument, the default norm of this two-dimensional array would give us a single number for the whole table.
 
-::: practice-box
-Try developing this on your own using the solution to the single closest point.
+### Which row produced the minimum?
+
+Both solutions so far give us the smallest distance. The loop uses `_` in place of the row label because it never uses that label. If we want to retrieve the observation as well, we need to preserve the connection between the distances and the rows.
+
+::: {.core-box}
+For a one-dimensional array of distances in the original row order, `distances.min()` answers *how close?* and `distances.argmin()` answers *at which position?* Use that position with `iloc` to retrieve the corresponding row.
+
+```python
+position = distances.argmin()
+print(position)
+print(patients.iloc[position])
+```
+
+Here we get position 0, the row containing 45, 72, and 120. If several entries share the minimum, `argmin()` returns the first position where it occurs.
+:::
+
+### Keeping the two smallest distances
+
+::: {.practice-box}
+**2. Find the two nearest distances**
+
+Modify the running-minimum loop to keep the two smallest distances from different rows. Assume at least two rows are available. If two rows are equally close, keep both distances.
+
+What happens to the previous minimum when we find a new one? Test your reasoning with distances arriving in the order 5, 8, 3.
+
+<details>
+<summary>Check your reasoning and result</summary>
 
 ```{python}
 #| code-fold: true
@@ -197,17 +327,23 @@ for _, row in patients.iterrows():
     elif d < second_smallest_distance:
         second_smallest_distance = d
 ```
+
+When a new minimum appears, save the old minimum in second place **before** replacing it. Otherwise we lose a value we still need.
+
+| Incoming distance | Smallest | Second smallest |
+|---:|---:|---:|
+| 5 | 5 | $\infty$ |
+| 8 | 5 | 8 |
+| 3 | 3 | 5 |
+
+If a distance equals the current minimum, it can still take second place through the `elif` branch. For our four observations, the two saved distances are $\sqrt{6}$ and $\sqrt{21}$. The loop stores both values. To display them, use `print(smallest_distance, second_smallest_distance)`.
+
+</details>
 :::
 
-What about finding the three closest points?
+### Finding several neighbors
 
-We now need to have conditions that handle:
-
-- the observation is the smallest overall
-- the observation is the second smallest overall
-- the observation is the third smallest overall
-
-We need a better solution than continuing to create conditional statements. What we can do is collect all the distances in a list, then sort the list.
+What if we need the three closest observations? We could add a third variable and another set of conditions. For a small table, it's simpler to collect the distances and sort them.
 
 ```{python}
 unknown = np.array([46,74,121])
@@ -223,7 +359,7 @@ distances.sort()
 print(distances)
 ```
 
-Again, we can simply the code needed by leveraging the capability in NumPy to operate across an entire array.
+The list method `sort()` changes the list in place. We can also calculate the distances in NumPy and use `np.sort()` to produce a sorted array.
 
 ```{python}
 distances = np.linalg.norm( df.to_numpy() - unknown,
@@ -235,43 +371,26 @@ distances = np.sort(distances)
 print(distances)
 ```
 
-### Not Every Feature Needs to Count Equally
+Both versions give us the distances in increasing order. Sorting the distances alone loses the original row positions. In this particular example the rows happen to be in nearest-to-farthest order already, so the problem is easy to miss.
 
-Suppose we have two data points with the following features:
+If we need the actual observations, we can sort their **positions** instead. Recalculate the distances in the original row order before calling `argsort()`.
 
-- **Age** = 45 and **Income** = \$900,000
+```python
+distances = np.linalg.norm(patients.to_numpy() - unknown, axis=1)
+positions = np.argsort(distances)
+nearest_three = positions[:3]
 
-- **Age** = 46 and **Income** = \$901,000
+print(patients.iloc[nearest_three])
+print(distances[nearest_three])
+```
 
-In terms of raw numbers, income dominates because the units are much larger.
+The same three positions select the rows and their corresponding distances. We can change the number of neighbors by changing the slice.
 
-Does a difference of \$1,000 matter more than a year of age? It depends, but this is is why we often rescale data before measuring distance. This is outside of the scope of this course but is important in applications.
+## Images as vectors
 
-### Distance is everywhere.
+A grayscale image is a two-dimensional grid of intensities. Suppose we want to compare two images of handwritten digits. We could compare the pixels in the first row, then the second row, and so on. That is exactly the ordering we get from the default behavior of `flatten()` in NumPy.
 
-Finding similar customers, movie recommendations, fraud detection, facial recognition, spell checking are all calculating distances. Most of “AI” involves measuring distance as a core component. If you can turn it into a vector, you can measure distance.
-
-# Similarity Measures
-
-## Everything Can Become a Vector
-
-Once something is represented as a vector, we can compare it mathematically.
-
-| **Data** | **Vector**                       |
-|----------|----------------------------------|
-| Patient  | age, pulse, blood pressure       |
-| House    | bedrooms, bathrooms, square feet |
-| Image    | pixel brightness values          |
-| Music    | amplitude samples                |
-| Document | counts of different words        |
-
-## Images as Vectors
-
-For example, we can represent images as vectors fairly easily. Each image exists in two dimensions and we need some value to indicate the color or intensity. So something like a 3-tuple $x, y, i$ can be used to specify an individual pixel value.
-
-But a more convenient representation from a programming perspective is to flatten these values down into a single vector. If we keep a consistent way of ordering the values in the vector, then this directly corresponds to the pixel location and we only need to keep track of the intensity.
-
-The image below holds a (fairly crude) version of the number seven. We then can transform it into a flattened vector simply by merging all the individual arrays into one large array.
+The figure shows an $8 \times 8$ image of a seven alongside its 64 entries in a one-dimensional array. Before looking at the right panel, predict the values of the first eight entries from the top row of the image.
 
 ```{python}
 #| code-fold: true
@@ -311,9 +430,21 @@ plt.tight_layout()
 plt.show()
 ```
 
-## Direction and Magnitude
+The first eight values are all 1. In the next row, the only 1 is in column 6, counting from zero. Its position in the flattened array is $1 \times 8 + 6 = 14$.
 
-Looking at the plot we can see that vector A points in the same direction as vector B. But vectors A and C are much closer according to Euclidean distance.
+For these binary images, each matching pixel contributes zero to the squared Euclidean distance. Each differing pixel contributes one. If two images differ in nine pixel positions, their Euclidean distance is $\sqrt{9}=3$.
+
+What if we shift the seven one pixel to the right? We might still recognize it immediately, even though many corresponding pixels now differ. The distance measures agreement at fixed pixel locations. Whether that captures what we mean by similar handwriting is a separate question.
+
+## Direction and magnitude
+
+Consider three vectors drawn from the origin.
+
+$$
+A=[1,1], \qquad B=[4,4], \qquad C=[-1,1].
+$$
+
+Which endpoint is closer to the tip of $A$? Which arrow points in the same direction as $A$? Try answering both questions from the plot before calculating anything.
 
 ```{python}
 #| code-fold: true
@@ -353,6 +484,10 @@ ax.set_aspect("equal")
 plt.show()
 ```
 
+### Comparing the endpoints
+
+The vector $B$ is four times $A$. Their endpoints differ by 3 units along each axis. Moving from the tip of $A$ to the tip of $C$ requires only a horizontal movement of 2 units.
+
 ```{python}
 A = np.array([1,1])
 B = np.array([4,4])
@@ -362,14 +497,14 @@ print(f'A - B = {np.linalg.norm(A - B)}')
 print(f'A - C = {np.linalg.norm(A - C)}')
 ```
 
-Changing to Manhattan distance, we see that A and B are even further apart than Euclidean.
+The printed labels `A - B` and `A - C` identify the differences whose lengths we calculated. The Euclidean distances are $\sqrt{18} \approx 4.24$ and $2$, respectively. What happens if we use Manhattan distance?
 
 ```{python}
 print(f'A - B = {np.linalg.norm((A - B), ord = 1)}')
 print(f'A - C = {np.linalg.norm((A - C), ord = 1)}')
 ```
 
-A better way to approach this is to avoid distance and instead look at the angle between the two vectors. The closer the angle is to zero, the more the vectors point in the same direction. So, the closer the angle to zero, the more similar the vectors are.
+The distances are now 6 and 2. Both measures put $C$ closer to $A$. Yet $A$ and $B$ point in exactly the same direction. The segment in the next figure shows the separation of their endpoints.
 
 ```{python}
 #| code-fold: true
@@ -401,17 +536,29 @@ ax.set_aspect("equal")
 plt.show()
 ```
 
-### The Dot Product
+### The dot product
 
-Recall that the dot product (scalar product) measures how much one vector is aligned in the direction of another.
+Recall the geometric form of the dot product from Lecture 4. For nonzero vectors $u$ and $v$ with angle $\theta$ between them,
 
-This is best seen with the definition that uses the lengths of the vectors and the cosine of the angle between them:
+$$
+u \cdot v = \lVert u \rVert\,\lVert v \rVert \cos\theta.
+$$
 
-$$u \cdot v = |u| |v| \cos{\theta}$$
+If we want to compare directions, we can divide out the two magnitudes. The result gives us the cosine of the angle directly. We don't need to calculate the angle itself.
 
-### Cosine Similarity
+### Cosine similarity
 
-From this form of the dot product definition, we can simultaneously find the angle between the vectors and translate it to a convenient range.
+::: {.core-box}
+For two nonzero real vectors, **cosine similarity** is
+
+$$
+S(u,v) = \frac{u \cdot v}{\lVert u \rVert\,\lVert v \rVert}.
+$$
+
+Multiplying either vector by a positive scalar leaves its direction unchanged. Its cosine similarity with the other vector therefore stays the same. The zero vector has no direction, so this formula is undefined if either magnitude is zero.
+:::
+
+The next figure shows $A$ and $C$. The angle between them is a right angle. What should their dot product be?
 
 ```{python}
 #| code-fold: true
@@ -444,13 +591,14 @@ ax.set_aspect("equal")
 plt.show()
 ```
 
-By a simple rearrangement of the dot product definition we have:
+For $A$ and $C$, we get $1(-1)+1(1)=0$. For $A$ and $B$, the dot product is 8. Dividing by the magnitudes gives us
 
-$$\cos(\theta) = \frac{u \cdot v}{|u||v|}$$
-
-With our cosine similarity definition, we can now calculate the similarity between two vectors in a way that ignores differences in magnitude and considers only direction.
-
-Looking at our original vectors, we see that the results of cosine similarity are better matched to our intuition of how far the vectors are apart.
+$$
+\begin{aligned}
+S(A,B) &= \frac{8}{\sqrt{2}\sqrt{32}} = 1, \\[4pt]
+S(A,C) &= \frac{0}{\sqrt{2}\sqrt{2}} = 0.
+\end{aligned}
+$$
 
 ```{python}
 def similarity(A,B):
@@ -465,25 +613,53 @@ print(f'Cosine similarity between A and B: {similarity(A, B)}\n')
 print(f'Cosine similarity between A and C: {similarity(A, C)}')
 ```
 
-Note that a cosine similarity of -1 means the two vectors are closely related, they are just in opposite directions.
+You may see `0.9999999999999998` for the first result. Recall the small floating-point discrepancy we saw when rotating a vector in Lecture 10. The exact value here is 1.
 
-If we had vectors of words, **good** and **bad** are related words, one is the opposite of the other. These words would likely have a cosine similarity of about -1.
+::: {.reference-box}
+| Cosine similarity | Geometric interpretation |
+|---:|---|
+| $1$ | Same direction |
+| Between $0$ and $1$ | Acute angle |
+| $0$ | Perpendicular directions |
+| Between $-1$ and $0$ | Obtuse angle |
+| $-1$ | Opposite directions |
 
-| **Cosine Similarity** | **Meaning**          |
-|-----------------------|----------------------|
-| 1                     | Same direction       |
-| 0.8                   | Very similar         |
-| 0                     | Unrelated directions |
-| -1                    | Opposite directions  |
+These are geometric statements. A value of zero by itself doesn't establish that two observations are unrelated. A value of $-1$ doesn't imply that two words are antonyms. For example, vectors of ordinary word counts have no negative entries, so their cosine similarity cannot be negative when defined.
+:::
 
-If we had vectors of the words, **good** and **brick**, there is no obvious relationship between the two. As these words are unrelated, we would expect a cosine similarity around zero.
+## Comparing measures
 
-## Comparing Measures
+::: {.example-box}
+**Which cart trial is the better match?**
 
-Different measures answer different questions and one measure is not always better than another.
+Today's positions were $[1,2,3]$. Trial A recorded $[2,4,6]$, and trial B recorded $[1,2,4]$. Let's calculate all three measures for the same pairs.
 
-| Question                                          | Measure            |
-|---------------------------------------------------|--------------------|
-| How far apart are these vectors?                  | Euclidean Distance |
-| How much do they differ coordinate-by-coordinate? | Manhattan Distance |
-| Do they point in the same direction?              | Cosine Similarity  |
+```python
+today = np.array([1, 2, 3])
+trial_a = np.array([2, 4, 6])
+trial_b = np.array([1, 2, 4])
+
+for trial in [trial_a, trial_b]:
+    difference = today - trial
+    print(np.linalg.norm(difference),
+          np.linalg.norm(difference, ord=1),
+          similarity(today, trial))
+```
+
+| Compared with today | Euclidean distance | Manhattan distance | Cosine similarity |
+|---|---:|---:|---:|
+| Trial A | $\sqrt{14} \approx 3.74$ | 6 | 1 |
+| Trial B | 1 | 1 | $17/\sqrt{294} \approx 0.991$ |
+
+If we want to reproduce the measured positions as closely as possible, both distances favor **trial B**. If we allow the entire position record to be scaled by a positive factor, **trial A** is an exact directional match. Dividing each of its positions by two reproduces today's record.
+
+The two trials give different answers because we changed what counts as a good match.
+:::
+
+| Question | Measure | Better match |
+|---|---|---|
+| How far apart are the points along a straight line in feature space? | Euclidean distance | Smaller value |
+| What is the sum of the absolute differences across features? | Manhattan distance | Smaller value |
+| How closely do the directions agree? | Cosine similarity | Larger value |
+
+At the start of the course, we asked whether a program had worked simply because it ran and printed a number. Here we have three calculations that all run correctly. To decide which result to report, we still need to explain what each coordinate represents, which differences matter, and what we intend to do with the answer.
