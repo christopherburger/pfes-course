@@ -1,37 +1,54 @@
 ---
 title: "12: Sets"
 format: html
+toc-depth: 2
 ---
 
-## 
+In Lecture 11, we recorded the cart identifier at the end of each trial.
 
-## Sets
+```python
+cart_log = ["A", "B", "A", "C", "A"]
+```
 
-A **set** in Python is an object that stores a collection of data much in the same way as a set in mathematics is defined.
+We used a dictionary to count how many times each cart ran. Suppose we have a simpler question. **Which carts did we test?**
 
-- All items must be unique
-- There is no order to the elements
-- Elements can be of different data types
+```python
+tested = set(cart_log)
+print(tested)
+```
 
-## Creating a Set
+The result contains `"A"`, `"B"`, and `"C"`. Cart A appears once even though we ran it three times. Can we tell from `tested` which cart ran first? Could we reconstruct the original log?
 
-For an empty set, use the `set()` function.
+## Choosing a collection {#sets}
 
-For a non-empty set, call `set(argument)` where *argument* is an object that contains iterable elements.
+A **set** is an unordered collection of distinct elements. We can use the same five observations to answer different questions depending on what information we keep.
 
-- *argument* can be something like a list, string, or tuple
+| Question | Collection | Expression | Result |
+|---|---|---|---|
+| How many trials did we run? | List | `len(cart_log)` | `5` |
+| How often did cart A run? | Dictionary of counts from Lecture 11 | `counts["A"]` | `3` |
+| How many distinct carts ran? | Set | `len(tested)` | `3` |
+| Did cart B run? | Set | `"B" in tested` | `True` |
 
-- If *argument* is a string, each character becomes a set element
+::: {.core-box}
+A set records **membership**. Converting a list to a set loses the original order and the number of occurrences of each element. Keep the original measurements if either matters.
 
-  - For set of strings, pass them to the function as a list
+For instance, two trials can have the same elapsed time. Removing repeated times before calculating an average would give each distinct time equal weight, even if one time occurred much more often.
+:::
 
-- If *argument* contains duplicates, only one of the duplicates will appear in the set
+### Creating a set
+
+We can write a nonempty set by placing its elements inside braces, as in `{1, 2, 3}`. We can also pass an iterable such as a list, tuple, string, or range to `set()`.
 
 ```{python}
 numbers = set(list(range(1,6)))
 
 print(numbers)
 ```
+
+We first created a list of the integers 1 through 5. Since a range is already iterable, `set(range(1, 6))` would give us the same set.
+
+Now predict how many elements we'll get from the following five entries.
 
 ```{python}
 numbers = set([1,1,2,3,5])
@@ -39,7 +56,7 @@ numbers = set([1,1,2,3,5])
 print(numbers)
 ```
 
-Like many other objects in Python that we can iterate through, we can find the number of elements in a set using the `len` function.
+There are four distinct elements. The two occurrences of `1` contribute just one member to the set. As with other collections, we can use `len()` to count the elements. Here we return to the original five distinct integers.
 
 ```{python}
 numbers = set(list(range(1,6)))
@@ -47,23 +64,27 @@ numbers = set(list(range(1,6)))
 print(len(numbers))
 ```
 
-## Mutability
+::: {.note-box}
+To start with an empty set, use `set()`. The expression `{}` creates an empty dictionary.
 
-Sets are mutable objects just like lists, so we are able to add and remove elements associated with a set. However, since sets do not have order, there are not quite as many methods to do so since we are unable to use indices to specify a location in the set.
+Also pay attention to what we pass into `set()`. The expression `set("A12")` takes the string one character at a time, giving us three elements. Both `{"A12"}` and `set(["A12"])` give us one element, the complete trial identifier.
+:::
 
-### Adding Elements
+## Changing a set {#mutability}
 
-- `add`**:** adds an element to a set
+A set is **mutable**. We can add and remove elements after creating it. As with dictionary keys, individual set elements must be **hashable**. Strings, integers, and tuples of integers work well. A list cannot be an element of a set.
 
-- `update`**:** adds multiple elements to a set
+### Adding elements
 
-  - Argument must be a sequence containing iterable elements, and each of the elements is added to the set
+Let's start with the integers 1 through 5.
 
 ```{python}
 numbers = set(list(range(1,6)))
 
 print(numbers)
 ```
+
+The method `add()` takes one element. We can even add a string to a set that already contains integers.
 
 ```{python}
 numbers.add('six')
@@ -71,11 +92,17 @@ numbers.add('six')
 print(numbers)
 ```
 
+The string `'six'` is one new element. Adding it a second time would leave the set unchanged. The integer `6` would be a different element.
+
+Now start over with the original set.
+
 ```{python}
 numbers = set(list(range(1,6)))
 
 print(numbers)
 ```
+
+The method `update()` takes the individual elements from an iterable and adds them to the set.
 
 ```{python}
 numbers.update(['six','seven',8, 9])
@@ -83,20 +110,17 @@ numbers.update(['six','seven',8, 9])
 print(numbers)
 ```
 
-The order you see from the print statement can change if you rerun the code. Remember that sets have no inherent order, this is just a visual representation of the contents.
+The difference between these methods is particularly easy to see with a string. Suppose we start with an empty set `s` in each case.
 
-### Deleting Elements
+| Statement | What gets added? | `len(s)` afterward |
+|---|---|---:|
+| `s.add("A12")` | The complete identifier | 1 |
+| `s.update("A12")` | The characters `"A"`, `"1"`, and `"2"` | 3 |
+| `s.update(["A12", "B07"])` | Two complete identifiers | 2 |
 
-`remove`and `discard` methods: delete the specified item from the set
+### Removing elements
 
-- The item that should be deleted is passed to both methods as an argument
-
-These methods act differently when the specified item is not found in the set.
-
-- `remove` method raises a `KeyError` exception
-- `discard` method does not raise an exception
-
-`clear` method: deletes all the elements of the set
+Suppose the number 1 was entered by mistake. The method `remove()` deletes it from the set.
 
 ```{python}
 numbers = set(list(range(1,6)))
@@ -106,6 +130,8 @@ numbers.remove(1)
 print(numbers)
 ```
 
+What happens if we try to remove 6? Look back at the set we created immediately above.
+
 ```{python}
 try:
      numbers.remove(6)
@@ -114,6 +140,10 @@ try:
 except Exception as e:
      print(e)
 ```
+
+The integer `6` is absent, so `remove(6)` raises a `KeyError`. The `except` block displays the missing value. We'll look more closely at how this works in the next lecture.
+
+Let's repeat the same two operations with `discard()`.
 
 ```{python}
 numbers = set(list(range(1,6)))
@@ -129,17 +159,21 @@ numbers.discard(6)
 print(numbers)
 ```
 
-## Using the `for` Loop, `in`, and `not in` Operators with Sets
+The first call removes 1. The second leaves the set unchanged and execution continues. Which method should we use?
 
-A `for` loop can be used to iterate over elements in a set.
+::: {.reference-box}
+| What do we intend? | Method | If the element is absent |
+|---|---|---|
+| Remove an element we expect to find. | `s.remove(x)` | Raises `KeyError` |
+| Make sure an element is absent. | `s.discard(x)` | Leaves the set unchanged |
+| Empty the entire set. | `s.clear()` | Also works on an empty set |
 
-- General format: `for item in set`
+All three methods change the existing set in place. Use `s.clear()` on its own. Writing `s = s.clear()` would assign `None` to `s`.
+:::
 
-The loop iterates once for each element in the set.
+### Membership and traversal
 
-The `in` operator can be used to test whether a value exists in a set.
-
-Similarly, the `not in` operator can be used to test whether a value does not exist in a set.
+The expression `3 in numbers` tests whether 3 is a member of the set. We can ask the opposite question with `3 not in numbers`. If we want to visit every member, we can use a `for` loop.
 
 ```{python}
 numbers = set(list(range(1,6)))
@@ -148,23 +182,38 @@ for i in numbers:
      print(i)
 ```
 
-## Set Operations
+The loop visits each element once. The integers may appear to be in increasing order in this example, but Python makes no promise about the order of a set. There is no first position we can retrieve with `numbers[0]`.
 
-For all the following set operations, the output of these methods returns a new set.
+If we need to report these integers in increasing order, `sorted(numbers)` gives us a sorted list and leaves the set alone.
+
+## Comparing two collections {#set-operations}
+
+Suppose two instruments record the same experiment. One records distance and the other records elapsed time. Each instrument saves a trial identifier along with its measurement. Before calculating speeds, we want to find out which trials have both readings.
+
+::: {.example-box}
+**Checking two instrument logs**
+
+Let $A$ contain the trial IDs in the distance log and $B$ contain the trial IDs in the time log.
+
+$$
+A = \{1, 2, 3\}, \qquad B = \{2, 3, 4\}.
+$$
+
+| Trial ID | Distance recorded? | Time recorded? |
+|---:|:---:|:---:|
+| 1 | Yes | No |
+| 2 | Yes | Yes |
+| 3 | Yes | Yes |
+| 4 | No | Yes |
+
+Each instrument recorded three trials. Does that mean we can calculate three speeds? Only trials 2 and 3 appear in both logs. We still need to check that the recorded times are positive.
+:::
+
+We'll use these same two sets for the next four calculations. Each operation produces a new set and leaves the original sets unchanged.
 
 ### Union
 
-The **union** of two sets is the set that contains all the elements of both sets.
-
-To find the union of two sets:
-
-- Use the `union` method
-
-  - Format: `set1.union(set2)`
-
-- Use the `|` operator
-
-  - Format: `set1 | set2`
+Which trials appear in **at least one** log? The **union** $A \cup B$ includes a trial if it belongs to $A$, to $B$, or to both.
 
 ```{python}
 A = {1,2,3}
@@ -174,19 +223,11 @@ B = {2,3,4}
 print(A | B)
 ```
 
+We have four distinct trial IDs across the two logs. Adding the two lengths would give six because we'd count trials 2 and 3 twice.
+
 ### Intersection
 
-The **intersection** of two sets is the set that contains only the elements found in both sets.
-
-To find the intersection of two sets:
-
-- Use the `intersection` method
-
-  - Format: `set1.intersection(set2)`
-
-- Use the `&` operator
-
-  - Format: `set1 & set2`
+Which trials appear in **both** logs? The **intersection** $A \cap B$ keeps just the IDs shared by the two instruments.
 
 ```{python}
 A = {1,2,3}
@@ -196,19 +237,11 @@ B = {2,3,4}
 print(A & B)
 ```
 
+The result is $\{2,3\}$. These are the trials for which we can pair a distance with a time. Remember the distinction between the identifiers and the measurements. We'll need the original logs to retrieve the actual readings.
+
 ### Difference
 
-The difference of two sets is the set that contains the elements that appear in the first set but do not appear in the second set.
-
-To find the difference of two sets:
-
-- Use the difference method
-
-  - Format: `set1.difference(set2)`
-
-- Use the `-` operator
-
-  - Format: `set1 - set2`
+Which trials have a distance reading but no elapsed time? Start with the distance log and exclude any trial that also appears in the time log. This gives us the **difference** $A \setminus B$.
 
 ```{python}
 A = {1,2,3}
@@ -218,19 +251,11 @@ B = {2,3,4}
 print(A - B)
 ```
 
-### Symmetric Difference
+Only trial 1 is missing a time. Reversing the order answers a different question. The expression `B - A` gives us `{4}`, the trial missing a distance.
 
-The symmetric difference of two sets is the set that contains the elements that are not shared by the two sets.
+### Symmetric difference
 
-To find the symmetric difference of two sets:
-
-- Use the `symmetric_difference` method
-
-  - Format: `set1.symmetric_difference(set2)`
-
-- Use the `^` operator
-
-  - Format: `set1 ^ set2`
+Suppose we want to send someone a list of all the trials that need investigation. We want an ID if it appears in **exactly one** of the two logs. This is the **symmetric difference** $A \triangle B$.
 
 ```{python}
 A = {1,2,3}
@@ -240,19 +265,47 @@ B = {2,3,4}
 print(A ^ B)
 ```
 
-## Subsets and Supersets
+The result is $\{1,4\}$. We could obtain the same set by combining the two differences.
 
-Set A is **subset** of set B if all the elements in set A are included in set B
+$$
+A \triangle B = (A \setminus B) \cup (B \setminus A).
+$$
 
-To determine whether set A is subset of set B
+The symmetric difference tells us which trials have a missing record. To identify *which instrument* is missing each record, keep the two differences separate.
 
-- Use the `issubset` method
+::: {.core-box}
+For a particular trial ID `t`, we can connect each set operation to the Boolean logic we studied in Lecture 7.
 
-  - Format: `setA.issubset(setB)`
+| Set operation | Include `t` when this condition is true |
+|---|---|
+| Union | `(t in A) or (t in B)` |
+| Intersection | `(t in A) and (t in B)` |
+| Difference $A \setminus B$ | `(t in A) and (t not in B)` |
+| Symmetric difference | `(t in A) != (t in B)` |
 
-- Use the \<`=` operator
+In the last row, the two membership tests must give different answers. Exactly one of them must be true.
+:::
 
-  - Format: `setA <= setB`
+::: {.reference-box}
+| Operation | Operator | Method | Result for the two logs |
+|---|---|---|---|
+| Union | `A | B` | `A.union(B)` | `{1, 2, 3, 4}` |
+| Intersection | `A & B` | `A.intersection(B)` | `{2, 3}` |
+| Difference | `A - B` | `A.difference(B)` | `{1}` |
+| Symmetric difference | `A ^ B` | `A.symmetric_difference(B)` | `{1, 4}` |
+
+Use `A & B` to construct the intersection. The expression `A and B` applies Python's logical operator to the two objects. With these two nonempty sets, it returns `B`, which also contains trial 4.
+:::
+
+## Subsets and supersets
+
+Suppose we only need to know whether every trial in the time log also has a distance reading. We can answer that question with a Boolean value.
+
+### Is every member included?
+
+We say $B$ is a **subset** of $A$, written $B \subseteq A$, if every element of $B$ belongs to $A$. In Python we write `B <= A`.
+
+In the next two examples, the distance log stays the same and we change the time log. Look for a single trial that would make the answer false.
 
 ```{python}
 A = {1,2,3}
@@ -262,6 +315,8 @@ B = {3,4}
 print(B <= A)
 ```
 
+Trial 4 belongs to `B` but is missing from `A`. That one counterexample is enough to make `B <= A` false. Now remove trial 4 from the time log.
+
 ```{python}
 A = {1,2,3}
 
@@ -270,17 +325,11 @@ B = {3}
 print(B <= A)
 ```
 
-Set A is **superset** of set B if it contains all the elements of set B
+The only member of `B` is 3, and 3 belongs to `A`. The result is true. It doesn't matter that `A` also contains trials 1 and 2.
 
-To determine whether set A is superset of set B
+### Asking the same question from the other side
 
-- Use the `issuperset` method
-
-  - Format: *`setA`*`.issuperset(setB)`
-
-- Use the `>=` operator
-
-  - Format: *`setA`*`>= setB`
+If $B$ is a subset of $A$, then $A$ is a **superset** of $B$. We write $A \supseteq B$ in mathematics and `A >= B` in Python. Compare the next two outputs with the preceding two.
 
 ```{python}
 A = {1,2,3}
@@ -298,13 +347,26 @@ B = {3}
 print(A >= B)
 ```
 
-## Set Comprehensions
+The answers are again `False` and `True`. We reversed the order of the sets and the direction of the comparison together.
 
-Set comprehension: a concise expression that creates a new set by iterating over the elements of a sequence. Set comprehensions are written just like list comprehensions, except that a set comprehension is enclosed in curly braces `{}` instead of brackets `[]`
+::: {.reference-box}
+| Question | Python | Equivalent test |
+|---|---|---|
+| Does `A` contain the individual ID 3? | `3 in A` | `{3} <= A` |
+| Is every member of `B` in `A`? | `B <= A` | `B.issubset(A)` |
+| Does `A` contain every member of `B`? | `A >= B` | `A.issuperset(B)` |
+| Do the two sets have exactly the same members? | `A == B` | `A ^ B == set()` |
 
-### Examples 
+The comparison `B <= A` allows equality. Use `B < A` for a **proper subset**, meaning that `A` must contain at least one additional element. The corresponding proper superset test is `A > B`.
+:::
 
-Making a copy of a set
+Return to our original logs. Each contained three IDs, yet neither was a subset of the other. Comparing `len(A)` with `len(B)` alone would have missed both incomplete trials.
+
+## Set comprehensions
+
+A **set comprehension** builds a set from an iterable. We use braces as we did with dictionary comprehensions, but we provide just one expression for each element. There is no key–value pair.
+
+### Copying a set
 
 ```{python}
 set1 = set([1, 2, 3, 4, 5])
@@ -314,7 +376,11 @@ set2 = {item for item in set1}
 print(id(set1),id(set2))
 ```
 
-Creating a set that contains the squares of the numbers stored in another set
+The identifiers differ because the comprehension created a separate set. The sets have the same members, so `set1 == set2` is true. We could also make a copy with `set2 = set1.copy()`.
+
+### Transforming the elements
+
+Replace `item` before the `for` clause with `item**2` to keep the square of each number.
 
 ```{python}
 set1 = set([1, 2, 3, 4, 5])
@@ -324,7 +390,11 @@ set2 = {item**2 for item in set1}
 set2
 ```
 
-Copying the numbers in a set that are less than 10
+The squares are 1, 4, 9, 16, and 25. Would squaring five distinct inputs always produce five distinct results? Consider `{-2, -1, 0, 1, 2}`. Both $-2$ and $2$ give us $4$, and both $-1$ and $1$ give us $1$. The resulting set has only three members, $\{0,1,4\}$.
+
+### Selecting elements with a condition
+
+We can add an `if` clause to keep only the elements that pass a test. Predict which values will remain in the next example.
 
 ```{python}
 set1 = set([1, 20, 2, 40, 3, 50])
@@ -333,3 +403,33 @@ set2 = {item for item in set1 if item < 10}
 
 set2
 ```
+
+The result contains 1, 2, and 3. If you're working in a script, use `print(set2)` to display it.
+
+### Combining sets with dictionaries
+
+Let's finish the instrument check using dictionaries that map trial IDs to measurements. We now have enough information to investigate both missing records and unusable readings.
+
+```python
+distance_m = {1: 12, 2: 12, 3: 12}
+time_s = {2: 3, 3: 0, 4: 4}
+
+distance_ids = set(distance_m)
+time_ids = set(time_s)
+paired = distance_ids & time_ids
+usable = {trial for trial in paired if time_s[trial] > 0}
+
+print(paired)
+print(usable)
+```
+
+Recall that iterating over a dictionary gives us its keys. That's why `set(time_s)` contains the trial IDs rather than the elapsed times.
+
+| Trial | What the records tell us |
+|---:|---|
+| 1 | The time is missing. |
+| 2 | Both readings are present. The average speed is $12/3 = 4$ m/s. |
+| 3 | Both readings are present, but the recorded time is zero. |
+| 4 | The distance is missing. |
+
+The intersection gave us two paired trials. Checking the times left one usable trial. We needed the sets to establish which records were present and the dictionaries to inspect the measurements themselves.

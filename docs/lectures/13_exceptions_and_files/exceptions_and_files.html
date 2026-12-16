@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -74,6 +109,49 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../custom.css">
 </head>
@@ -257,39 +335,12 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#introduction-to-file-input-and-output" id="toc-introduction-to-file-input-and-output" class="nav-link active" data-scroll-target="#introduction-to-file-input-and-output">Introduction to File Input and Output</a></li>
-  <li><a href="#types-of-files" id="toc-types-of-files" class="nav-link" data-scroll-target="#types-of-files">Types of Files</a></li>
-  <li><a href="#file-access-methods" id="toc-file-access-methods" class="nav-link" data-scroll-target="#file-access-methods">File Access Methods</a></li>
-  <li><a href="#file-objects" id="toc-file-objects" class="nav-link" data-scroll-target="#file-objects">File Objects</a></li>
-  <li><a href="#opening-a-file" id="toc-opening-a-file" class="nav-link" data-scroll-target="#opening-a-file">Opening a File</a>
   <ul class="collapse">
-  <li><a href="#specifying-the-location-of-a-file" id="toc-specifying-the-location-of-a-file" class="nav-link" data-scroll-target="#specifying-the-location-of-a-file">Specifying the Location of a File</a></li>
-  </ul></li>
-  <li><a href="#writing-data-to-a-file" id="toc-writing-data-to-a-file" class="nav-link" data-scroll-target="#writing-data-to-a-file">Writing Data to a File</a>
-  <ul class="collapse">
-  <li><a href="#concatenating-a-newline-to-and-stripping-it-from-a-string" id="toc-concatenating-a-newline-to-and-stripping-it-from-a-string" class="nav-link" data-scroll-target="#concatenating-a-newline-to-and-stripping-it-from-a-string">Concatenating a Newline to and Stripping it From a String</a></li>
-  </ul></li>
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a></li>
-  <li><a href="#reading-data-from-a-file" id="toc-reading-data-from-a-file" class="nav-link" data-scroll-target="#reading-data-from-a-file">Reading Data From a File</a>
-  <ul class="collapse">
-  <li><a href="#file-pointers" id="toc-file-pointers" class="nav-link" data-scroll-target="#file-pointers">File Pointers</a></li>
-  <li><a href="#using-pythons-for-loop-to-read-lines" id="toc-using-pythons-for-loop-to-read-lines" class="nav-link" data-scroll-target="#using-pythons-for-loop-to-read-lines">Using Python’s for Loop to Read Lines</a></li>
-  </ul></li>
-  <li><a href="#appending-data-to-an-existing-file" id="toc-appending-data-to-an-existing-file" class="nav-link" data-scroll-target="#appending-data-to-an-existing-file">Appending Data to an Existing File</a></li>
-  <li><a href="#combining-reading-and-writing" id="toc-combining-reading-and-writing" class="nav-link" data-scroll-target="#combining-reading-and-writing">Combining Reading and Writing</a></li>
-  <li><a href="#using-the-with-statement-to-open-files" id="toc-using-the-with-statement-to-open-files" class="nav-link" data-scroll-target="#using-the-with-statement-to-open-files">Using the <code>with</code> Statement to Open Files</a>
-  <ul class="collapse">
-  <li><a href="#opening-multiple-files" id="toc-opening-multiple-files" class="nav-link" data-scroll-target="#opening-multiple-files">Opening Multiple Files</a></li>
-  </ul></li>
-  <li><a href="#exception-handing" id="toc-exception-handing" class="nav-link" data-scroll-target="#exception-handing">Exception Handing</a>
-  <ul class="collapse">
-  <li><a href="#displaying-an-exceptions-default-error-message" id="toc-displaying-an-exceptions-default-error-message" class="nav-link" data-scroll-target="#displaying-an-exceptions-default-error-message">Displaying an Exception’s Default Error Message</a></li>
-  <li><a href="#handling-multiple-exceptions" id="toc-handling-multiple-exceptions" class="nav-link" data-scroll-target="#handling-multiple-exceptions">Handling Multiple Exceptions</a></li>
-  <li><a href="#the-else-clause" id="toc-the-else-clause" class="nav-link" data-scroll-target="#the-else-clause">The <code>else</code> Clause</a></li>
-  <li><a href="#the-finally-clause" id="toc-the-finally-clause" class="nav-link" data-scroll-target="#the-finally-clause">The <code>finally</code> Clause</a></li>
-  <li><a href="#what-if-an-exception-is-not-handled" id="toc-what-if-an-exception-is-not-handled" class="nav-link" data-scroll-target="#what-if-an-exception-is-not-handled">What If an Exception Is Not Handled?</a></li>
-  </ul></li>
+  <li><a href="#introduction-to-file-input-and-output" id="toc-introduction-to-file-input-and-output" class="nav-link active" data-scroll-target="#introduction-to-file-input-and-output">Working with files</a></li>
+  <li><a href="#writing-and-reading-text" id="toc-writing-and-reading-text" class="nav-link" data-scroll-target="#writing-and-reading-text">Writing and reading text</a></li>
+  <li><a href="#file-access-methods" id="toc-file-access-methods" class="nav-link" data-scroll-target="#file-access-methods">File position and appending</a></li>
+  <li><a href="#exception-handling" id="toc-exception-handling" class="nav-link" data-scroll-target="#exception-handling">Handling exceptions</a></li>
+  <li><a href="#reading-an-instrument-log" id="toc-reading-an-instrument-log" class="nav-link" data-scroll-target="#reading-an-instrument-log">Reading an instrument log</a></li>
   </ul>
 </nav>
     </div>
@@ -315,368 +366,484 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>At the end of Lecture 12 we had two dictionaries. One contained the distances our carts traveled and the other contained elapsed times. The trial identifiers let us match the measurements.</p>
+<p>How did we get those measurements into the dictionaries in the first place? If we run another 500 trials, we certainly don’t want to type them into our Python program. We’d like to read the files produced by the instruments.</p>
+<p>Suppose we open the timer log and find these three lines.</p>
+<pre class="text"><code>2,3
+3,0
+4,4</code></pre>
+<p>The first number on each line identifies a trial. The second gives its elapsed time in seconds. Trial 3 has a reading of zero. What would change if the instrument had recorded <code>3,error</code> instead? What if we couldn’t find the file at all?</p>
+<p>We’ll work through all three situations. Each calls for a different response.</p>
 <section id="introduction-to-file-input-and-output" class="level2">
-<h2 class="anchored" data-anchor-id="introduction-to-file-input-and-output">Introduction to File Input and Output</h2>
-<p>For a program to retain data between the times it is run, you must save the data. Data is saved to a <strong>file</strong> and then data can be retrieved and used at a later time.</p>
-<p>The process of saving data to a file is often called <strong>writing</strong> and the file the data is saved to is the <strong>output</strong> file. To retrieve the data, we <strong>read</strong> from an <strong>input</strong> file.</p>
-<p>File Input and Ouput can be summarized in three steps:</p>
-<ul>
-<li><p>Open the file</p></li>
-<li><p>Process the file</p></li>
-<li><p>Close the file</p></li>
-</ul>
+<h2 class="anchored" data-anchor-id="introduction-to-file-input-and-output">Working with files</h2>
+<p>The variables we create during a run of a program generally disappear when the program ends. A <strong>file</strong> lets us save information for a later run or share it with another program.</p>
+<p>Saving information to a file is called <strong>writing</strong>. Retrieving it is called <strong>reading</strong>. The timer log is an output file for the instrument that creates it and an input file for the program that calculates speeds.</p>
+<section id="types-of-files" class="level3">
+<h3 class="anchored" data-anchor-id="types-of-files">Text and binary files</h3>
+<p>Recall from Lecture 1 that computers store data as bits. The distinction we’ll use here concerns how Python interprets those bits.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>What Python gives us when we read</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Text</td>
+<td>Characters in a string</td>
+<td>A lab notebook saved as <code>.txt</code> or a table saved as <code>.csv</code></td>
+</tr>
+<tr class="even">
+<td>Binary</td>
+<td>A sequence of bytes</td>
+<td>A PNG image or an instrument’s binary data file</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>extension</strong> at the end of a filename gives us a clue about its format. Renaming an image from <code>plot.png</code> to <code>plot.txt</code> leaves the underlying data unchanged.</p>
+<p>We’ll work with text files and specify <code>encoding="utf-8"</code> so Python uses the same rules to convert between characters and bytes when we write and read our examples.</p>
 </section>
-<section id="types-of-files" class="level2">
-<h2 class="anchored" data-anchor-id="types-of-files">Types of Files</h2>
-<p>Data is stored in many formats, but in most cases we are concerned with two major types of files:</p>
-<ul>
-<li><strong>Text file</strong>: contains data that has been encoded as text (human readable).</li>
-<li><strong>Binary file</strong>: contains data that has been encoded in binary (not human readable).</li>
-</ul>
-<p>To simplify testing our code, we will focus almost entirely on text files for our discussion on File Input and Output.</p>
-<p>The filename <strong>extension</strong> is a short sequence of characters that appear at the end of a filename preceded by a period. The extension indicates the type of data stored in the file.</p>
-<ul>
-<li><p>The <code>.txt</code> extension indicates a text file.</p></li>
-<li><p>There are many extension names for binary files, but a common one is <code>.bin</code>.</p></li>
-</ul>
+<section id="where-does-python-look-for-a-file" class="level3">
+<h3 class="anchored" data-anchor-id="where-does-python-look-for-a-file">Where does Python look for a file?</h3>
+<p>If we ask Python to open <code>"times.txt"</code>, where does it look? A relative path starts in the program’s <strong>current working directory</strong>. Your IDE may choose the folder containing your script, the project folder, or another location.</p>
+<p>If a file appears to be missing, here’s a quick way to check where Python is looking.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Path.cwd())</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Path(<span class="st">"times.txt"</span>).resolve())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first line of output gives the working directory. The second gives the full path corresponding to the name we supplied. Seeing a path printed doesn’t establish that the file exists there. Compare it with the location where you saved the file.</p>
+</section>
+<section id="opening-a-file" class="level3">
+<h3 class="anchored" data-anchor-id="opening-a-file">Opening and closing a file</h3>
+<div class="core-box">
+<p>Working with a file involves three steps. <strong>Open</strong> it for the intended operation, <strong>process</strong> its contents, and <strong>close</strong> it when you’re finished.</p>
+<p>The function <code>open()</code> returns a <strong>file object</strong>. Through that object we can read, write, and keep track of our current position in the file. Opening a file doesn’t automatically load all its data into memory.</p>
+</div>
+<p>For example, once <code>times.txt</code> exists, we could read it like this.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span> <span class="op">=</span> <span class="bu">open</span>(<span class="st">"times.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>contents <span class="op">=</span> <span class="bu">file</span>.read()</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span>.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What happens if something goes wrong before we reach <code>file.close()</code>? We can use a <code>with</code> statement to have Python take care of closing the file.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"times.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    contents <span class="op">=</span> <span class="bu">file</span>.read()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(contents)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The indentation tells us which statements use the open file. When we leave the block, Python closes the file even if an exception interrupts the read. We can still use <code>contents</code> afterward because we already stored the text in a string.</p>
+</section>
+<section id="choosing-a-file-mode" class="level3">
+<h3 class="anchored" data-anchor-id="choosing-a-file-mode">Choosing a file mode</h3>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Intended operation</th>
+<th>If the file exists</th>
+<th>If the file is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"r"</code></td>
+<td>Read</td>
+<td>Start at the beginning.</td>
+<td>Raise <code>FileNotFoundError</code>.</td>
+</tr>
+<tr class="even">
+<td><code>"w"</code></td>
+<td>Write a fresh file</td>
+<td>Erase the contents immediately.</td>
+<td>Create the file.</td>
+</tr>
+<tr class="odd">
+<td><code>"a"</code></td>
+<td>Append</td>
+<td>Keep the contents and write at the end.</td>
+<td>Create the file.</td>
+</tr>
+</tbody>
+</table>
+<p>Creating a file assumes the containing directory exists and we have permission to write there.</p>
+</div>
+<div class="note-box">
+<p>Opening an existing file in <code>"w"</code> mode clears its contents <strong>before the first call to</strong> <code>write()</code>. Use a separate folder for these examples. Keep the original instrument logs somewhere else so that rerunning an exercise cannot overwrite them.</p>
+</div>
+</section>
+</section>
+<section id="writing-and-reading-text" class="level2">
+<h2 class="anchored" data-anchor-id="writing-and-reading-text">Writing and reading text</h2>
+<section id="writing-data-to-a-file" class="level3">
+<h3 class="anchored" data-anchor-id="writing-data-to-a-file">Writing one item per line</h3>
+<p>Let’s create a small file whose contents we can predict. What five values will <code>range(1, 6)</code> supply?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"example.txt"</span>, <span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.write(<span class="ss">f"Line </span><span class="sc">{</span>i<span class="sc">}</span><span class="ch">\n</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open <code>example.txt</code> in a text editor. You should see the following.</p>
+<pre class="text"><code>Line 1
+Line 2
+Line 3
+Line 4
+Line 5</code></pre>
+<p>The f-string converts each value of <code>i</code> to text. Unlike <code>print()</code>, the <code>write()</code> method doesn’t add a newline automatically. Without <code>\n</code>, the file would begin with <code>Line 1Line 2Line 3</code>.</p>
+<div class="practice-box">
+<p><strong>1. Write the odd integers</strong></p>
+<p>Create <code>numbers.txt</code> and write the odd integers from 1 through 15, one per line. How many lines should the file contain? Keep the file for the next exercise.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"numbers.txt"</span>, <span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">16</span>, <span class="dv">2</span>):</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.write(<span class="ss">f"</span><span class="sc">{</span>i<span class="sc">}</span><span class="ch">\n</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Starting at 1 and stepping by 2 produces eight integers. The last is 15 because <code>range()</code> excludes 16. Opening the file in <code>"w"</code> mode means a second run produces the same eight lines.</p>
+</details>
+</div>
+</section>
+<section id="reading-data-from-a-file" class="level3">
+<h3 class="anchored" data-anchor-id="reading-data-from-a-file">Reading data from a file</h3>
+<p>We can read a short file into one string with <code>read()</code>. For a large instrument log, we may want to work with just one line at a time.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"example.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(line.rstrip(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>for</code> loop takes successive lines from the file. Each line normally includes its terminating newline. If we simply wrote <code>print(line)</code>, we’d get that newline and the one supplied by <code>print()</code>. The result would look double-spaced.</p>
+<p>The call to <code>rstrip("\n")</code> removes the trailing newline from the string we display. It leaves the file unchanged. Another option is <code>print(line, end="")</code>, which lets the text from the file supply its own line breaks.</p>
+</section>
+<section id="recognizing-the-end-of-a-file" class="level3">
+<h3 class="anchored" data-anchor-id="recognizing-the-end-of-a-file">Recognizing the end of a file</h3>
+<p>The method <code>readline()</code> gives us one line each time we call it. At the end of a text file it returns the empty string, <code>""</code>. We can use that value as a sentinel, just as we did in Lecture 9.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"example.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> (line <span class="op">:=</span> <span class="bu">file</span>.readline()) <span class="op">!=</span> <span class="st">""</span>:</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(line.rstrip(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The parentheses make sure we store the line in <code>line</code> before comparing it with the empty string.</p>
+<div class="note-box">
+<p>A blank line and the end of a file are different. A blank line containing just a newline gives us <code>"\n"</code>. Reaching the end gives us <code>""</code>. If we strip the newline <em>before</em> testing for the end, the first blank line could stop our loop prematurely.</p>
+</div>
+<div class="practice-box">
+<p><strong>2. Read the numbers back</strong></p>
+<p>Read <code>numbers.txt</code> from the first exercise. Add one to each number before displaying it. What will the first and last numbers be? Will the file itself change?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"numbers.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        number <span class="op">=</span> <span class="bu">int</span>(line)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(number <span class="op">+</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We see the even integers from 2 through 16. The function <code>int()</code> accepts surrounding whitespace, including the trailing newline. The addition changes the value we display. The file still contains odd integers.</p>
+</details>
+</div>
+</section>
 </section>
 <section id="file-access-methods" class="level2">
-<h2 class="anchored" data-anchor-id="file-access-methods">File Access Methods</h2>
-<p>There are two primary ways to access data stored in file:</p>
-<ul>
-<li><strong>Sequential access</strong>: the file read sequentially from beginning to end and we cannot skip ahead</li>
-<li><strong>Direct access</strong>: we can jump directly to any piece of data in the file</li>
-</ul>
-</section>
-<section id="file-objects" class="level2">
-<h2 class="anchored" data-anchor-id="file-objects">File Objects</h2>
-<p>In Python the <strong>file object</strong> is the object associated with a specific file. Multiple files can be active at the same type and the file objects will each hold their respective file’s data. This object is referenced by a variable and we can use specific methods related to files to help read and write data to it.</p>
-</section>
-<section id="opening-a-file" class="level2">
-<h2 class="anchored" data-anchor-id="opening-a-file">Opening a File</h2>
-<p>Our first step is always opening a file. The <code>open</code> function creates a file object and associates it with that specific file.</p>
-<p>General format: <em><code>file_object</code></em><code>= open(filename, mode)</code></p>
-<p>The mode is a string that specifies for what purpose the file will be opened. There are three major operations when it comes to files:</p>
-<ul>
-<li><p>Reading (‘r’)</p></li>
-<li><p>Writing (‘w’)</p></li>
-<li><p>Appending (‘a’)</p></li>
-</ul>
-<section id="specifying-the-location-of-a-file" class="level3">
-<h3 class="anchored" data-anchor-id="specifying-the-location-of-a-file">Specifying the Location of a File</h3>
-<p>If the <code>open</code> function receives a filename that does not contain a filepath, Python will assume that the file is in the same directory as the program. Mistyping the location is a common source of errors.</p>
-<p>If the program is running and a file is created, it is created by default in the same directory as the program. We can specify an alternative path and file name in the <code>open</code> function argument.</p>
-</section>
-</section>
-<section id="writing-data-to-a-file" class="level2">
-<h2 class="anchored" data-anchor-id="writing-data-to-a-file">Writing Data to a File</h2>
-<p>We use a file object’s <code>write</code> method used to write data to the file.</p>
-<p>Format: <em><code>file_variable</code></em><code>.write(string)</code></p>
-<p>When we are done writing, we need to close the file object using its <code>close</code> method.</p>
-<p>Format: <em><code>file_variable</code></em><code>.close()</code></p>
-<section id="concatenating-a-newline-to-and-stripping-it-from-a-string" class="level3">
-<h3 class="anchored" data-anchor-id="concatenating-a-newline-to-and-stripping-it-from-a-string">Concatenating a Newline to and Stripping it From a String</h3>
-<p>In most cases, data items written to a file are values referenced by variables. But all data that will be written to a standard text file needs to be in string format. But even with data that is in string format it is often needed to concatenate a <code>\n</code> to data before writing it. Remember that this is the newline character and so is used to place each piece of data on its own separate line.</p>
-<p>Similarly, we often need to remove the newline from a string after it is read from the file. We can do this easily using the string processing methods we learned earlier. Specifically, we can use the <code>rstrip</code> method to strip the newline character from the end of the string.</p>
-</section>
-</section>
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section"></h2>
-<pre><code>#This writes Line 1, Line 2, … to the file.
-
-file = open("example.txt", "w")
-
-for i in range(1, 6):
-    file.write(f"Line {i}\n")
-
-file.close()</code></pre>
-<div class="practice-box">
-<p>Write the odd numbers from 1 to 15 (inclusive) to file named <em>numbers.txt</em></p>
-<details>
-<summary>
-Click to show answer
-</summary>
-<pre><code>file = open("numbers.txt", "w")
-
-for i in range(1, 16):
-  if i % 2 == 1:
-    file.write(f"{i}\n")
-
-file.close()</code></pre>
-</details>
-</div>
-</section>
-<section id="reading-data-from-a-file" class="level2">
-<h2 class="anchored" data-anchor-id="reading-data-from-a-file">Reading Data From a File</h2>
-<p>We have to primary methods when it comes to reading data from a file.</p>
-<p>The first is the <code>read</code> method, which reads the <strong>entire</strong> file contents into memory. This only works if the file has been opened for reading and all the contents are returned as a single string. In general, this is cumbersome as you will need to process the large string containing the entire contents of the file to separate out the information you are interested in.</p>
-<p>The second method is the <code>readline</code> method, which reads line by line from a file object and returns the contents of each line as a string. Note that the newline character will be present. The <code>readline</code> method uses an empty string as a sentinel when end of file is reached. Using <code>readline</code> is done with a while loop with the format: <code>while line != ''</code>.</p>
-<pre><code>file = open("example.txt", "r")
-
-while (line := file.readline()) != "":
-    print(line)
-file.close()</code></pre>
+<h2 class="anchored" data-anchor-id="file-access-methods">File position and appending</h2>
 <section id="file-pointers" class="level3">
-<h3 class="anchored" data-anchor-id="file-pointers">File Pointers</h3>
-<p>Python keeps track of the current location we are at in the file using a <strong>file pointer</strong>. When the file is opened, the file pointer is set to the beginning of the file. In our example above we then use the <code>readline</code> method, this reads characters until a newline is encountered. Calling the <code>readline</code> method again advances the file pointer to the next newline, and so on until we reach the end of the file (signified by the empty string).</p>
-<p>We have the capability to move the file pointer ourselves using the <code>seek</code> method. For example, <code>seek(0)</code> moves the file pointer to the start of the file. This can be very useful when it comes to opening files for both reading and writing which we will see later on.</p>
+<h3 class="anchored" data-anchor-id="file-pointers">Where does the next read begin?</h3>
+<p>Reading a file in order is <strong>sequential access</strong>. Python keeps track of our position in the file, sometimes called the <strong>file pointer</strong>. The next read begins where the preceding one stopped.</p>
+<p>Before running this example, predict which line the <code>for</code> loop will display first.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"example.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    first <span class="op">=</span> <span class="bu">file</span>.readline()</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(line.rstrip(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The loop starts with <code>Line 2</code>. We already read <code>Line 1</code> into <code>first</code>. Starting a loop doesn’t reset the position.</p>
+<p>Moving to a particular location is called <strong>direct access</strong>. For a regular text file, the most useful example for us is <code>file.seek(0)</code>, which returns us to the beginning. The zero refers to the start of the file. We can’t generally use a line number as an argument to <code>seek()</code> to jump to that line.</p>
 </section>
-<section id="using-pythons-for-loop-to-read-lines" class="level3">
-<h3 class="anchored" data-anchor-id="using-pythons-for-loop-to-read-lines">Using Python’s for Loop to Read Lines</h3>
-<p>In practice, we tend to use <code>for</code> loops to iterate through a file automatically. Python is structured that we can use simple syntax to start automatically at the beginning of the file and progress line by line to the end.</p>
-<p>Format:</p>
-<pre><code>for line in file_object:
-    statement
-    statement
-    ...</code></pre>
-<p><code>for</code> loop syntax automatically pulls each line from our file (<code>line</code> is just the target variable for the <code>for</code> loop). Note that the <code>rstrip</code> here prevents us from having two newlines (there is one implicitly associated with <code>print</code> and <code>rstrip</code> removes the one that was added in the writing process).</p>
-<pre><code>file = open("example.txt", "r")
-
-for line in file:
-    print(line.rstrip('\n'))
-
-file.close()</code></pre>
-<div class="practice-box">
-<p>Read from the file <em>numbers.txt</em> and add one to each number before it is printed.</p>
-<details>
-<summary>
-Click to show answer
-</summary>
-<pre><code>file = open("numbers.txt", "r")
-
-for line in file:
-    print(int(line.rstrip('\n'))+1)
-
-file.close()</code></pre>
-</details>
+<section id="appending-data-to-an-existing-file" class="level3">
+<h3 class="anchored" data-anchor-id="appending-data-to-an-existing-file">Appending data to an existing file</h3>
+<p>Suppose we want to keep our original five lines and add two more.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"example.txt"</span>, <span class="st">"a"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6</span>, <span class="dv">8</span>):</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.write(<span class="ss">f"Line </span><span class="sc">{</span>i<span class="sc">}</span><span class="ch">\n</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After one run, the file contains seven lines. Run just this block again and we’ll have nine. The last two lines will repeat <code>Line 6</code> and <code>Line 7</code>. When working with measurements, repeated records like these can change the results of a later calculation.</p>
+</section>
+<section id="combining-reading-and-writing" class="level3">
+<h3 class="anchored" data-anchor-id="combining-reading-and-writing">Combining reading and writing</h3>
+<p>Adding <code>+</code> to a mode lets us read and write through the same file object.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>What happens when we open the file?</th>
+<th>Where do writes go?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"r+"</code></td>
+<td>Start at the beginning of an existing file.</td>
+<td>At the current position, overwriting existing data there.</td>
+</tr>
+<tr class="even">
+<td><code>"w+"</code></td>
+<td>Create a file or empty the existing one.</td>
+<td>At the current position.</td>
+</tr>
+<tr class="odd">
+<td><code>"a+"</code></td>
+<td>Create the file if needed and start at the end.</td>
+<td>Always at the end, even after a seek.</td>
+</tr>
+</tbody>
+</table>
 </div>
+<p>Let’s create the timer log from the beginning of the lecture, then append the final reading and inspect the result. Run both blocks together to start with the same data each time.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"times.txt"</span>, <span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">"2,3</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">"3,0</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"times.txt"</span>, <span class="st">"a+"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">"4,4</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">repr</span>(<span class="bu">file</span>.read()))</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.seek(<span class="dv">0</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(line.rstrip(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>''
+2,3
+3,0
+4,4</code></pre>
+<p>The first call to <code>read()</code> starts at the end. We used <code>repr()</code> to make the empty string visible as two quotation marks. Once we move to the beginning, the loop sees all three lines. An empty result from a read tells us how much text remains at the current position. It doesn’t necessarily mean the file is empty.</p>
 </section>
-</section>
-<section id="appending-data-to-an-existing-file" class="level2">
-<h2 class="anchored" data-anchor-id="appending-data-to-an-existing-file">Appending Data to an Existing File</h2>
-<p>When we open a file with <code>w</code> mode, if the file already exists it is overwritten. All data within the file is erased and we start from an empty file.</p>
-<p>If we want to keep data that is already in a file, we can <strong>append</strong> it using the <code>a</code> mode. All data written is written to the current end of the file.</p>
-<pre><code>#This example writes Line 1, Line 2, … etc to an existing file and places the new content after any existing content.
-
-
-file = open("example.txt", "a")
-
-    for i in range(1, 6):
-        file.write(f"Line {i}\n")
-
-file.close()</code></pre>
-</section>
-<section id="combining-reading-and-writing" class="level2">
-<h2 class="anchored" data-anchor-id="combining-reading-and-writing">Combining Reading and Writing</h2>
-<p>We are not restricted to a single mode when opening a file. Python allows us the option to open files with the capacity to perform multiple tasks.</p>
-<p>The <code>+</code> symbol adds reading or writing to a file mode.</p>
-<ul>
-<li><p>‘r+’ → read <strong>and</strong> write</p>
-<ul>
-<li>File must already exist</li>
-<li>File pointer starts at the beginning</li>
-<li>Writing happens at the current file position</li>
-<li>Writing will still overwrite existing content</li>
-</ul></li>
-<li><p>‘w+’ → write <strong>and</strong> read</p>
-<ul>
-<li>Deletes all existing contents when the file is opened</li>
-<li>If the file does not exist, it is created</li>
-<li>File pointer starts at the beginning</li>
-</ul></li>
-<li><p>‘a+’ → append <strong>and</strong> read</p>
-<ul>
-<li>File is created if it does not exist</li>
-<li>File pointer starts at the end</li>
-<li>Writing always adds to the end</li>
-<li>Reading requires moving the file pointer manually</li>
-</ul></li>
-</ul>
-<pre><code>file = open("data.txt", “a+")
-
-for i in range(1, 6):
-    file.write(f"Line {i}\n")
-
-for line in file:
-    print(line.rstrip('\n'))
-
-file.close()</code></pre>
-<p>In the example above we initial write lines to a file <code>data</code>. The file pointer is now at the end of the file.</p>
-<p>We then attempt to read from the file, but as the file pointer is at the end, the read loop starts at the end and so nothing is printed.</p>
-<p>Note that this is not an error, it is expected behavior. We can only read what the file point passes over.</p>
-<p>We can alter our example here to move the file pointer back to the beginning so we can read the file we have just written.</p>
-<pre><code>file = open("example.txt", “a+")
-
-for i in range(1, 6):
-    file.write(f"Line {i}\n")
-
-file.seek(0)
-
-for line in file:
-    print(line.rstrip('\n'))
-
-file.close()</code></pre>
-</section>
-<section id="using-the-with-statement-to-open-files" class="level2">
-<h2 class="anchored" data-anchor-id="using-the-with-statement-to-open-files">Using the <code>with</code> Statement to Open Files</h2>
-<p>The <code>with</code> statement can be used to open a file and <em>automatically</em> close the file.</p>
-<p>General format:</p>
-<pre><code>with open(filename, mode) as file_variable:
-    statement
-    statement
-    ...</code></pre>
-<ul>
-<li><em>filename</em> is a string specifying the name of the file</li>
-<li><em>mode</em> is a string specifying the mode, such as ‘r’, ‘w’, or ‘a’</li>
-<li><em>file</em>_<em>variable</em> is the name of the variable that will reference the file object</li>
-<li>The indented block of statements is known as the with suite</li>
-</ul>
-<pre><code>with open("example.txt", "w") as file:
-
-for i in range(1, 6):
-    file.write(f"Line {i}\n")</code></pre>
 <section id="opening-multiple-files" class="level3">
-<h3 class="anchored" data-anchor-id="opening-multiple-files">Opening Multiple Files</h3>
-<p>We can open multiple files at the same time and the <code>with</code> keyword becomes very useful (but not required) as we can avoid keeping track of when and if our possibly many different files are closed.</p>
-<p>This example opens two files for the purpose of copying the data from the first file (<code>file1</code>) to the second file (<code>file2</code>).</p>
-<pre><code>with open('file1.txt', 'r') as input_file, open('file2.txt', 'w') as output_file:
-
-for line in input_file:
-    output_file.write(line)</code></pre>
+<h3 class="anchored" data-anchor-id="opening-multiple-files">Opening multiple files</h3>
+<p>To keep a separate copy of the log, open the original for reading and a different file for writing.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"times.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> source:</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(<span class="st">"times_copy.txt"</span>, <span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> destination:</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> line <span class="kw">in</span> source:</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>            destination.write(line)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The line already contains its original line ending when one was present, so we don’t add another. Each <code>with</code> statement closes its own file when we leave the corresponding block.</p>
 </section>
 </section>
-<section id="exception-handing" class="level1">
-<h1>Exception Handing</h1>
-<p>Exceptions are errors that occur while a program is running. The default behavior in Python to halt the program and provide a <strong>traceback</strong> which is an error message that gives brief information regarding the exception like its type and the line numbers that originated the error.</p>
-<p>While many exceptions can be prevented by careful coding (we have seen this with input validation) some exceptions cannot like attempting to open a file that does not exist.</p>
-<p>For situations where we cannot prevent an exception from occurring, we can write an <strong>exception handler</strong>, which is a segment of code that responds when exception(s) are raised and prevents the program from halting.</p>
-<p>In Python this is written as a try/except suite where the general format is:</p>
-<pre><code>try:
-
-    statement
-    statement
-    ...
-
-except exceptionName:
-
-    statement
-    statement
-    ...</code></pre>
-<p>The <code>try</code> block contains statements that can potentially raise an exception. If an exception is raised in the <code>try</code> block then execution proceeds immediately to the <code>except</code> block (the handler). If the handler can process the type of exception that occurred, the statements in the <code>except</code> block are executed and the program continues to run. Otherwise the program halts as it normally would.</p>
-<p>If the statements in the <code>try</code> block do not raise an exception, the statements in the handler are ignored and the program continues on as normal.</p>
-<section id="displaying-an-exceptions-default-error-message" class="level2">
-<h2 class="anchored" data-anchor-id="displaying-an-exceptions-default-error-message">Displaying an Exception’s Default Error Message</h2>
-<p>An <strong>exception object</strong> is an object created in memory when an exception is thrown. It usually contains a default error message pertaining to the exception.</p>
-<p>We can assign the exception object to a variable in an <code>except</code> clause using the following format: <code>except ErrorType as name:</code></p>
-<p>We can also pass the exception object variable to print function to display the default error message.</p>
-<pre><code>try:
-    print(variable)
-
-except NameError as e:
-    print(e)
-    print("Continuing on")</code></pre>
+<section id="exception-handling" class="level2">
+<h2 class="anchored" data-anchor-id="exception-handling">Handling exceptions</h2>
+<p>Recall from Lecture 1 that a program can be syntactically correct and still encounter an error while running. A file we read yesterday might have moved. An instrument might write a message where we expect a number. Python can signal these problems by raising an <strong>exception</strong>.</p>
+<p>If an exception goes unhandled in a script, execution stops and Python displays a <strong>traceback</strong>. Start with the last line to identify the exception type and message. Then look at the file names and line numbers above it to see which calls led to the error.</p>
+<section id="responding-to-a-specific-exception" class="level3">
+<h3 class="anchored" data-anchor-id="responding-to-a-specific-exception">Responding to a specific exception</h3>
+<p>Suppose we’re expecting a numeric elapsed time but receive the text <code>"error"</code>. What will happen to the second statement inside the <code>try</code> block?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>reading <span class="op">=</span> <span class="st">"error"</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    time_s <span class="op">=</span> <span class="bu">float</span>(reading)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Conversion succeeded."</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> e:</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(e)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Finished checking the reading."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The conversion raises a <code>ValueError</code>. Python skips the remaining statement in the <code>try</code> block and transfers control to the matching <strong>exception handler</strong>. The name <code>e</code> refers to the exception object. Printing it gives us the message associated with the failed conversion.</p>
+<pre class="text"><code>could not convert string to float: 'error'
+Finished checking the reading.</code></pre>
+<div class="core-box">
+<p>When a statement raises an exception, Python skips the rest of that <code>try</code> block and looks for a matching <code>except</code> clause. After a handler finishes normally, execution continues after the structure. Python does <strong>not</strong> automatically retry the failed statement.</p>
+<p>If there is no matching handler, the exception can travel back through the functions that called this code. If nothing handles it, the script stops.</p>
+</div>
 <div class="practice-box">
-<p>Given the list [1,2,’3’,4,’5’,6], use a <code>for</code> loop to attempt to add each element into an accumulator variable.</p>
-<p>Use exception handling (use <code>TypeError</code> as the exception type) to ignore errors for undefined operations.</p>
+<p><strong>3. Accumulate the numeric entries</strong></p>
+<p>Given <code>[1, 2, '3', 4, '5', 6]</code>, use a <code>for</code> loop to add each item to a running total. Handle a <code>TypeError</code> by reporting the item and continuing with the next one. Leave the strings unconverted. Predict the final sum.</p>
 <details>
 <summary>
-Click to show answer
+Show solution
 </summary>
-<pre><code>var = [1,2,'3',4,'5',6]
-s = 0
-
-for i in var:
-    try:
-        s += i
-    except TypeError as e:
-        print(e)
-        continue
-
-print(s)</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="st">'3'</span>, <span class="dv">4</span>, <span class="st">'5'</span>, <span class="dv">6</span>]</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> values:</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> item</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">TypeError</span>:</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Skipped </span><span class="sc">{</span>item<span class="sc">!r}</span><span class="ss">"</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The strings <code>'3'</code> and <code>'5'</code> cannot be added directly to an integer. The conversion flag <code>!r</code> makes the quotation marks visible in the messages. The remaining values give us <span class="math inline">1 + 2 + 4 + 6 = 13</span>.</p>
+<p>The placement of <code>try</code> matters. If we put the entire loop inside one <code>try</code> block, the first failed addition would take us out of the loop before we reached 4 or 6.</p>
 </details>
 </div>
 </section>
-<section id="handling-multiple-exceptions" class="level2">
-<h2 class="anchored" data-anchor-id="handling-multiple-exceptions">Handling Multiple Exceptions</h2>
-<p>Often the code in the try suite can throw more than one type of exception. We can write multiple except clauses, one for each type of exception that needs to be handled.</p>
-<p>In this example we can catch two specific errors, a <code>ValueError</code> where the input is not a number and a <code>ZeroDivisionError</code> where the input is a zero. Each error is handled separately.</p>
-<pre><code>try:
-
-    num = int(input())
-    result = 10 / num
-    print(result)
-
-except ValueError:
-    print(”Invalid Number.")
-
-except ZeroDivisionError:
-    print(”Zero Division.")</code></pre>
-<p>Note that an except clause that does not list a specific exception will handle any exception that is raised in the try suite. This may sound advantageous as it reduces the amount of code that needs to be written but can cause problems in the future when debugging as <strong>any</strong> exception will be caught (including ones you did not anticipate). Your program will continue to run after that step but there may be substantial corruption of things that come afterwards due to unintended behavior.</p>
-<p>It is generally considered bad form to have a catch-all exception block. Instead, you should only handle exceptions that you anticipate on occurring. This will allow you to properly debug errors that you did not anticipate.</p>
-<p>This example handles all exceptions but the lack of exception type removes useful information as to what went wrong.</p>
-<pre><code>try:
-    num = int(input())
-    result = 10 / num
-    print(result)
-
-except:
-    print("An error occurred.")</code></pre>
+<section id="handling-multiple-exceptions" class="level3">
+<h3 class="anchored" data-anchor-id="handling-multiple-exceptions">Handling multiple exceptions</h3>
+<p>Suppose we want to divide 10 by an integer supplied at the keyboard. Consider three possible entries before reading the code. What happens with <code>five</code>, <code>0</code>, and <code>5</code>?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    num <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter an integer: "</span>))</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="dv">10</span> <span class="op">/</span> num</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Enter an integer using digits."</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ZeroDivisionError</span>:</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"The divisor cannot be zero."</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Entry</th>
+<th>What happens first?</th>
+<th>Which block runs next?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>five</code></td>
+<td><code>int()</code> cannot convert the text.</td>
+<td><code>except ValueError</code></td>
+</tr>
+<tr class="even">
+<td><code>0</code></td>
+<td>Conversion succeeds, but division fails.</td>
+<td><code>except ZeroDivisionError</code></td>
+</tr>
+<tr class="odd">
+<td><code>5</code></td>
+<td>Both operations succeed.</td>
+<td><code>else</code> displays <code>2.0</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>A bare <code>except:</code> would catch both errors and many others. If every failure produces the same message, we may end up telling someone to reenter a number when the actual problem is a mistake in our code. Catch the exceptions we anticipate and can respond to meaningfully.</p>
 </section>
-<section id="the-else-clause" class="level2">
-<h2 class="anchored" data-anchor-id="the-else-clause">The <code>else</code> Clause</h2>
-<p>A try/except statement may include an optional <code>else</code> clause, which appears after all the except clauses. The syntax and purpose is similar to an <code>else</code> clause in a decision structure.</p>
-<p>The <strong>else suite</strong> is a block of statements executed after statements in try suite but only if no exceptions were raised. If an exception was raised, the else suite is skipped.</p>
-<p>In this example the <code>try</code> block attempts to open a file. If the file does not exist, the handler will catch the exception and display an error message. Otherwise, the <code>else</code> block executes which contains code to process the file that is now known to be opened correctly.</p>
-<pre><code>try:
-    file = open("example.txt", "r")
-
-except FileNotFoundError:
-    print("Error: The file does not exist.")
-
-else:
-    for line in file:
-        print(line.strip())
-
-    file.close()</code></pre>
+<section id="the-else-and-finally-clauses" class="level3">
+<h3 class="anchored" data-anchor-id="the-else-and-finally-clauses">The <code>else</code> and <code>finally</code> clauses</h3>
+<p>An <code>else</code> clause lets us separate an operation that might fail from the work we want to do after it succeeds. A <code>finally</code> clause gives us a place for an action that needs to happen as we leave the structure.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(<span class="st">"times.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        lines <span class="op">=</span> <span class="bu">file</span>.readlines()</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">FileNotFoundError</span>:</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Check the location of times.txt."</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Read </span><span class="sc">{</span><span class="bu">len</span>(lines)<span class="sc">}</span><span class="ss"> lines."</span>)</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Finished the file check."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The method <code>readlines()</code> collects the remaining lines into a list. That’s convenient for this three-line log. For a large file we can process lines as we read them instead.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clause</th>
+<th>When does it run?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>try</code></td>
+<td>Python starts here.</td>
+</tr>
+<tr class="even">
+<td><code>except</code></td>
+<td>An exception in <code>try</code> matches this handler. Only the first matching handler runs.</td>
+</tr>
+<tr class="odd">
+<td><code>else</code></td>
+<td>The <code>try</code> block completes normally.</td>
+</tr>
+<tr class="even">
+<td><code>finally</code></td>
+<td>As control leaves the structure, including when an exception is still on its way out.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If the file is missing, we see the location reminder and the final message. If the operating system denies permission to open it, we still see the final message, but the <code>PermissionError</code> continues outward. The <code>finally</code> clause doesn’t handle that error.</p>
+<p>Notice that we didn’t need to call <code>close()</code> inside <code>finally</code>. The <code>with</code> statement already closes the file if it was successfully opened.</p>
 </section>
-<section id="the-finally-clause" class="level2">
-<h2 class="anchored" data-anchor-id="the-finally-clause">The <code>finally</code> Clause</h2>
-<p>A try/except statement may include an optional <code>finally</code> clause, which appears after all the <code>except</code> clauses. The statements in a <code>finally</code> clause will execute regardless if an exception occurs. These are often used to perform some kind of cleanup before exiting like closing a file.</p>
-<p>General format:</p>
-<pre><code>try:
-    statement
-    statement
-    ...
-
-except:
-    statement
-    statement
-    ...
-
-finally:
-    statement
-    statement
-    ...</code></pre>
-<p>In this example the <code>try</code> block attempts to open and read the file. The <code>except</code> block handles the case where the file does not exist. And the <code>finally</code> block ensures that the file is closed if it was successfully opened.</p>
-<pre><code>try:
-    file = open("data.txt", "r")
-
-except FileNotFoundError:
-    print("Error: The file does not exist.")
-
-finally:
-    try:
-        file.close()
-    except NameError:
-        pass</code></pre>
 </section>
-<section id="what-if-an-exception-is-not-handled" class="level2">
-<h2 class="anchored" data-anchor-id="what-if-an-exception-is-not-handled">What If an Exception Is Not Handled?</h2>
-<p>We have encountered this throughout all the previous content. Unhandled exceptions cause the program to halt and provide a default error message.</p>
-<p>When it comes to using a try/except suite, exceptions can still go unhandled if we do not have an except clause that specifies the exception of the correct type or an exception is raised outside the try/except suite altogether.</p>
+<section id="reading-an-instrument-log" class="level2">
+<h2 class="anchored" data-anchor-id="reading-an-instrument-log">Reading an instrument log</h2>
+<p>Let’s finish the task we started with. We want a dictionary like the one we used in Lecture 12. We’ll accept one record per trial, keep a recorded zero for later investigation, and report lines we can’t interpret.</p>
+<div class="example-box">
+<p><strong>Where should the handler go?</strong></p>
+<p>Assume each line contains an integer trial ID and an elapsed time separated by a comma. We’ll use the first numeric reading for each trial and report any later duplicates.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> {}</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(<span class="st">"times.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> line_number, line <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">file</span>, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">try</span>:</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>                id_text, time_text <span class="op">=</span> line.strip().split(<span class="st">","</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>                trial <span class="op">=</span> <span class="bu">int</span>(id_text)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>                time_s <span class="op">=</span> <span class="bu">float</span>(time_text)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>                <span class="bu">print</span>(<span class="ss">f"Check line </span><span class="sc">{</span>line_number<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>line<span class="sc">.</span>rstrip()<span class="sc">!r}</span><span class="ss">"</span>)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> trial <span class="kw">in</span> times:</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>                <span class="bu">print</span>(<span class="ss">f"Duplicate trial </span><span class="sc">{</span>trial<span class="sc">}</span><span class="ss"> on line </span><span class="sc">{</span>line_number<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>            times[trial] <span class="op">=</span> time_s</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">FileNotFoundError</span>:</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Could not find times.txt."</span>)</span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(times)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The function <code>enumerate(file, start=1)</code> pairs each line with its line number. Starting at 1 lets someone open the file in a text editor and go straight to the record mentioned in a message.</p>
+<p>With the original three lines, the output is</p>
+<pre class="text"><code>{2: 3.0, 3: 0.0, 4: 4.0}</code></pre>
+<p>Now suppose the middle line reads <code>3,error</code>. The conversion fails, the inner handler reports line 2, and the loop continues to trial 4.</p>
+<pre class="text"><code>Check line 2: '3,error'
+{2: 3.0, 4: 4.0}</code></pre>
+<p>The outer <code>else</code> still runs because the inner handler dealt with the conversion error. Finishing the file and accepting every record are two different outcomes.</p>
+</div>
+<p>What would we do with each of the three situations from the opening example?</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>What we know</th>
+<th>Appropriate response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The file is missing.</td>
+<td>We couldn’t obtain the log.</td>
+<td>Check the path before analyzing the trials.</td>
+</tr>
+<tr class="even">
+<td>A line contains <code>3,error</code>.</td>
+<td>The time field cannot be converted to a number.</td>
+<td>Report the line and inspect the original record.</td>
+</tr>
+<tr class="odd">
+<td>A line contains <code>3,0</code>.</td>
+<td>The conversion succeeded, but the elapsed time is zero.</td>
+<td>Keep the reading for review and exclude it from speed calculations.</td>
+</tr>
+</tbody>
+</table>
+<p>The last case brings us back to the distinction between exception handling and input validation. Python can tell us that <code>"error"</code> cannot be converted to a number. We have to supply the rule that a measured elapsed time must be positive before we divide by it.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

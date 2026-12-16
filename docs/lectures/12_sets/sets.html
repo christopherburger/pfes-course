@@ -109,6 +109,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../custom.css">
 </head>
@@ -292,28 +335,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section"></a></li>
-  <li><a href="#sets" id="toc-sets" class="nav-link" data-scroll-target="#sets">Sets</a></li>
-  <li><a href="#creating-a-set" id="toc-creating-a-set" class="nav-link" data-scroll-target="#creating-a-set">Creating a Set</a></li>
-  <li><a href="#mutability" id="toc-mutability" class="nav-link" data-scroll-target="#mutability">Mutability</a>
   <ul class="collapse">
-  <li><a href="#adding-elements" id="toc-adding-elements" class="nav-link" data-scroll-target="#adding-elements">Adding Elements</a></li>
-  <li><a href="#deleting-elements" id="toc-deleting-elements" class="nav-link" data-scroll-target="#deleting-elements">Deleting Elements</a></li>
-  </ul></li>
-  <li><a href="#using-the-for-loop-in-and-not-in-operators-with-sets" id="toc-using-the-for-loop-in-and-not-in-operators-with-sets" class="nav-link" data-scroll-target="#using-the-for-loop-in-and-not-in-operators-with-sets">Using the <code>for</code> Loop, <code>in</code>, and <code>not in</code> Operators with Sets</a></li>
-  <li><a href="#set-operations" id="toc-set-operations" class="nav-link" data-scroll-target="#set-operations">Set Operations</a>
-  <ul class="collapse">
-  <li><a href="#union" id="toc-union" class="nav-link" data-scroll-target="#union">Union</a></li>
-  <li><a href="#intersection" id="toc-intersection" class="nav-link" data-scroll-target="#intersection">Intersection</a></li>
-  <li><a href="#difference" id="toc-difference" class="nav-link" data-scroll-target="#difference">Difference</a></li>
-  <li><a href="#symmetric-difference" id="toc-symmetric-difference" class="nav-link" data-scroll-target="#symmetric-difference">Symmetric Difference</a></li>
-  </ul></li>
-  <li><a href="#subsets-and-supersets" id="toc-subsets-and-supersets" class="nav-link" data-scroll-target="#subsets-and-supersets">Subsets and Supersets</a></li>
-  <li><a href="#set-comprehensions" id="toc-set-comprehensions" class="nav-link" data-scroll-target="#set-comprehensions">Set Comprehensions</a>
-  <ul class="collapse">
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
-  </ul></li>
+  <li><a href="#sets" id="toc-sets" class="nav-link active" data-scroll-target="#sets">Choosing a collection</a></li>
+  <li><a href="#mutability" id="toc-mutability" class="nav-link" data-scroll-target="#mutability">Changing a set</a></li>
+  <li><a href="#set-operations" id="toc-set-operations" class="nav-link" data-scroll-target="#set-operations">Comparing two collections</a></li>
+  <li><a href="#subsets-and-supersets" id="toc-subsets-and-supersets" class="nav-link" data-scroll-target="#subsets-and-supersets">Subsets and supersets</a></li>
+  <li><a href="#set-comprehensions" id="toc-set-comprehensions" class="nav-link" data-scroll-target="#set-comprehensions">Set comprehensions</a></li>
   </ul>
 </nav>
     </div>
@@ -339,169 +366,256 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section"></h2>
-</section>
+<p>In Lecture 11, we recorded the cart identifier at the end of each trial.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>cart_log <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"A"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We used a dictionary to count how many times each cart ran. Suppose we have a simpler question. <strong>Which carts did we test?</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tested <span class="op">=</span> <span class="bu">set</span>(cart_log)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tested)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The result contains <code>"A"</code>, <code>"B"</code>, and <code>"C"</code>. Cart A appears once even though we ran it three times. Can we tell from <code>tested</code> which cart ran first? Could we reconstruct the original log?</p>
 <section id="sets" class="level2">
-<h2 class="anchored" data-anchor-id="sets">Sets</h2>
-<p>A <strong>set</strong> in Python is an object that stores a collection of data much in the same way as a set in mathematics is defined.</p>
-<ul>
-<li>All items must be unique</li>
-<li>There is no order to the elements</li>
-<li>Elements can be of different data types</li>
-</ul>
-</section>
-<section id="creating-a-set" class="level2">
-<h2 class="anchored" data-anchor-id="creating-a-set">Creating a Set</h2>
-<p>For an empty set, use the <code>set()</code> function.</p>
-<p>For a non-empty set, call <code>set(argument)</code> where <em>argument</em> is an object that contains iterable elements.</p>
-<ul>
-<li><p><em>argument</em> can be something like a list, string, or tuple</p></li>
-<li><p>If <em>argument</em> is a string, each character becomes a set element</p>
-<ul>
-<li>For set of strings, pass them to the function as a list</li>
-</ul></li>
-<li><p>If <em>argument</em> contains duplicates, only one of the duplicates will appear in the set</p></li>
-</ul>
-<div id="5592e5ce" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="sets">Choosing a collection</h2>
+<p>A <strong>set</strong> is an unordered collection of distinct elements. We can use the same five observations to answer different questions depending on what information we keep.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Collection</th>
+<th>Expression</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How many trials did we run?</td>
+<td>List</td>
+<td><code>len(cart_log)</code></td>
+<td><code>5</code></td>
+</tr>
+<tr class="even">
+<td>How often did cart A run?</td>
+<td>Dictionary of counts from Lecture 11</td>
+<td><code>counts["A"]</code></td>
+<td><code>3</code></td>
+</tr>
+<tr class="odd">
+<td>How many distinct carts ran?</td>
+<td>Set</td>
+<td><code>len(tested)</code></td>
+<td><code>3</code></td>
+</tr>
+<tr class="even">
+<td>Did cart B run?</td>
+<td>Set</td>
+<td><code>"B" in tested</code></td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table>
+<div class="core-box">
+<p>A set records <strong>membership</strong>. Converting a list to a set loses the original order and the number of occurrences of each element. Keep the original measurements if either matters.</p>
+<p>For instance, two trials can have the same elapsed time. Removing repeated times before calculating an average would give each distinct time equal weight, even if one time occurred much more often.</p>
+</div>
+<section id="creating-a-set" class="level3">
+<h3 class="anchored" data-anchor-id="creating-a-set">Creating a set</h3>
+<p>We can write a nonempty set by placing its elements inside braces, as in <code>{1, 2, 3}</code>. We can also pass an iterable such as a list, tuple, string, or range to <code>set()</code>.</p>
+<div id="0cf282e5" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{1, 2, 3, 4, 5}</code></pre>
 </div>
 </div>
-<div id="86e5556d" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>([<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">5</span>])</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We first created a list of the integers 1 through 5. Since a range is already iterable, <code>set(range(1, 6))</code> would give us the same set.</p>
+<p>Now predict how many elements we’ll get from the following five entries.</p>
+<div id="3b4bb11e" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>([<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">5</span>])</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{1, 2, 3, 5}</code></pre>
 </div>
 </div>
-<p>Like many other objects in Python that we can iterate through, we can find the number of elements in a set using the <code>len</code> function.</p>
-<div id="d86d7ba1" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(numbers))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>There are four distinct elements. The two occurrences of <code>1</code> contribute just one member to the set. As with other collections, we can use <code>len()</code> to count the elements. Here we return to the original five distinct integers.</p>
+<div id="4309758e" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(numbers))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>5</code></pre>
 </div>
 </div>
+<div class="note-box">
+<p>To start with an empty set, use <code>set()</code>. The expression <code>{}</code> creates an empty dictionary.</p>
+<p>Also pay attention to what we pass into <code>set()</code>. The expression <code>set("A12")</code> takes the string one character at a time, giving us three elements. Both <code>{"A12"}</code> and <code>set(["A12"])</code> give us one element, the complete trial identifier.</p>
+</div>
+</section>
 </section>
 <section id="mutability" class="level2">
-<h2 class="anchored" data-anchor-id="mutability">Mutability</h2>
-<p>Sets are mutable objects just like lists, so we are able to add and remove elements associated with a set. However, since sets do not have order, there are not quite as many methods to do so since we are unable to use indices to specify a location in the set.</p>
+<h2 class="anchored" data-anchor-id="mutability">Changing a set</h2>
+<p>A set is <strong>mutable</strong>. We can add and remove elements after creating it. As with dictionary keys, individual set elements must be <strong>hashable</strong>. Strings, integers, and tuples of integers work well. A list cannot be an element of a set.</p>
 <section id="adding-elements" class="level3">
-<h3 class="anchored" data-anchor-id="adding-elements">Adding Elements</h3>
-<ul>
-<li><p><code>add</code><strong>:</strong> adds an element to a set</p></li>
-<li><p><code>update</code><strong>:</strong> adds multiple elements to a set</p>
-<ul>
-<li>Argument must be a sequence containing iterable elements, and each of the elements is added to the set</li>
-</ul></li>
-</ul>
-<div id="627203c7" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="adding-elements">Adding elements</h3>
+<p>Let’s start with the integers 1 through 5.</p>
+<div id="36679462" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{1, 2, 3, 4, 5}</code></pre>
 </div>
 </div>
-<div id="8825e8d4" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>numbers.add(<span class="st">'six'</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The method <code>add()</code> takes one element. We can even add a string to a set that already contains integers.</p>
+<div id="616a0de9" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>numbers.add(<span class="st">'six'</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{1, 2, 3, 4, 5, 'six'}</code></pre>
 </div>
 </div>
-<div id="902033b5" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The string <code>'six'</code> is one new element. Adding it a second time would leave the set unchanged. The integer <code>6</code> would be a different element.</p>
+<p>Now start over with the original set.</p>
+<div id="90e82453" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{1, 2, 3, 4, 5}</code></pre>
 </div>
 </div>
-<div id="e9b17f9b" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>numbers.update([<span class="st">'six'</span>,<span class="st">'seven'</span>,<span class="dv">8</span>, <span class="dv">9</span>])</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{1, 2, 3, 4, 5, 'seven', 8, 9, 'six'}</code></pre>
-</div>
-</div>
-<p>The order you see from the print statement can change if you rerun the code. Remember that sets have no inherent order, this is just a visual representation of the contents.</p>
-</section>
-<section id="deleting-elements" class="level3">
-<h3 class="anchored" data-anchor-id="deleting-elements">Deleting Elements</h3>
-<p><code>remove</code>and <code>discard</code> methods: delete the specified item from the set</p>
-<ul>
-<li>The item that should be deleted is passed to both methods as an argument</li>
-</ul>
-<p>These methods act differently when the specified item is not found in the set.</p>
-<ul>
-<li><code>remove</code> method raises a <code>KeyError</code> exception</li>
-<li><code>discard</code> method does not raise an exception</li>
-</ul>
-<p><code>clear</code> method: deletes all the elements of the set</p>
-<div id="6e6e2a33" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
+<p>The method <code>update()</code> takes the individual elements from an iterable and adds them to the set.</p>
+<div id="e0becf5f" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>numbers.update([<span class="st">'six'</span>,<span class="st">'seven'</span>,<span class="dv">8</span>, <span class="dv">9</span>])</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>numbers.remove(<span class="dv">1</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{1, 2, 3, 4, 5, 'six', 8, 9, 'seven'}</code></pre>
+</div>
+</div>
+<p>The difference between these methods is particularly easy to see with a string. Suppose we start with an empty set <code>s</code> in each case.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Statement</th>
+<th>What gets added?</th>
+<th style="text-align: right;"><code>len(s)</code> afterward</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>s.add("A12")</code></td>
+<td>The complete identifier</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td><code>s.update("A12")</code></td>
+<td>The characters <code>"A"</code>, <code>"1"</code>, and <code>"2"</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td><code>s.update(["A12", "B07"])</code></td>
+<td>Two complete identifiers</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="removing-elements" class="level3">
+<h3 class="anchored" data-anchor-id="removing-elements">Removing elements</h3>
+<p>Suppose the number 1 was entered by mistake. The method <code>remove()</code> deletes it from the set.</p>
+<div id="cd11fce3" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>numbers.remove(<span class="dv">1</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{2, 3, 4, 5}</code></pre>
 </div>
 </div>
-<div id="ef60fb59" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>     numbers.remove(<span class="dv">6</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>     <span class="bu">print</span>(numbers)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>     <span class="bu">print</span>(e)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What happens if we try to remove 6? Look back at the set we created immediately above.</p>
+<div id="6485891f" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>     numbers.remove(<span class="dv">6</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>     <span class="bu">print</span>(numbers)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>     <span class="bu">print</span>(e)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>6</code></pre>
 </div>
 </div>
-<div id="76370e49" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>numbers.discard(<span class="dv">1</span>)</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{2, 3, 4, 5}</code></pre>
-</div>
-</div>
-<div id="f437b294" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>numbers.discard(<span class="dv">6</span>)</span>
+<p>The integer <code>6</code> is absent, so <code>remove(6)</code> raises a <code>KeyError</code>. The <code>except</code> block displays the missing value. We’ll look more closely at how this works in the next lecture.</p>
+<p>Let’s repeat the same two operations with <code>discard()</code>.</p>
+<div id="3e6c37c3" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>numbers.discard(<span class="dv">1</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{2, 3, 4, 5}</code></pre>
 </div>
 </div>
-</section>
-</section>
-<section id="using-the-for-loop-in-and-not-in-operators-with-sets" class="level2">
-<h2 class="anchored" data-anchor-id="using-the-for-loop-in-and-not-in-operators-with-sets">Using the <code>for</code> Loop, <code>in</code>, and <code>not in</code> Operators with Sets</h2>
-<p>A <code>for</code> loop can be used to iterate over elements in a set.</p>
-<ul>
-<li>General format: <code>for item in set</code></li>
-</ul>
-<p>The loop iterates once for each element in the set.</p>
-<p>The <code>in</code> operator can be used to test whether a value exists in a set.</p>
-<p>Similarly, the <code>not in</code> operator can be used to test whether a value does not exist in a set.</p>
-<div id="70ec9f42" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
+<div id="e4c2938e" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>numbers.discard(<span class="dv">6</span>)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> numbers:</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>     <span class="bu">print</span>(i)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{2, 3, 4, 5}</code></pre>
+</div>
+</div>
+<p>The first call removes 1. The second leaves the set unchanged and execution continues. Which method should we use?</p>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What do we intend?</th>
+<th>Method</th>
+<th>If the element is absent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Remove an element we expect to find.</td>
+<td><code>s.remove(x)</code></td>
+<td>Raises <code>KeyError</code></td>
+</tr>
+<tr class="even">
+<td>Make sure an element is absent.</td>
+<td><code>s.discard(x)</code></td>
+<td>Leaves the set unchanged</td>
+</tr>
+<tr class="odd">
+<td>Empty the entire set.</td>
+<td><code>s.clear()</code></td>
+<td>Also works on an empty set</td>
+</tr>
+</tbody>
+</table>
+<p>All three methods change the existing set in place. Use <code>s.clear()</code> on its own. Writing <code>s = s.clear()</code> would assign <code>None</code> to <code>s</code>.</p>
+</div>
+</section>
+<section id="membership-and-traversal" class="level3">
+<h3 class="anchored" data-anchor-id="membership-and-traversal">Membership and traversal</h3>
+<p>The expression <code>3 in numbers</code> tests whether 3 is a member of the set. We can ask the opposite question with <code>3 not in numbers</code>. If we want to visit every member, we can use a <code>for</code> loop.</p>
+<div id="37dfc36b" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">set</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">6</span>)))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> numbers:</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>     <span class="bu">print</span>(i)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>1
 2
@@ -510,216 +624,377 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 5</code></pre>
 </div>
 </div>
+<p>The loop visits each element once. The integers may appear to be in increasing order in this example, but Python makes no promise about the order of a set. There is no first position we can retrieve with <code>numbers[0]</code>.</p>
+<p>If we need to report these integers in increasing order, <code>sorted(numbers)</code> gives us a sorted list and leaves the set alone.</p>
+</section>
 </section>
 <section id="set-operations" class="level2">
-<h2 class="anchored" data-anchor-id="set-operations">Set Operations</h2>
-<p>For all the following set operations, the output of these methods returns a new set.</p>
+<h2 class="anchored" data-anchor-id="set-operations">Comparing two collections</h2>
+<p>Suppose two instruments record the same experiment. One records distance and the other records elapsed time. Each instrument saves a trial identifier along with its measurement. Before calculating speeds, we want to find out which trials have both readings.</p>
+<div class="example-box">
+<p><strong>Checking two instrument logs</strong></p>
+<p>Let <span class="math inline">A</span> contain the trial IDs in the distance log and <span class="math inline">B</span> contain the trial IDs in the time log.</p>
+<p><span class="math display">
+A = \{1, 2, 3\}, \qquad B = \{2, 3, 4\}.
+</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Trial ID</th>
+<th style="text-align: center;">Distance recorded?</th>
+<th style="text-align: center;">Time recorded?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Each instrument recorded three trials. Does that mean we can calculate three speeds? Only trials 2 and 3 appear in both logs. We still need to check that the recorded times are positive.</p>
+</div>
+<p>We’ll use these same two sets for the next four calculations. Each operation produces a new set and leaves the original sets unchanged.</p>
 <section id="union" class="level3">
 <h3 class="anchored" data-anchor-id="union">Union</h3>
-<p>The <strong>union</strong> of two sets is the set that contains all the elements of both sets.</p>
-<p>To find the union of two sets:</p>
-<ul>
-<li><p>Use the <code>union</code> method</p>
-<ul>
-<li>Format: <code>set1.union(set2)</code></li>
-</ul></li>
-<li><p>Use the <code>|</code> operator</p>
-<ul>
-<li>Format: <code>set1 | set2</code></li>
-</ul></li>
-</ul>
-<div id="8b0b1be4" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>}</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">|</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{1, 2, 3, 4}</code></pre>
-</div>
-</div>
-</section>
-<section id="intersection" class="level3">
-<h3 class="anchored" data-anchor-id="intersection">Intersection</h3>
-<p>The <strong>intersection</strong> of two sets is the set that contains only the elements found in both sets.</p>
-<p>To find the intersection of two sets:</p>
-<ul>
-<li><p>Use the <code>intersection</code> method</p>
-<ul>
-<li>Format: <code>set1.intersection(set2)</code></li>
-</ul></li>
-<li><p>Use the <code>&amp;</code> operator</p>
-<ul>
-<li>Format: <code>set1 &amp; set2</code></li>
-</ul></li>
-</ul>
-<div id="95c7b5d0" class="cell" data-execution_count="14">
+<p>Which trials appear in <strong>at least one</strong> log? The <strong>union</strong> <span class="math inline">A \cup B</span> includes a trial if it belongs to <span class="math inline">A</span>, to <span class="math inline">B</span>, or to both.</p>
+<div id="26273c26" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>}</span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">&amp;</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">|</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>{2, 3}</code></pre>
+<pre><code>{1, 2, 3, 4}</code></pre>
 </div>
 </div>
+<p>We have four distinct trial IDs across the two logs. Adding the two lengths would give six because we’d count trials 2 and 3 twice.</p>
 </section>
-<section id="difference" class="level3">
-<h3 class="anchored" data-anchor-id="difference">Difference</h3>
-<p>The difference of two sets is the set that contains the elements that appear in the first set but do not appear in the second set.</p>
-<p>To find the difference of two sets:</p>
-<ul>
-<li><p>Use the difference method</p>
-<ul>
-<li>Format: <code>set1.difference(set2)</code></li>
-</ul></li>
-<li><p>Use the <code>-</code> operator</p>
-<ul>
-<li>Format: <code>set1 - set2</code></li>
-</ul></li>
-</ul>
-<div id="6cbb628b" class="cell" data-execution_count="15">
+<section id="intersection" class="level3">
+<h3 class="anchored" data-anchor-id="intersection">Intersection</h3>
+<p>Which trials appear in <strong>both</strong> logs? The <strong>intersection</strong> <span class="math inline">A \cap B</span> keeps just the IDs shared by the two instruments.</p>
+<div id="eb906f35" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>}</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">-</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">&amp;</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>{1}</code></pre>
+<pre><code>{2, 3}</code></pre>
 </div>
 </div>
+<p>The result is <span class="math inline">\{2,3\}</span>. These are the trials for which we can pair a distance with a time. Remember the distinction between the identifiers and the measurements. We’ll need the original logs to retrieve the actual readings.</p>
 </section>
-<section id="symmetric-difference" class="level3">
-<h3 class="anchored" data-anchor-id="symmetric-difference">Symmetric Difference</h3>
-<p>The symmetric difference of two sets is the set that contains the elements that are not shared by the two sets.</p>
-<p>To find the symmetric difference of two sets:</p>
-<ul>
-<li><p>Use the <code>symmetric_difference</code> method</p>
-<ul>
-<li>Format: <code>set1.symmetric_difference(set2)</code></li>
-</ul></li>
-<li><p>Use the <code>^</code> operator</p>
-<ul>
-<li>Format: <code>set1 ^ set2</code></li>
-</ul></li>
-</ul>
-<div id="1dc99cb5" class="cell" data-execution_count="16">
+<section id="difference" class="level3">
+<h3 class="anchored" data-anchor-id="difference">Difference</h3>
+<p>Which trials have a distance reading but no elapsed time? Start with the distance log and exclude any trial that also appears in the time log. This gives us the <strong>difference</strong> <span class="math inline">A \setminus B</span>.</p>
+<div id="7e0fde8a" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>}</span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">^</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">-</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{1}</code></pre>
+</div>
+</div>
+<p>Only trial 1 is missing a time. Reversing the order answers a different question. The expression <code>B - A</code> gives us <code>{4}</code>, the trial missing a distance.</p>
+</section>
+<section id="symmetric-difference" class="level3">
+<h3 class="anchored" data-anchor-id="symmetric-difference">Symmetric difference</h3>
+<p>Suppose we want to send someone a list of all the trials that need investigation. We want an ID if it appears in <strong>exactly one</strong> of the two logs. This is the <strong>symmetric difference</strong> <span class="math inline">A \triangle B</span>.</p>
+<div id="4c232e9b" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>}</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">^</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{1, 4}</code></pre>
 </div>
 </div>
+<p>The result is <span class="math inline">\{1,4\}</span>. We could obtain the same set by combining the two differences.</p>
+<p><span class="math display">
+A \triangle B = (A \setminus B) \cup (B \setminus A).
+</span></p>
+<p>The symmetric difference tells us which trials have a missing record. To identify <em>which instrument</em> is missing each record, keep the two differences separate.</p>
+<div class="core-box">
+<p>For a particular trial ID <code>t</code>, we can connect each set operation to the Boolean logic we studied in Lecture 7.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Set operation</th>
+<th>Include <code>t</code> when this condition is true</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Union</td>
+<td><code>(t in A) or (t in B)</code></td>
+</tr>
+<tr class="even">
+<td>Intersection</td>
+<td><code>(t in A) and (t in B)</code></td>
+</tr>
+<tr class="odd">
+<td>Difference <span class="math inline">A \setminus B</span></td>
+<td><code>(t in A) and (t not in B)</code></td>
+</tr>
+<tr class="even">
+<td>Symmetric difference</td>
+<td><code>(t in A) != (t in B)</code></td>
+</tr>
+</tbody>
+</table>
+<p>In the last row, the two membership tests must give different answers. Exactly one of them must be true.</p>
+</div>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Operator</th>
+<th>Method</th>
+<th>Result for the two logs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Union</td>
+<td><code>A | B</code></td>
+<td><code>A.union(B)</code></td>
+<td><code>{1, 2, 3, 4}</code></td>
+</tr>
+<tr class="even">
+<td>Intersection</td>
+<td><code>A &amp; B</code></td>
+<td><code>A.intersection(B)</code></td>
+<td><code>{2, 3}</code></td>
+</tr>
+<tr class="odd">
+<td>Difference</td>
+<td><code>A - B</code></td>
+<td><code>A.difference(B)</code></td>
+<td><code>{1}</code></td>
+</tr>
+<tr class="even">
+<td>Symmetric difference</td>
+<td><code>A ^ B</code></td>
+<td><code>A.symmetric_difference(B)</code></td>
+<td><code>{1, 4}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>A &amp; B</code> to construct the intersection. The expression <code>A and B</code> applies Python’s logical operator to the two objects. With these two nonempty sets, it returns <code>B</code>, which also contains trial 4.</p>
+</div>
 </section>
 </section>
 <section id="subsets-and-supersets" class="level2">
-<h2 class="anchored" data-anchor-id="subsets-and-supersets">Subsets and Supersets</h2>
-<p>Set A is <strong>subset</strong> of set B if all the elements in set A are included in set B</p>
-<p>To determine whether set A is subset of set B</p>
-<ul>
-<li><p>Use the <code>issubset</code> method</p>
-<ul>
-<li>Format: <code>setA.issubset(setB)</code></li>
-</ul></li>
-<li><p>Use the &lt;<code>=</code> operator</p>
-<ul>
-<li>Format: <code>setA &lt;= setB</code></li>
-</ul></li>
-</ul>
-<div id="8cae1bc1" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">3</span>,<span class="dv">4</span>}</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B <span class="op">&lt;=</span> A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>False</code></pre>
-</div>
-</div>
-<div id="aea084ab" class="cell" data-execution_count="18">
+<h2 class="anchored" data-anchor-id="subsets-and-supersets">Subsets and supersets</h2>
+<p>Suppose we only need to know whether every trial in the time log also has a distance reading. We can answer that question with a Boolean value.</p>
+<section id="is-every-member-included" class="level3">
+<h3 class="anchored" data-anchor-id="is-every-member-included">Is every member included?</h3>
+<p>We say <span class="math inline">B</span> is a <strong>subset</strong> of <span class="math inline">A</span>, written <span class="math inline">B \subseteq A</span>, if every element of <span class="math inline">B</span> belongs to <span class="math inline">A</span>. In Python we write <code>B &lt;= A</code>.</p>
+<p>In the next two examples, the distance log stays the same and we change the time log. Look for a single trial that would make the answer false.</p>
+<div id="32e21d95" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">3</span>}</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">3</span>,<span class="dv">4</span>}</span>
 <span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B <span class="op">&lt;=</span> A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
+<pre><code>False</code></pre>
+</div>
+</div>
+<p>Trial 4 belongs to <code>B</code> but is missing from <code>A</code>. That one counterexample is enough to make <code>B &lt;= A</code> false. Now remove trial 4 from the time log.</p>
+<div id="c452e1a4" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">3</span>}</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B <span class="op">&lt;=</span> A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>True</code></pre>
 </div>
 </div>
-<p>Set A is <strong>superset</strong> of set B if it contains all the elements of set B</p>
-<p>To determine whether set A is superset of set B</p>
-<ul>
-<li><p>Use the <code>issuperset</code> method</p>
-<ul>
-<li>Format: <em><code>setA</code></em><code>.issuperset(setB)</code></li>
-</ul></li>
-<li><p>Use the <code>&gt;=</code> operator</p>
-<ul>
-<li>Format: <em><code>setA</code></em><code>&gt;= setB</code></li>
-</ul></li>
-</ul>
-<div id="a2cfbd54" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">3</span>,<span class="dv">4</span>}</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">&gt;=</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The only member of <code>B</code> is 3, and 3 belongs to <code>A</code>. The result is true. It doesn’t matter that <code>A</code> also contains trials 1 and 2.</p>
+</section>
+<section id="asking-the-same-question-from-the-other-side" class="level3">
+<h3 class="anchored" data-anchor-id="asking-the-same-question-from-the-other-side">Asking the same question from the other side</h3>
+<p>If <span class="math inline">B</span> is a subset of <span class="math inline">A</span>, then <span class="math inline">A</span> is a <strong>superset</strong> of <span class="math inline">B</span>. We write <span class="math inline">A \supseteq B</span> in mathematics and <code>A &gt;= B</code> in Python. Compare the next two outputs with the preceding two.</p>
+<div id="cd0dccff" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">3</span>,<span class="dv">4</span>}</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">&gt;=</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>False</code></pre>
 </div>
 </div>
-<div id="32308b3b" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">3</span>}</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">&gt;=</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="0d72a302" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>}</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> {<span class="dv">3</span>}</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">&gt;=</span> B)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True</code></pre>
 </div>
 </div>
+<p>The answers are again <code>False</code> and <code>True</code>. We reversed the order of the sets and the direction of the comparison together.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Python</th>
+<th>Equivalent test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Does <code>A</code> contain the individual ID 3?</td>
+<td><code>3 in A</code></td>
+<td><code>{3} &lt;= A</code></td>
+</tr>
+<tr class="even">
+<td>Is every member of <code>B</code> in <code>A</code>?</td>
+<td><code>B &lt;= A</code></td>
+<td><code>B.issubset(A)</code></td>
+</tr>
+<tr class="odd">
+<td>Does <code>A</code> contain every member of <code>B</code>?</td>
+<td><code>A &gt;= B</code></td>
+<td><code>A.issuperset(B)</code></td>
+</tr>
+<tr class="even">
+<td>Do the two sets have exactly the same members?</td>
+<td><code>A == B</code></td>
+<td><code>A ^ B == set()</code></td>
+</tr>
+</tbody>
+</table>
+<p>The comparison <code>B &lt;= A</code> allows equality. Use <code>B &lt; A</code> for a <strong>proper subset</strong>, meaning that <code>A</code> must contain at least one additional element. The corresponding proper superset test is <code>A &gt; B</code>.</p>
+</div>
+<p>Return to our original logs. Each contained three IDs, yet neither was a subset of the other. Comparing <code>len(A)</code> with <code>len(B)</code> alone would have missed both incomplete trials.</p>
+</section>
 </section>
 <section id="set-comprehensions" class="level2">
-<h2 class="anchored" data-anchor-id="set-comprehensions">Set Comprehensions</h2>
-<p>Set comprehension: a concise expression that creates a new set by iterating over the elements of a sequence. Set comprehensions are written just like list comprehensions, except that a set comprehension is enclosed in curly braces <code>{}</code> instead of brackets <code>[]</code></p>
-<section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
-<p>Making a copy of a set</p>
-<div id="598f6efd" class="cell" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>set1 <span class="op">=</span> <span class="bu">set</span>([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>set2 <span class="op">=</span> {item <span class="cf">for</span> item <span class="kw">in</span> set1}</span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">id</span>(set1),<span class="bu">id</span>(set2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>4689135648 4689138784</code></pre>
-</div>
-</div>
-<p>Creating a set that contains the squares of the numbers stored in another set</p>
-<div id="0a8450eb" class="cell" data-execution_count="22">
+<h2 class="anchored" data-anchor-id="set-comprehensions">Set comprehensions</h2>
+<p>A <strong>set comprehension</strong> builds a set from an iterable. We use braces as we did with dictionary comprehensions, but we provide just one expression for each element. There is no key–value pair.</p>
+<section id="copying-a-set" class="level3">
+<h3 class="anchored" data-anchor-id="copying-a-set">Copying a set</h3>
+<div id="29fed8ec" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>set1 <span class="op">=</span> <span class="bu">set</span>([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>set2 <span class="op">=</span> {item<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> item <span class="kw">in</span> set1}</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>set2 <span class="op">=</span> {item <span class="cf">for</span> item <span class="kw">in</span> set1}</span>
 <span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>set2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">id</span>(set1),<span class="bu">id</span>(set2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>140414888442592 140414888439904</code></pre>
+</div>
+</div>
+<p>The identifiers differ because the comprehension created a separate set. The sets have the same members, so <code>set1 == set2</code> is true. We could also make a copy with <code>set2 = set1.copy()</code>.</p>
+</section>
+<section id="transforming-the-elements" class="level3">
+<h3 class="anchored" data-anchor-id="transforming-the-elements">Transforming the elements</h3>
+<p>Replace <code>item</code> before the <code>for</code> clause with <code>item**2</code> to keep the square of each number.</p>
+<div id="d90fb72f" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>set1 <span class="op">=</span> <span class="bu">set</span>([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>set2 <span class="op">=</span> {item<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> item <span class="kw">in</span> set1}</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>set2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="22">
 <pre><code>{1, 4, 9, 16, 25}</code></pre>
 </div>
 </div>
-<p>Copying the numbers in a set that are less than 10</p>
-<div id="2273d6e6" class="cell" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>set1 <span class="op">=</span> <span class="bu">set</span>([<span class="dv">1</span>, <span class="dv">20</span>, <span class="dv">2</span>, <span class="dv">40</span>, <span class="dv">3</span>, <span class="dv">50</span>])</span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>set2 <span class="op">=</span> {item <span class="cf">for</span> item <span class="kw">in</span> set1 <span class="cf">if</span> item <span class="op">&lt;</span> <span class="dv">10</span>}</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>set2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The squares are 1, 4, 9, 16, and 25. Would squaring five distinct inputs always produce five distinct results? Consider <code>{-2, -1, 0, 1, 2}</code>. Both <span class="math inline">-2</span> and <span class="math inline">2</span> give us <span class="math inline">4</span>, and both <span class="math inline">-1</span> and <span class="math inline">1</span> give us <span class="math inline">1</span>. The resulting set has only three members, <span class="math inline">\{0,1,4\}</span>.</p>
+</section>
+<section id="selecting-elements-with-a-condition" class="level3">
+<h3 class="anchored" data-anchor-id="selecting-elements-with-a-condition">Selecting elements with a condition</h3>
+<p>We can add an <code>if</code> clause to keep only the elements that pass a test. Predict which values will remain in the next example.</p>
+<div id="01128c17" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>set1 <span class="op">=</span> <span class="bu">set</span>([<span class="dv">1</span>, <span class="dv">20</span>, <span class="dv">2</span>, <span class="dv">40</span>, <span class="dv">3</span>, <span class="dv">50</span>])</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>set2 <span class="op">=</span> {item <span class="cf">for</span> item <span class="kw">in</span> set1 <span class="cf">if</span> item <span class="op">&lt;</span> <span class="dv">10</span>}</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>set2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="23">
 <pre><code>{1, 2, 3}</code></pre>
 </div>
 </div>
+<p>The result contains 1, 2, and 3. If you’re working in a script, use <code>print(set2)</code> to display it.</p>
+</section>
+<section id="combining-sets-with-dictionaries" class="level3">
+<h3 class="anchored" data-anchor-id="combining-sets-with-dictionaries">Combining sets with dictionaries</h3>
+<p>Let’s finish the instrument check using dictionaries that map trial IDs to measurements. We now have enough information to investigate both missing records and unusable readings.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>distance_m <span class="op">=</span> {<span class="dv">1</span>: <span class="dv">12</span>, <span class="dv">2</span>: <span class="dv">12</span>, <span class="dv">3</span>: <span class="dv">12</span>}</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>time_s <span class="op">=</span> {<span class="dv">2</span>: <span class="dv">3</span>, <span class="dv">3</span>: <span class="dv">0</span>, <span class="dv">4</span>: <span class="dv">4</span>}</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>distance_ids <span class="op">=</span> <span class="bu">set</span>(distance_m)</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>time_ids <span class="op">=</span> <span class="bu">set</span>(time_s)</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>paired <span class="op">=</span> distance_ids <span class="op">&amp;</span> time_ids</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>usable <span class="op">=</span> {trial <span class="cf">for</span> trial <span class="kw">in</span> paired <span class="cf">if</span> time_s[trial] <span class="op">&gt;</span> <span class="dv">0</span>}</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(paired)</span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(usable)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Recall that iterating over a dictionary gives us its keys. That’s why <code>set(time_s)</code> contains the trial IDs rather than the elapsed times.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Trial</th>
+<th>What the records tell us</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>The time is missing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Both readings are present. The average speed is <span class="math inline">12/3 = 4</span> m/s.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Both readings are present, but the recorded time is zero.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>The distance is missing.</td>
+</tr>
+</tbody>
+</table>
+<p>The intersection gave us two paired trials. Checking the times left one usable trial. We needed the sets to establish which records were present and the dictionaries to inspect the measurements themselves.</p>
 
 
 </section>
