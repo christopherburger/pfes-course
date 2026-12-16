@@ -335,21 +335,13 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#plotting-data-with-matplotlib" id="toc-plotting-data-with-matplotlib" class="nav-link active" data-scroll-target="#plotting-data-with-matplotlib">Plotting Data With matplotlib</a>
   <ul class="collapse">
-  <li><a href="#plotting-data" id="toc-plotting-data" class="nav-link" data-scroll-target="#plotting-data">Plotting Data</a>
-  <ul class="collapse">
-  <li><a href="#figures-and-axes" id="toc-figures-and-axes" class="nav-link" data-scroll-target="#figures-and-axes">Figures and Axes</a></li>
-  </ul></li>
-  <li><a href="#type-of-plots" id="toc-type-of-plots" class="nav-link" data-scroll-target="#type-of-plots">Type of Plots</a>
-  <ul class="collapse">
-  <li><a href="#line-plots" id="toc-line-plots" class="nav-link" data-scroll-target="#line-plots">Line Plots</a></li>
-  <li><a href="#bar-charts" id="toc-bar-charts" class="nav-link" data-scroll-target="#bar-charts">Bar Charts</a></li>
-  <li><a href="#scatter-plots" id="toc-scatter-plots" class="nav-link" data-scroll-target="#scatter-plots">Scatter Plots</a></li>
-  </ul></li>
-  <li><a href="#adding-context-and-customization" id="toc-adding-context-and-customization" class="nav-link" data-scroll-target="#adding-context-and-customization">Adding Context and Customization</a></li>
-  </ul></li>
+  <li><a href="#plotting-data" id="toc-plotting-data" class="nav-link active" data-scroll-target="#plotting-data">Building a plot</a></li>
+  <li><a href="#type-of-plots" id="toc-type-of-plots" class="nav-link" data-scroll-target="#type-of-plots">Choosing a plot</a></li>
+  <li><a href="#adding-context-and-customization" id="toc-adding-context-and-customization" class="nav-link" data-scroll-target="#adding-context-and-customization">Giving the reader context</a></li>
+  <li><a href="#sensor-comparison" id="toc-sensor-comparison" class="nav-link" data-scroll-target="#sensor-comparison">Comparing two signals</a></li>
+  <li><a href="#plotting-quick-reference" id="toc-plotting-quick-reference" class="nav-link" data-scroll-target="#plotting-quick-reference">Plotting quick reference</a></li>
+  <li><a href="#returning-to-the-cart-experiment" id="toc-returning-to-the-cart-experiment" class="nav-link" data-scroll-target="#returning-to-the-cart-experiment">Returning to the cart experiment</a></li>
   </ul>
 </nav>
     </div>
@@ -375,33 +367,64 @@ window.Quarto = {
 </header>
 
 
-<section id="plotting-data-with-matplotlib" class="level1">
-<h1>Plotting Data With matplotlib</h1>
-<p>The <strong>matplotlib</strong> package is a library for creating two-dimensional charts and graphs. Like <strong>NumPy</strong>, it is not part of the standard Python library, so you will have to install it separately.</p>
-<p>The matplotlib package contains a module named <strong>pyplot</strong> that you will need to import. Use the following import statement to import the module and create an alias named <strong>plt</strong>:</p>
-<div id="8e4a5dcf" class="cell" data-execution_count="1">
+<p>Suppose we measure the position of our cart once per second. We want to know whether it moved at a steady speed. We could compare the distances traveled during successive seconds, or we could plot position against time and look at the slope.</p>
+<p>Now suppose we repeat the experiment with three different carts and want to compare their average speeds. Should we connect those three measurements with a line? What would a point halfway between Cart A and Cart B mean?</p>
+<p>Choosing a plot starts with deciding <strong>what comparison we want the reader to make</strong>. We’ll use Matplotlib to draw the figures and NumPy to prepare the data.</p>
+<section id="plotting-data" class="level2">
+<h2 class="anchored" data-anchor-id="plotting-data">Building a plot</h2>
+<section id="pairing-the-coordinates" class="level3">
+<h3 class="anchored" data-anchor-id="pairing-the-coordinates">Pairing the coordinates</h3>
+<p>Matplotlib is a separate Python package. Once it’s installed in the environment you’re using, import its <code>pyplot</code> module. We’ll use the conventional short name <code>plt</code>.</p>
+<div id="cfe3f6cc" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Plotting in matplotlib is no different conceptually than using x, y coordinates on graph paper.</p>
-<p>If you give matplotlib an array of X data points and an array of X data points, it pairs them up sequentially: <span class="math inline">(𝑥_0, 𝑦_0 ), (𝑥_1, 𝑦_1 ), …</span> and draws a line between them.</p>
-<section id="plotting-data" class="level2">
-<h2 class="anchored" data-anchor-id="plotting-data">Plotting Data</h2>
-<p>To plot data, we first need some.</p>
-<div id="c1ec68bc" class="cell" data-execution_count="2">
+<p>Let’s start with a relationship we can check by hand, <span class="math inline">y = x^2</span>. Recall from Lecture 4 that raising a NumPy array to a power applies the operation to each entry.</p>
+<div id="f3d8b162" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="core-box">
+<p>For the one-dimensional arrays in this lecture, the first argument to <code>ax.plot(x, y)</code> supplies the horizontal coordinates. The second supplies the vertical coordinates. Matplotlib pairs entries <strong>by position</strong>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Array index</th>
+<th style="text-align: right;"><code>0</code></th>
+<th style="text-align: right;"><code>1</code></th>
+<th style="text-align: right;"><code>2</code></th>
+<th style="text-align: right;"><code>3</code></th>
+<th style="text-align: right;"><code>4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td><code>y</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">25</td>
+</tr>
+</tbody>
+</table>
+<p>The first point is <span class="math inline">(1,1)</span>, the second is <span class="math inline">(2,4)</span>, and the last is <span class="math inline">(5,25)</span>. Each horizontal coordinate needs a corresponding vertical coordinate.</p>
+</div>
+<p>Matching lengths are easy to check. Matching the <em>right</em> observations takes more care. If we sort a list of times without moving the position measurements along with them, we can produce a perfectly readable graph of the wrong pairs.</p>
+</section>
 <section id="figures-and-axes" class="level3">
 <h3 class="anchored" data-anchor-id="figures-and-axes">Figures and Axes</h3>
-<p>Before we draw anything, we have to set up our canvas. In matplotlib, this is done using the Object-Oriented API, which separates the window from the chart itself.</p>
-<ul>
-<li><p>The Figure (<code>fig</code>): The blank canvas that the plots will be drawn on. It controls global settings like size, background color, and layout.</p></li>
-<li><p>The Axes (<code>ax</code>): The specific plot inside the figure. This contains the actual x and y axes, tick marks, labels, titles, and the data lines.</p></li>
-</ul>
-<p>Note that there is a substantial number of examples that use the older <code>plt.plot()</code> style, which blends these two concepts together and requires one less line of code. While slightly faster for simple plots, it is much easier to use the figure and axis architecture when you want to customize things.</p>
-<div id="adafcac5" class="cell" data-execution_count="3">
+<p>The next example deliberately creates an empty plot. Before adding any data, let’s look at what Matplotlib gives us.</p>
+<div id="8a4b355a" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -412,26 +435,75 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>We can see that we get a completely blank set of axes of 6 inches in width and 4 inches in height.</p>
-<p>It is very important to avoid forgetting <code>plt.show()</code>. If you write all your <code>ax.plot()</code> code but forget <code>plt.show()</code> at the very end, Python will just silently finish running and show you nothing.</p>
-<p>We now need to actually apply content to the axes to see our plot. We will use use <code>ax.plot(x, y)</code> to create a line plot.</p>
-<div id="f33b8671" class="cell" data-execution_count="4">
+<p>Recall how we unpacked the result of a function call in Lecture 5. Here <code>plt.subplots()</code> gives us two objects.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Object</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>fig</code></td>
+<td>Figure</td>
+<td>The entire figure, including its size and the arrangement of plots</td>
+</tr>
+<tr class="even">
+<td><code>ax</code></td>
+<td>Axes</td>
+<td>One plotting area, including the data, tick marks, labels, and title</td>
+</tr>
+</tbody>
+</table>
+<p>The name <strong>Axes</strong> can be confusing. The single object <code>ax</code> contains both the horizontal and vertical axes. A figure can contain several plotting areas, each with its own Axes object. We’ll use one at a time here.</p>
+<p>The tuple <code>(6, 4)</code> sets the figure size to 6 inches wide by 4 inches high. To draw our data on the Axes, we use the following statement.</p>
+<div id="6b24d7b1" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ax.plot(x, y) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This statement adds a line to <code>ax</code>. Since we already displayed the blank figure, we may see no new image from this statement alone. When writing a script, put the drawing commands <em>before</em> the call to <code>plt.show()</code>.</p>
+</section>
+<section id="putting-the-steps-together" class="level3">
+<h3 class="anchored" data-anchor-id="putting-the-steps-together">Putting the steps together</h3>
+<p>Here is the complete example for a standalone script. The circles mark the five coordinate pairs we supplied.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>ax.plot(x, y, marker<span class="op">=</span><span class="st">"o"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"y"</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Five points on y = x²"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Look halfway between <span class="math inline">x=2</span> and <span class="math inline">x=3</span>. The straight segment connecting <span class="math inline">(2,4)</span> and <span class="math inline">(3,9)</span> passes through <span class="math inline">y=6.5</span> at <span class="math inline">x=2.5</span>. Evaluating the formula gives <span class="math inline">2.5^2=6.25</span>. Why the difference?</p>
+<p>Matplotlib received five points. It joined consecutive points with straight segments. It has no way to infer the formula we used to generate them. We’ll see what happens when we supply more points in the <a href="#sensor-comparison">sensor example</a>.</p>
+<div class="note-box">
+<p>A notebook or a rendered course page may display a figure automatically. In a standalone script, use <code>plt.show()</code> after setting up the plot. You’ll also encounter examples that use <code>plt.plot()</code>. We’ll use <code>ax.plot()</code> so we can see which plotting area receives each instruction.</p>
 </div>
 </section>
 </section>
 <section id="type-of-plots" class="level2">
-<h2 class="anchored" data-anchor-id="type-of-plots">Type of Plots</h2>
+<h2 class="anchored" data-anchor-id="type-of-plots">Choosing a plot</h2>
+<p>The next three figures leave out titles and axis labels so that we can concentrate on the marks themselves. As you read each one, consider what information would be lost if we separated the figure from its code.</p>
 <section id="line-plots" class="level3">
-<h3 class="anchored" data-anchor-id="line-plots">Line Plots</h3>
-<p>A line plot is good for showing tends over time, distance, area, etc.</p>
-<div id="00f926ef" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>stock_price <span class="op">=</span> np.array([<span class="dv">150</span>, <span class="dv">152</span>, <span class="dv">149</span>, <span class="dv">155</span>, <span class="dv">158</span>])</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax.plot(days, stock_price) <span class="co"># .plot() defaults to a line</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="line-plots">Line plots</h3>
+<p>How did a stock price change over five trading days? The days have a natural order, and the change from one day to the next is meaningful.</p>
+<div id="36b345a4" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>stock_price <span class="op">=</span> np.array([<span class="dv">150</span>, <span class="dv">152</span>, <span class="dv">149</span>, <span class="dv">155</span>, <span class="dv">158</span>])</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ax.plot(days, stock_price) <span class="co"># .plot() defaults to a line</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -440,17 +512,19 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<p>The price rose from 150 to 158 over the full period. Did it rise every day? The drop from 152 to 149 between days 2 and 3 is easy to miss if we look only at the first and last values.</p>
+<p>Matplotlib connects points in the order we supply them. If the days arrive out of order, the line can double back. Also, the segment between two daily prices tells us nothing about the actual fluctuations during that interval.</p>
 </section>
 <section id="bar-charts" class="level3">
-<h3 class="anchored" data-anchor-id="bar-charts">Bar Charts</h3>
-<p>Bar charts are suited for categorical comparisons.</p>
-<div id="b9bed892" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>products <span class="op">=</span> np.array([<span class="st">"Software"</span>, <span class="st">"Hardware"</span>, <span class="st">"Consulting"</span>])</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>revenue <span class="op">=</span> np.array([<span class="dv">50000</span>, <span class="dv">35000</span>, <span class="dv">20000</span>])</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ax.bar(products, revenue)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="bar-charts">Bar charts</h3>
+<p>Which product category generated the most revenue? Here the horizontal positions represent categories. We compare the heights of the bars.</p>
+<div id="022f7254" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>products <span class="op">=</span> np.array([<span class="st">"Software"</span>, <span class="st">"Hardware"</span>, <span class="st">"Consulting"</span>])</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>revenue <span class="op">=</span> np.array([<span class="dv">50000</span>, <span class="dv">35000</span>, <span class="dv">20000</span>])</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>ax.bar(products, revenue)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -459,17 +533,19 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<p>Software generated 50,000 and hardware generated 35,000. The difference is 15,000. We can change the order of the categories without changing that comparison, provided the revenue values move with their labels.</p>
+<p>The bars start at zero. This matters because we’re using their lengths to represent quantities. Starting the vertical scale at 19,000 would make the consulting bar look tiny relative to the others.</p>
 </section>
 <section id="scatter-plots" class="level3">
-<h3 class="anchored" data-anchor-id="scatter-plots">Scatter Plots</h3>
-<p>Scatter plots are useful for seeing if two variables are correlated.</p>
-<div id="ece93e99" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>marketing_spend <span class="op">=</span> np.array([<span class="dv">1000</span>, <span class="dv">2500</span>, <span class="dv">1500</span>, <span class="dv">4000</span>, <span class="dv">3000</span>])</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>new_customers <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">22</span>, <span class="dv">14</span>, <span class="dv">45</span>, <span class="dv">32</span>])</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>ax.scatter(marketing_spend, new_customers)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="scatter-plots">Scatter plots</h3>
+<p>Do observations with greater marketing spending tend to have more new customers? Each observation supplies a pair of measurements. We want to see how those pairs are distributed.</p>
+<div id="f09a971e" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>marketing_spend <span class="op">=</span> np.array([<span class="dv">1000</span>, <span class="dv">2500</span>, <span class="dv">1500</span>, <span class="dv">4000</span>, <span class="dv">3000</span>])</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>new_customers <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">22</span>, <span class="dv">14</span>, <span class="dv">45</span>, <span class="dv">32</span>])</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>ax.scatter(marketing_spend, new_customers)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -478,37 +554,57 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<p>Read the second pair directly from the arrays. Spending of 2,500 corresponds to 22 new customers. The next observation has spending of 1,500 and 14 new customers. A line connecting them would move backward across the figure. We have no reason to interpret that movement as part of a sequence.</p>
+<p>The five points show a positive association. They don’t tell us whether increasing the budget would cause the number of customers to increase. For example, larger markets might have both higher budgets and more potential customers.</p>
+<div class="reference-box">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What do we want to compare?</th>
+<th>Method</th>
+<th>Cart experiment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Successive values in a meaningful order</td>
+<td><code>ax.plot(x, y)</code></td>
+<td>Position over time</td>
+</tr>
+<tr class="even">
+<td>Magnitudes across categories</td>
+<td><code>ax.bar(labels, values)</code></td>
+<td>Average speed of each cart</td>
+</tr>
+<tr class="odd">
+<td>Paired measurements across observations</td>
+<td><code>ax.scatter(x, y)</code></td>
+<td>Payload and speed across trials</td>
+</tr>
+</tbody>
+</table>
+<p>A useful way to choose between a line and a scatter plot is to ask what a segment joining two neighboring points would mean.</p>
+</div>
 </section>
 </section>
 <section id="adding-context-and-customization" class="level2">
-<h2 class="anchored" data-anchor-id="adding-context-and-customization">Adding Context and Customization</h2>
-<p>All of our previous plots are incomplete, as there is no context for what the visuals mean.</p>
-<ul>
-<li><code>ax.set_title()</code>
-<ul>
-<li>Sets the overall plot title.</li>
-</ul></li>
-<li><code>ax.set_xlabel()</code>
-<ul>
-<li>Sets the title for the x-axis.</li>
-</ul></li>
-<li><code>ax.set_ylabel()</code>
-<ul>
-<li>Sets the title for the y-axis.</li>
-</ul></li>
-<li><code>ax.legend()</code>
-<ul>
-<li>Enables the legend. You need to attach labels to the data form them to be displayed in the legend.</li>
-</ul></li>
-</ul>
-<p>Adding context makes this scatter plot comprehensible.</p>
-<div id="a8af62de" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ax.scatter(marketing_spend, new_customers)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Marketing Spend vs. New Customers"</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"New Customers"</span>)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Marketing Spend (1000$)"</span>)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="adding-context-and-customization">Giving the reader context</h2>
+<p>A graph in a lab report has to make sense to someone who never sees the code. Let’s add a title and axis labels to the scatter plot. There’s a mistake in the following example. See whether you can identify it using just one observation.</p>
+<div class="practice-box">
+<p><strong>Check the labels against the data</strong></p>
+<p>The following figure has <strong>incorrect axis labels</strong>. Assume spending is recorded in dollars. Locate the observation with 4,000 dollars in spending and 45 new customers. What does the figure claim those numbers mean?</p>
+<div id="8febf3f0" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>ax.scatter(marketing_spend, new_customers)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Marketing Spend vs. New Customers"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"New Customers"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Marketing Spend (1000$)"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -517,68 +613,58 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Whenever we use methods like <code>ax.set_title()</code>or <code>ax.set_xlabel()</code>, we can pass optional arguments to change how the text looks.</p>
-<ul>
-<li><code>fontsize</code> : Accepts an integer representing the point size (e.g., 14), or relative text strings like ‘<code>small</code>’, ‘<code>medium</code>’, ‘<code>large</code>’.</li>
-<li><code>fontweight</code> : Sets the thickness of the font.
-<ul>
-<li>Most common choices are ‘<code>normal</code>’, ‘<code>bold</code>’, or ‘<code>light</code>’.</li>
-</ul></li>
-<li><code>color</code>: Changes the text color.
-<ul>
-<li>Matplotlib accepts standard names (‘<code>red</code>’, ‘<code>black</code>’), hexadecimal strings (‘<code>#1e3a8a</code>’), or grayscale floats (‘<code>0.5</code>’).</li>
-</ul></li>
-<li><code>fontname</code> : Allows changing the font family (e.g., ‘<code>serif</code>’, ‘<code>sans-serif</code>’).</li>
-</ul>
-<p>These arguments go directly inside the plotting call itself (like <code>ax.plot()</code>, <code>ax.scatter()</code>). They change how the visual representation of the data is drawn.</p>
-<ul>
-<li><code>color</code> : The color of the line, markers, or bars.</li>
-<li><code>linewidth</code> : The thickness of a line plot (e.g., <code>lw=2.5</code>).</li>
-<li><code>linestyle</code> : The pattern of the line.
-<ul>
-<li>Common values are:
-<ul>
-<li>‘<code>-</code>’ (solid line)</li>
-<li>‘<code>--</code>’ (dashed line)</li>
-<li>‘<code>:</code>’ (dotted line)</li>
-</ul></li>
-</ul></li>
-<li><code>alpha</code>: Sets the transparency of the element.
-<ul>
-<li>It ranges from 0.0 (completely invisible) to 1.0 (completely opaque).</li>
-<li>This is very useful when plotting overlapping datasets.</li>
-</ul></li>
-<li><code>label</code>: The name string associated with this specific data line.
-<ul>
-<li>This is what matplotlib reads automatically when you call <code>ax.legend()</code>.</li>
-</ul></li>
-</ul>
-<p>There are many more options than what is listed here that can be found in the official documentation.</p>
-<p>This example combines many of these methods to make a plot that is easy to comprehend.</p>
-<div id="3cd3a491" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate data</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#linspace here creates a vector of 100 data points evenly spaced from 0 to 10 (inclusive).</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">100</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>y1 <span class="op">=</span> np.sin(x)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>y2 <span class="op">=</span> np.cos(x)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply geometric styling to the data presentation</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>ax.plot(x, y1, color<span class="op">=</span><span class="st">'blue'</span>, linestyle<span class="op">=</span><span class="st">'-'</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">'Sensor Alpha'</span>)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>ax.plot(x, y2, color<span class="op">=</span><span class="st">'darkorange'</span>, linestyle<span class="op">=</span><span class="st">':'</span>, linewidth<span class="op">=</span><span class="fl">2.5</span>, label<span class="op">=</span><span class="st">'Sensor Beta'</span>)</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply text styling</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co"># pad creates whitespace between the title text and the plot grid. </span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Sensor Comparison Analysis"</span>, fontsize<span class="op">=</span><span class="dv">16</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>, pad<span class="op">=</span><span class="dv">15</span>)</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Duration (seconds)"</span>, fontsize<span class="op">=</span><span class="dv">12</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Signal Strength (mV)"</span>, fontsize<span class="op">=</span><span class="dv">12</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="co">#Styling the legend text and grid line structures</span></span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">11</span>, loc<span class="op">=</span><span class="st">'lower left'</span>)</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.4</span>, color<span class="op">=</span><span class="st">'gray'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The call <code>ax.scatter(marketing_spend, new_customers)</code> puts spending on the horizontal axis and customer count on the vertical axis. The labels reverse those roles. The spending values are also given in dollars, although the original label suggests thousands of dollars.</p>
+<p>The point should read as 4,000 dollars along the horizontal axis and 45 customers along the vertical axis. The code runs successfully, so this is a <strong>semantic error</strong>.</p>
+</details>
+</div>
+<section id="a-corrected-scatter-plot" class="level3">
+<h3 class="anchored" data-anchor-id="a-corrected-scatter-plot">A corrected scatter plot</h3>
+<p>We’ll keep the data in their original order and change the labels. This example uses the arrays from the preceding scatter plot.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ax.scatter(marketing_spend, new_customers)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"New customers by marketing spending"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Marketing spending (dollars)"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"New customers (count)"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If we prefer a horizontal scale in thousands of dollars, we need to change both the values and the label. We would plot <code>marketing_spend / 1000</code> and label the axis <code>"Marketing spending (thousands of dollars)"</code>. The same observation would then appear at <span class="math inline">(4,45)</span>.</p>
+<div class="core-box">
+<p>To check a figure, choose one observation whose values you know. Locate it on the plot and read it back using the axis labels and units. The statement you make from the graph should agree with the original measurement.</p>
+</div>
+</section>
+</section>
+<section id="sensor-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="sensor-comparison">Comparing two signals</h2>
+<p>Suppose two sensors record signal strength in millivolts over the same ten seconds. How can we tell which signal reaches its first peak earlier?</p>
+<p>We’ll generate example signals with sine and cosine so we can check the figure against familiar functions. The data here are simulated. The call <code>np.linspace(0, 10, 100)</code> produces 100 equally spaced times, including both endpoints.</p>
+<p>Before looking at the figure, remember that <span class="math inline">\sin(0)=0</span> and <span class="math inline">\cos(0)=1</span>. Which sensor should start at its maximum?</p>
+<div id="da9727c3" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate data</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#linspace here creates a vector of 100 data points evenly spaced from 0 to 10 (inclusive).</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">100</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>y1 <span class="op">=</span> np.sin(x)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>y2 <span class="op">=</span> np.cos(x)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply geometric styling to the data presentation</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>ax.plot(x, y1, color<span class="op">=</span><span class="st">'blue'</span>, linestyle<span class="op">=</span><span class="st">'-'</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">'Sensor Alpha'</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>ax.plot(x, y2, color<span class="op">=</span><span class="st">'darkorange'</span>, linestyle<span class="op">=</span><span class="st">':'</span>, linewidth<span class="op">=</span><span class="fl">2.5</span>, label<span class="op">=</span><span class="st">'Sensor Beta'</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply text styling</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co"># pad creates whitespace between the title text and the plot grid. </span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Sensor Comparison Analysis"</span>, fontsize<span class="op">=</span><span class="dv">16</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>, pad<span class="op">=</span><span class="dv">15</span>)</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Duration (seconds)"</span>, fontsize<span class="op">=</span><span class="dv">12</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Signal Strength (mV)"</span>, fontsize<span class="op">=</span><span class="dv">12</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="co">#Styling the legend text and grid line structures</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">11</span>, loc<span class="op">=</span><span class="st">'lower left'</span>)</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.4</span>, color<span class="op">=</span><span class="st">'gray'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -587,9 +673,178 @@ window.Quarto = {
 </div>
 </div>
 </div>
-
-
+<section id="reading-the-result" class="level3">
+<h3 class="anchored" data-anchor-id="reading-the-result">Reading the result</h3>
+<p>Sensor Beta, the dotted curve, starts at 1 mV. Sensor Alpha, the solid curve, starts at zero and reaches its first peak around 1.6 seconds. For these example signals, the peaks have the same height. They occur at different times.</p>
+<p>Notice that both calls to <code>ax.plot()</code> use the same <code>ax</code>. That’s what places the two signals in the same plotting area. We also supplied the same time array to each call, so we can compare the signals at a particular time by reading vertically.</p>
+<p>The curves look smoother than the five-point example because the line segments are much shorter. We still supplied a finite number of points. In fact, the exact time of the first sine peak, <span class="math inline">\pi/2</span> seconds, falls between two of our sampled times.</p>
 </section>
+<section id="labels-legends-and-line-styles" class="level3">
+<h3 class="anchored" data-anchor-id="labels-legends-and-line-styles">Labels, legends, and line styles</h3>
+<p>The axis labels specify what was measured and in which units. The <strong>legend</strong> identifies which curve belongs to which sensor. We set <code>label=</code> when drawing each curve, then use <code>ax.legend()</code> to display those labels together.</p>
+<p>Try imagining the figure printed in grayscale. The solid and dotted lines still let us distinguish the sensors. The lighter dashed grid helps us estimate values without competing with the measurements.</p>
+<p>If you copy the sensor example into a standalone script, add <code>plt.show()</code> after the grid command.</p>
+</section>
+</section>
+<section id="plotting-quick-reference" class="level2">
+<h2 class="anchored" data-anchor-id="plotting-quick-reference">Plotting quick reference</h2>
+<section id="figure-and-text-settings" class="level3">
+<h3 class="anchored" data-anchor-id="figure-and-text-settings">Figure and text settings</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Create a figure and one plotting area</td>
+<td><code>fig, ax = plt.subplots(figsize=(8, 5))</code></td>
+</tr>
+<tr class="even">
+<td>Give the plot a title</td>
+<td><code>ax.set_title("Cart position", pad=12)</code></td>
+</tr>
+<tr class="odd">
+<td>Label the horizontal axis</td>
+<td><code>ax.set_xlabel("Time (s)")</code></td>
+</tr>
+<tr class="even">
+<td>Label the vertical axis</td>
+<td><code>ax.set_ylabel("Position (m)")</code></td>
+</tr>
+<tr class="odd">
+<td>Identify labeled curves</td>
+<td><code>ax.legend(loc="lower left")</code></td>
+</tr>
+<tr class="even">
+<td>Add a subtle grid</td>
+<td><code>ax.grid(True, alpha=0.4)</code></td>
+</tr>
+<tr class="odd">
+<td>Display the finished figure in a script</td>
+<td><code>plt.show()</code></td>
+</tr>
+</tbody>
+</table>
+<p>The title and axis label methods accept optional keyword arguments. For example, <code>ax.set_title("Cart position", fontsize=14, fontweight="bold")</code> changes the title without changing the appearance of the data.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Text option</th>
+<th>Purpose</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>fontsize</code></td>
+<td>Size in points or relative size</td>
+<td><code>14</code>, <code>"large"</code></td>
+</tr>
+<tr class="even">
+<td><code>fontweight</code></td>
+<td>Thickness of the lettering</td>
+<td><code>"normal"</code>, <code>"bold"</code></td>
+</tr>
+<tr class="odd">
+<td><code>fontfamily</code></td>
+<td>Family of typefaces</td>
+<td><code>"serif"</code>, <code>"sans-serif"</code></td>
+</tr>
+<tr class="even">
+<td><code>color</code></td>
+<td>Text color</td>
+<td><code>"black"</code>, <code>"#1e3a8a"</code></td>
+</tr>
+<tr class="odd">
+<td><code>pad</code></td>
+<td>Space above the plotting area for the title</td>
+<td><code>15</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="styling-data" class="level3">
+<h3 class="anchored" data-anchor-id="styling-data">Styling data</h3>
+<p>Pass these options to the method that draws the data. For example, <code>ax.plot(x, y, marker="o", linestyle="--")</code> places circles at the supplied points and connects them with dashed lines.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Purpose</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>color</code></td>
+<td>Color of a line, marker, or bar</td>
+<td><code>"blue"</code>, <code>"#1e3a8a"</code>, <code>"0.5"</code> for gray</td>
+</tr>
+<tr class="even">
+<td><code>linewidth</code> or <code>lw</code></td>
+<td>Line thickness in points</td>
+<td><code>lw=2.5</code></td>
+</tr>
+<tr class="odd">
+<td><code>linestyle</code></td>
+<td>Solid, dashed, or dotted line</td>
+<td><code>"-"</code>, <code>"--"</code>, <code>":"</code></td>
+</tr>
+<tr class="even">
+<td><code>marker</code></td>
+<td>Symbol at a data point</td>
+<td><code>"o"</code>, <code>"x"</code></td>
+</tr>
+<tr class="odd">
+<td><code>alpha</code></td>
+<td>Opacity from invisible to fully opaque</td>
+<td><code>0.0</code> through <code>1.0</code></td>
+</tr>
+<tr class="even">
+<td><code>label</code></td>
+<td>Text for the legend</td>
+<td><code>"Sensor Alpha"</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="returning-to-the-cart-experiment" class="level2">
+<h2 class="anchored" data-anchor-id="returning-to-the-cart-experiment">Returning to the cart experiment</h2>
+<div class="example-box">
+<p><strong>Did the cart move at a steady speed?</strong></p>
+<p>Suppose we recorded the following positions on a straight track. We’ve marked each observation so that we can distinguish the measurements from the lines connecting them.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>time_s <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>position_m <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>])</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>ax.plot(time_s, position_m, marker<span class="op">=</span><span class="st">"o"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Cart position along the track"</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Time (s)"</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Position (m)"</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>From 0 to 2 seconds, the cart advances 4 meters. From 2 to 4 seconds, it advances only 2 meters. The slope of the position graph decreases. Over those two intervals, the average speeds are 2 m/s and 1 m/s respectively, assuming the cart moves forward throughout.</p>
+<p>If we used just the first and last readings, we’d report an average speed of 1.5 m/s for the entire trip. That single number hides the change we set out to investigate.</p>
+</div>
+<p>We have enough evidence to say the cart covered different distances in equal amounts of time. Can we say it slowed down at <em>exactly</em> 2 seconds? We only measured its position once per second. The corner in the plotted line tells us where two straight segments meet. More frequent measurements would help us determine when the speed changed.</p>
+
+
 </section>
 
 </main> <!-- /main -->
