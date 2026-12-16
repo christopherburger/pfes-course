@@ -109,6 +109,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../custom.css">
 </head>
@@ -292,39 +335,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section"></a></li>
-  <li><a href="#introduction-to-objects-and-classes" id="toc-introduction-to-objects-and-classes" class="nav-link" data-scroll-target="#introduction-to-objects-and-classes">Introduction to Objects and Classes</a>
   <ul class="collapse">
-  <li><a href="#an-everyday-example-of-an-object" id="toc-an-everyday-example-of-an-object" class="nav-link" data-scroll-target="#an-everyday-example-of-an-object">An Everyday Example of an Object</a></li>
-  <li><a href="#classes" id="toc-classes" class="nav-link" data-scroll-target="#classes">Classes</a>
-  <ul class="collapse">
-  <li><a href="#class-definitions" id="toc-class-definitions" class="nav-link" data-scroll-target="#class-definitions">Class Definitions</a></li>
-  <li><a href="#hiding-attributes-and-methods" id="toc-hiding-attributes-and-methods" class="nav-link" data-scroll-target="#hiding-attributes-and-methods">Hiding Attributes and Methods</a></li>
-  <li><a href="#accessor-and-mutator-methods" id="toc-accessor-and-mutator-methods" class="nav-link" data-scroll-target="#accessor-and-mutator-methods">Accessor and Mutator Methods</a></li>
-  <li><a href="#passing-objects-as-arguments" id="toc-passing-objects-as-arguments" class="nav-link" data-scroll-target="#passing-objects-as-arguments">Passing Objects as Arguments</a></li>
-  <li><a href="#identifying-a-classs-responsibilities" id="toc-identifying-a-classs-responsibilities" class="nav-link" data-scroll-target="#identifying-a-classs-responsibilities">Identifying a Class’s Responsibilities</a></li>
-  <li><a href="#storing-classes-in-modules" id="toc-storing-classes-in-modules" class="nav-link" data-scroll-target="#storing-classes-in-modules">Storing Classes in Modules</a></li>
-  </ul></li>
-  <li><a href="#operator-overloading" id="toc-operator-overloading" class="nav-link" data-scroll-target="#operator-overloading">Operator Overloading</a>
-  <ul class="collapse">
-  <li><a href="#the-__str__-method" id="toc-the-__str__-method" class="nav-link" data-scroll-target="#the-__str__-method">The __str__ method</a></li>
-  <li><a href="#common-operators-and-their-methods" id="toc-common-operators-and-their-methods" class="nav-link" data-scroll-target="#common-operators-and-their-methods">Common Operators and Their Methods</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#object-oriented-programming" id="toc-object-oriented-programming" class="nav-link" data-scroll-target="#object-oriented-programming">Object Oriented Programming</a>
-  <ul class="collapse">
-  <li><a href="#a-fraction-class" id="toc-a-fraction-class" class="nav-link" data-scroll-target="#a-fraction-class">A Fraction Class</a></li>
-  <li><a href="#mutability" id="toc-mutability" class="nav-link" data-scroll-target="#mutability">Mutability</a></li>
-  <li><a href="#sameness" id="toc-sameness" class="nav-link" data-scroll-target="#sameness">Sameness</a></li>
-  <li><a href="#shallow-equality" id="toc-shallow-equality" class="nav-link" data-scroll-target="#shallow-equality">Shallow Equality</a></li>
-  <li><a href="#deep-equality" id="toc-deep-equality" class="nav-link" data-scroll-target="#deep-equality">Deep Equality</a></li>
-  <li><a href="#object-oriented-programming-1" id="toc-object-oriented-programming-1" class="nav-link" data-scroll-target="#object-oriented-programming-1">Object-oriented Programming</a></li>
-  <li><a href="#inheritance" id="toc-inheritance" class="nav-link" data-scroll-target="#inheritance">Inheritance</a></li>
-  <li><a href="#extending-classes" id="toc-extending-classes" class="nav-link" data-scroll-target="#extending-classes">Extending Classes</a></li>
-  <li><a href="#composition" id="toc-composition" class="nav-link" data-scroll-target="#composition">Composition</a></li>
-  <li><a href="#composition-vs.-inheritance" id="toc-composition-vs.-inheritance" class="nav-link" data-scroll-target="#composition-vs.-inheritance">Composition vs.&nbsp;Inheritance</a></li>
-  </ul></li>
+  <li><a href="#introduction-to-objects-and-classes" id="toc-introduction-to-objects-and-classes" class="nav-link active" data-scroll-target="#introduction-to-objects-and-classes">Reading code that uses objects</a></li>
+  <li><a href="#classes" id="toc-classes" class="nav-link" data-scroll-target="#classes">Defining a class and creating instances</a></li>
+  <li><a href="#observing-and-changing-an-objects-state" id="toc-observing-and-changing-an-objects-state" class="nav-link" data-scroll-target="#observing-and-changing-an-objects-state">Observing and changing an object’s state</a></li>
+  <li><a href="#operator-overloading" id="toc-operator-overloading" class="nav-link" data-scroll-target="#operator-overloading">How Python displays and compares objects</a></li>
+  <li><a href="#inheritance" id="toc-inheritance" class="nav-link" data-scroll-target="#inheritance">Reusing a calculation</a></li>
   </ul>
 </nav>
     </div>
@@ -350,45 +366,137 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section"></h2>
+<p>When we wrote <code>file.readline()</code> in Lecture 13, how did Python know which file to read? And why did a second call give us the next line even though we gave the method exactly the same instructions?</p>
+<p>The file object keeps track of which file is open and where we are in it. The method <code>readline()</code> uses that information and advances the current position. We can have two files open at once, and reading from one leaves the position in the other alone.</p>
+<p>We’ve been using objects like this throughout the course. Now we’ll look at how to define a type of object ourselves.</p>
+<section id="introduction-to-objects-and-classes" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-to-objects-and-classes">Reading code that uses objects</h2>
+<p>An <strong>object</strong> can hold data and provide operations that use those data. We call the information describing an object at a particular time its <strong>state</strong>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>What are we asking for?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>scores.shape</code></td>
+<td>The dimensions of a NumPy array</td>
+</tr>
+<tr class="even">
+<td><code>times.append(2.6)</code></td>
+<td>An update to a list of measurements</td>
+</tr>
+<tr class="odd">
+<td><code>file.readline()</code></td>
+<td>The next line from an open file</td>
+</tr>
+<tr class="even">
+<td><code>ax.set_title("Cart position")</code></td>
+<td>A change to the title of a particular plot</td>
+</tr>
+</tbody>
+</table>
+<p>In the first expression we read a <strong>data attribute</strong>. In the remaining expressions we call <strong>methods</strong>. The dot tells us which object we’re working with. The parentheses tell us to call the method, even when we don’t supply any arguments inside them.</p>
+<section id="an-everyday-example-of-an-object" class="level3">
+<h3 class="anchored" data-anchor-id="an-everyday-example-of-an-object">What should an object keep track of?</h3>
+<p>Consider a clock. We might want it to keep track of the hour, minute, and second. We might also want to set the time, advance it by one second, or check whether an alarm should sound.</p>
+<p>We can organize those ideas by asking two questions.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Clock</th>
+<th>Simulated coin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What information must each object remember?</td>
+<td>Hours, minutes, seconds</td>
+<td>Which side faces up</td>
+</tr>
+<tr class="even">
+<td>What actions should we be able to request?</td>
+<td>Set or advance the time</td>
+<td>Toss the coin or read its current side</td>
+</tr>
+</tbody>
+</table>
+<p>Grouping related data and operations together is called <strong>encapsulation</strong>. Deciding which details a user of the object needs to know is called <strong>information hiding</strong>. We can set an alarm without knowing how the clock produces the sound.</p>
 </section>
-<section id="introduction-to-objects-and-classes" class="level1">
-<h1>Introduction to Objects and Classes</h1>
-<p><strong>Object-oriented programming</strong> is a paradigm that is focused on creating <strong>objects</strong>. Objects are entities that contain data and procedures. This data is known as <strong>attributes</strong> and the procedures are known as <strong>methods</strong>.</p>
-<p>We have been using objects consistently throughout the entire semester as most everything in Python is fundamentally some kind of object.</p>
-<p>The reasoning behind using objects is the idea of <strong>encapsulation</strong>, which is combining both data and code into a single entity. We can then leverage the benefit of <strong>data hiding</strong>, which is where the objet’s data attributes are hidden from code outside the object.</p>
-<p>By restricting access to some components of the object we can protect from accidental corruption and have the benefit that outside code does not need to know anything about the object’s internal structure. This means we are free to change the code inside of the object as long as it still produces the same output.</p>
-<p>Object oriented design also focuses on the idea of reusability, where the same object can then be used in different programs.</p>
-<section id="an-everyday-example-of-an-object" class="level2">
-<h2 class="anchored" data-anchor-id="an-everyday-example-of-an-object">An Everyday Example of an Object</h2>
-<p>Consider the idea of a clock. When it comes to defining the state of our clock its <strong>data attributes</strong> would be things like second, minute, hour, day, month, etc.</p>
-<p>We need the ability to manipulate the object, and so we will need methods to do so. The question is, which methods should be accessible to outside code (<strong>public methods</strong>) and which should be exclusive to the object’s internal workings (<strong>private methods</strong>)?</p>
-<p>Public methods would be common tasks that someone could expect to do to use the clock, like setting the time, setting the date, creating an alarm, etc.</p>
-<p>Private methods would be things like how exactly the alarm functions to produce the sound at the correct time. This is not something one needs to know to <strong>use</strong> the clock, so it would be best off as a private method.</p>
 </section>
 <section id="classes" class="level2">
-<h2 class="anchored" data-anchor-id="classes">Classes</h2>
-<p>If we have an idea that we can represent as an object, we can specify a blueprint for it. This is a <strong>class</strong>, which is a collection of specific data attributes and methods for a particular type of object.</p>
-<p>When using a class to create an object, we call the created version an <strong>instance</strong> of the class. The process of creating the object associated with a specific class is called <strong>instantiation</strong>. Since a class is designed to be a blueprint for an object that will be used repeatedly, then it is reasonable to expect that there can be many instances of one class at the same time. This is a true assumption, and Python differentiates different instances of a class by their memory location.</p>
-<section id="class-definitions" class="level3">
-<h3 class="anchored" data-anchor-id="class-definitions">Class Definitions</h3>
-<p>To create a class, we need to define it. A <strong>class definition</strong> is a set of statements that define a class’s methods and data attributes.</p>
-<p>Defining a class is similar to defining a function, we need the appropriate keyword <code>class</code> and the name of the class (by convention this starts with an uppercase letter).</p>
-<pre class="{class Clock:}"><code></code></pre>
-<p>To use initial parameters and define methods we need to use the <code>self</code> parameter. This is a special reference to the specific instance of the class.</p>
-<div id="46f6ab63" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Clock:</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, seconds, minutes, hours):</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.seconds <span class="op">=</span> seconds</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.minutes <span class="op">=</span> minutes</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.hours <span class="op">=</span> hours</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="classes">Defining a class and creating instances</h2>
+<div class="core-box">
+<p>A <strong>class</strong> defines a type of object. An <strong>instance</strong> is an individual object of that type. Creating an instance is called <strong>instantiation</strong>.</p>
+<p>Two clocks can use the same definition and show different times. To understand a statement like <code>clock.hours</code>, first identify which clock the name <code>clock</code> refers to.</p>
 </div>
-<p>We can see a special initializer method, the constructor for the class. This takes in a single required parameter, <code>self</code>, and for our example, three other parameters passed in during instantiation of the class to the data attributes associated with our specific instance of the class <code>Clock</code>.</p>
-<p>This initializer method is automatically executed when an instance of the class is created and is usually the very first method in a class definition.</p>
-<p>Consider the following class designed to simulate a coin and the ability to toss it. Note that each method in the class has the <code>self</code> parameter.</p>
-<div id="471bccb5" class="cell" data-execution_count="2">
+<section id="class-definitions" class="level3">
+<h3 class="anchored" data-anchor-id="class-definitions">The initializer and <code>self</code></h3>
+<p>We’ll start with a clock that can store a time. The keyword <code>class</code> begins the definition. By convention, class names start with a capital letter. The indented functions inside the class define its methods.</p>
+<div id="968e70da" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Clock:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, seconds, minutes, hours):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.seconds <span class="op">=</span> seconds</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.minutes <span class="op">=</span> minutes</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.hours <span class="op">=</span> hours</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>When we call <code>Clock(30, 15, 9)</code>, Python creates a new clock and calls its <strong>initializer</strong>, <code>__init__()</code>. Look carefully at the order of the parameters in this definition. Seconds come first.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>lab_clock <span class="op">=</span> Clock(<span class="dv">30</span>, <span class="dv">15</span>, <span class="dv">9</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>office_clock <span class="op">=</span> Clock(<span class="dv">0</span>, <span class="dv">45</span>, <span class="dv">8</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lab_clock.hours)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(office_clock.hours)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first call to <code>print()</code> displays <code>9</code> and the second displays <code>8</code>. Both clocks have an attribute named <code>hours</code>. Each stores its own value.</p>
+<div class="example-box">
+<p><strong>Following one assignment through the initializer</strong></p>
+<p>When we create <code>lab_clock</code>, the initializer executes <code>self.hours = hours</code>. The two occurrences of <code>hours</code> have different jobs.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Meaning during this call</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>self</code></td>
+<td>The particular clock being initialized</td>
+</tr>
+<tr class="even">
+<td><code>hours</code></td>
+<td>A parameter whose value is <code>9</code></td>
+</tr>
+<tr class="odd">
+<td><code>self.hours</code></td>
+<td>An attribute of that clock where we store <code>9</code></td>
+</tr>
+</tbody>
+</table>
+<p>After the initializer finishes, we can still read <code>lab_clock.hours</code>. The next time we create a clock, <code>self</code> refers to the new instance.</p>
+</div>
+<p>Python supplies the instance when we call an instance method through an object. That’s why the initializer has four parameters, but we supply only three arguments when we create a clock. The name <code>self</code> is a convention you’ll see throughout Python.</p>
+<p>Our clock currently stores the values we give it. It doesn’t advance on its own or check whether 75 is a reasonable number of minutes. We’d have to write those behaviors into the class.</p>
+</section>
+</section>
+<section id="observing-and-changing-an-objects-state" class="level2">
+<h2 class="anchored" data-anchor-id="observing-and-changing-an-objects-state">Observing and changing an object’s state</h2>
+<section id="simulating-a-coin-toss" class="level3">
+<h3 class="anchored" data-anchor-id="simulating-a-coin-toss">Simulating a coin toss</h3>
+<p>Consider a simulation in which we need to toss a coin and inspect the result. As you read the class, identify which method sets the starting state, which performs the experiment, and which reports the outcome.</p>
+<div id="179876cc" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Coin:</span>
@@ -405,32 +513,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_sideup(<span class="va">self</span>):</span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.sideup</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>To create a new instance of a class we use the format <code>variable_name = ClassName().</code></p>
-<div id="89f5fb7e" class="cell" data-execution_count="3">
+<p>Let’s create one coin.</p>
+<div id="6d869a7e" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>my_coin <span class="op">=</span> Coin()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>To call any of the class methods using the created instance we use the dot notation like <code>my_instance.method()</code>. Because the <code>self</code> parameter references the specific instance of the object, the method will affect this instance.</p>
-<div id="0e11a13c" class="cell" data-execution_count="4">
+<p>Before we toss it, can we predict which side is facing up?</p>
+<div id="4077d88a" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_coin.get_sideup())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Heads</code></pre>
 </div>
 </div>
-<div id="49cfd37a" class="cell" data-execution_count="5">
+<p>The initializer always sets <code>sideup</code> to <code>'Heads'</code>. Our first observation tells us how the coin was initialized. We haven’t performed a random trial yet.</p>
+<div id="2012561e" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>my_coin.toss()</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_coin.get_sideup())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Heads</code></pre>
 </div>
 </div>
-<p>Note that we do not pass in <code>self</code> as an argument. It is implicit in the structure of the method definition. It needs to be there, but we do not need to concern ourselves with it when using the class.</p>
+<p>The call to <code>random.randint(0, 1)</code> selects either 0 or 1 with equal probability. The method assigns one outcome to heads and the other to tails. Your result may differ from the one displayed here. If you see heads again, that doesn’t mean the method failed to run.</p>
+<div class="core-box">
+<p>An <strong>accessor</strong> retrieves information about the current state. A <strong>mutator</strong> can change that state.</p>
+<ul>
+<li><code>my_coin.get_sideup()</code> tells us the outcome currently stored in the coin.</li>
+<li><code>my_coin.toss()</code> performs a new trial and stores its outcome.</li>
+</ul>
+<p>Calling the accessor 100 times after one toss gives us 100 readings of the same trial. To simulate 100 tosses, we have to call <code>toss()</code> 100 times.</p>
+</div>
+<p>Recall the distinction between changing an object and returning a value from Lecture 5. The method <code>toss()</code> has no explicit <code>return</code> statement. If we write <code>outcome = my_coin.toss()</code>, the coin is tossed, but <code>outcome</code> receives <code>None</code>. We need the accessor to retrieve the result.</p>
 </section>
 <section id="hiding-attributes-and-methods" class="level3">
-<h3 class="anchored" data-anchor-id="hiding-attributes-and-methods">Hiding Attributes and Methods</h3>
-<p>A key idea in object oriented programming is that certain components of an object data should be private.</p>
-<p>In Python, this is indicated by placing two underscores (<code>__</code>) in front of an attribute name or a method definition.</p>
-<p>This is our coin class redesigned to better indicate that the data attributes should not be accessed directly from outside the class.</p>
-<div id="3a6fcc74" class="cell" data-execution_count="6">
+<h3 class="anchored" data-anchor-id="hiding-attributes-and-methods">Which parts of an object should we use?</h3>
+<p>In our first definition we could assign <code>my_coin.sideup = "Edge"</code> from outside the class. That would introduce an outcome our two-sided simulation was never designed to handle.</p>
+<p>Compare the next definition with the first. What changed inside the class? What would we have to change in code that uses only <code>toss()</code> and <code>get_sideup()</code>?</p>
+<div id="41e14a70" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Coin:</span>
@@ -447,308 +564,407 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_sideup(<span class="va">self</span>):</span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.__sideup</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Note that we did not apply the double underscores to the <code>toss()</code> and <code>get_sideup()</code> methods. That is because these are designed to be used outside of the class. That is, they are the expected way of interacting with the data attribute <code>__sideup</code> .</p>
-</section>
-<section id="accessor-and-mutator-methods" class="level3">
-<h3 class="anchored" data-anchor-id="accessor-and-mutator-methods">Accessor and Mutator Methods</h3>
-<p>Typically, all of a class’s data attributes are private and provide methods to access and change them. This is a safer way for code outside the class to retrieve or edit the value of attributes.</p>
-<p><strong>Accessor methods</strong> return a value from a class’s attribute without changing it. In our above example, the <code>get_sideup()</code> method is an accessor.</p>
-<p><strong>Mutator methods</strong> store or change the value of a data attribute. In our above example, the <code>toss()</code> method is a mutator.</p>
-<p>Note that class methods can have multiple parameters in addition to <code>self</code>. This is common with mutator methods where we need to provide the new value of an attribute. We also saw this with the initalizer for our Clock class, it took in three different parameters apart from <code>self</code>.</p>
+<p>The attribute is now called <code>__sideup</code> inside the class. The two public methods have the same names and perform the same tasks. A program that uses those methods can continue to do so.</p>
+<div class="note-box">
+<p>In Python, a leading underscore such as <code>_sideup</code> conventionally marks a detail intended for internal use. Two leading underscores in <code>__sideup</code> cause Python to transform the attribute name, a process called <strong>name mangling</strong>. This helps avoid accidental name conflicts. It doesn’t enforce complete privacy.</p>
+<p>Names such as <code>__init__</code> have double underscores at <em>both</em> ends. Python uses these special names for predefined operations.</p>
+</div>
+<p>We’ll define <code>Coin</code> several times to make one change at a time. A new definition changes which class the name <code>Coin</code> refers to. An existing coin keeps the class it was created from. Create a fresh instance when trying a revised definition.</p>
 </section>
 <section id="passing-objects-as-arguments" class="level3">
-<h3 class="anchored" data-anchor-id="passing-objects-as-arguments">Passing Objects as Arguments</h3>
-<p>Methods and functions often need to accept objects as arguments. When you pass an object as an argument, you are actually passing a reference to the object. The receiving method or function has access to the actual object Methods of the object can be called within the receiving function or method, and data attributes may be changed using mutator methods.</p>
-</section>
-<section id="identifying-a-classs-responsibilities" class="level3">
-<h3 class="anchored" data-anchor-id="identifying-a-classs-responsibilities">Identifying a Class’s Responsibilities</h3>
-<p>When it comes to creating a class, a good first step is thinking about what the responsibilities of the class are.</p>
-<p>A classes responsibilities are:</p>
-<ul>
-<li><p>The things the class is responsible for knowing which helps identify the class’s data attributes.</p></li>
-<li><p>The actions the class is responsible for doing which helps identify the class’s methods.</p></li>
-</ul>
-<p>To find out a class’s responsibilities look at the problem domain and deduce required information and actions.</p>
+<h3 class="anchored" data-anchor-id="passing-objects-as-arguments">Passing an object to a function</h3>
+<p>Suppose we want to simulate several tosses and count the outcomes. The coin already knows how to perform one toss. We can put the repetition and counting in a separate function.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> count_tosses(coin, trials):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> {<span class="st">"Heads"</span>: <span class="dv">0</span>, <span class="st">"Tails"</span>: <span class="dv">0</span>}</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(trials):</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        coin.toss()</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        outcome <span class="op">=</span> coin.get_sideup()</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        counts[outcome] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> counts</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>my_coin <span class="op">=</span> Coin()</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> count_tosses(my_coin, <span class="dv">100</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(results)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_coin.get_sideup())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>During the call, <code>coin</code> and <code>my_coin</code> refer to the same object. The final call to <code>get_sideup()</code> therefore reports the outcome of the hundredth toss.</p>
+<p>We can’t predict the exact counts, but we can check that they sum to 100. Would a result of 53 heads and 47 tails by itself tell us the code is wrong? Equal probabilities don’t require equal counts in a particular experiment.</p>
 </section>
 <section id="storing-classes-in-modules" class="level3">
-<h3 class="anchored" data-anchor-id="storing-classes-in-modules">Storing Classes in Modules</h3>
-<p>Classes can be stored in modules for future use using the <code>import</code> keyword.</p>
-<p>The rules for doing so are simple and similar to that of variable naming conventions. Additionally, the filename for the module must end in <code>.py</code></p>
+<h3 class="anchored" data-anchor-id="storing-classes-in-modules">Reusing a class in another program</h3>
+<p>If we save the <code>Coin</code> definition and its <code>import random</code> statement in a file called <code>coin.py</code> alongside our simulation script, we can import the class into that script.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> coin <span class="im">import</span> Coin</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>my_coin <span class="op">=</span> Coin()</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>my_coin.toss()</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_coin.get_sideup())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We now have one place to maintain the code for an individual coin. Different experiments can use different numbers of tosses or summarize the outcomes in different ways.</p>
 </section>
 </section>
 <section id="operator-overloading" class="level2">
-<h2 class="anchored" data-anchor-id="operator-overloading">Operator Overloading</h2>
-<p>Python has a powerful feature that allows a designer of a class to decide what an operation like =<code>=</code> or <code>&lt;</code> should mean. This is called <strong>operator overloading</strong>. With operator overloading, you can define what these operators do for objects of your own class.</p>
-<p>For example, the =<code>=</code> operator calls the special method <code>__eq__()</code> behind the scenes. You can override this method in your class to change the behavior of the <code>==</code> operator. This is useful for classes representing mathematical or data structures.</p>
+<h2 class="anchored" data-anchor-id="operator-overloading">How Python displays and compares objects</h2>
+<p>In Lecture 4, multiplying a list by 2 repeated its entries, while multiplying a NumPy array by 2 doubled each entry. How can the same operator perform two different tasks?</p>
+<p>Python lets a class define how its instances respond to familiar operations. When we define the behavior of an operator for a particular type, we call this <strong>operator overloading</strong>.</p>
 <section id="the-__str__-method" class="level3">
-<h3 class="anchored" data-anchor-id="the-__str__-method">The __str__ method</h3>
-<p>The __<code>str__</code> method is one of the most commonly overloaded methods. This method is automatically called when the object is passed as an argument to the <code>print</code> function or the <code>str</code> function.</p>
-<div id="6438e34f" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>my_coin <span class="op">=</span> Coin()</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_coin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 class="anchored" data-anchor-id="the-__str__-method">The <code>__str__()</code> method</h3>
+<p>What will we see if we pass the coin itself to <code>print()</code>?</p>
+<div id="23c9d23d" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>my_coin <span class="op">=</span> Coin()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_coin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>&lt;__main__.Coin object at 0x112a4b0e0&gt;</code></pre>
+<pre><code>&lt;__main__.Coin object at 0x7f8b6f9cf380&gt;</code></pre>
 </div>
 </div>
-<p>Note that the output of the print function for this instance of the <code>Coin</code> class is just a memory address. This is likely not what we want for the default string representation of our coin.</p>
-<p>Instead, we could use the value of the <code>sideup</code> attribute to see what the coin represents.</p>
-<div id="b25c4ccd" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Coin:</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.__sideup <span class="op">=</span> <span class="st">'Heads'</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> toss(<span class="va">self</span>):</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> random.randint(<span class="dv">0</span>, <span class="dv">1</span>) <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.__sideup <span class="op">=</span> <span class="st">'Heads'</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.__sideup <span class="op">=</span> <span class="st">'Tails'</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_sideup(<span class="va">self</span>):</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.__sideup</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.get_sideup()</span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>my_coin <span class="op">=</span> Coin()</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_coin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The default representation identifies the type of object and typically includes a hexadecimal identifier. It tells us very little about the experiment. We’d probably prefer to see which side is facing up.</p>
+<p>The following version adds one method at the end of the class. Look at what it returns.</p>
+<div id="8f2fc318" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Coin:</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.__sideup <span class="op">=</span> <span class="st">'Heads'</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> toss(<span class="va">self</span>):</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> random.randint(<span class="dv">0</span>, <span class="dv">1</span>) <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.__sideup <span class="op">=</span> <span class="st">'Heads'</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.__sideup <span class="op">=</span> <span class="st">'Tails'</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_sideup(<span class="va">self</span>):</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.__sideup</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.get_sideup()</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>my_coin <span class="op">=</span> Coin()</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_coin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Heads</code></pre>
 </div>
 </div>
+<p>The method <code>__str__()</code> returns a string. When we write <code>print(my_coin)</code>, Python uses that string to display the coin. We see <code>Heads</code> because we just created the coin. Displaying it doesn’t perform a toss.</p>
 </section>
-<section id="common-operators-and-their-methods" class="level3">
-<h3 class="anchored" data-anchor-id="common-operators-and-their-methods">Common Operators and Their Methods</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 24%">
-<col style="width: 55%">
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Operator</strong></th>
-<th><strong>Method</strong></th>
-<th><strong>Description</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>+</td>
-<td>__add__</td>
-<td>Addition</td>
-</tr>
-<tr class="even">
-<td>-</td>
-<td>__sub__</td>
-<td>Subtraction</td>
-</tr>
-<tr class="odd">
-<td>*</td>
-<td>__mul__</td>
-<td>Multiplication</td>
-</tr>
-<tr class="even">
-<td>==</td>
-<td>__eq__</td>
-<td>Equality</td>
-</tr>
-<tr class="odd">
-<td>&lt;</td>
-<td>__lt__</td>
-<td>Less than</td>
-</tr>
-<tr class="even">
-<td>&lt;=</td>
-<td>__le__</td>
-<td>Less than or equal</td>
-</tr>
-<tr class="odd">
-<td>!=</td>
-<td>__ne__</td>
-<td>Not equal</td>
-</tr>
-<tr class="even">
-<td>&gt;</td>
-<td>__gt__</td>
-<td>Greater than</td>
-</tr>
-<tr class="odd">
-<td>[]</td>
-<td>__getitem__</td>
-<td>Indexing</td>
-</tr>
-<tr class="even">
-<td>()</td>
-<td>__call__</td>
-<td>Call object like a function</td>
-</tr>
-<tr class="odd">
-<td>str()</td>
-<td>__str__</td>
-<td>Human-readable string representation</td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-</section>
-<section id="object-oriented-programming" class="level1">
-<h1>Object Oriented Programming</h1>
-<section id="a-fraction-class" class="level2">
-<h2 class="anchored" data-anchor-id="a-fraction-class">A Fraction Class</h2>
-<p>We can change the state of an object by making an assignment to one of its instance variables.</p>
-<p>Consider the fraction class seen in 18.1 of our text.</p>
-<div id="6060c5db" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Fraction:</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, top, bottom):</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.num <span class="op">=</span> top <span class="co"># the numerator is on top</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.den <span class="op">=</span> bottom <span class="co"># the denominator is on the bottom</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">str</span>(<span class="va">self</span>.num) <span class="op">+</span> <span class="st">"/"</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.den)</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> getNum(<span class="va">self</span>):</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.num</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> getDen(<span class="va">self</span>):</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.den</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="a-fraction-class" class="level3">
+<h3 class="anchored" data-anchor-id="a-fraction-class">A fraction class</h3>
+<p>Consider the <code>Fraction</code> example from Section 18.1 of our text. A fraction gives us a useful way to separate three questions. What data does the object store? How should we display it? When should two fractions count as equal?</p>
+<div id="ecfab478" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Fraction:</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, top, bottom):</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.num <span class="op">=</span> top <span class="co"># the numerator is on top</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.den <span class="op">=</span> bottom <span class="co"># the denominator is on the bottom</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">str</span>(<span class="va">self</span>.num) <span class="op">+</span> <span class="st">"/"</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.den)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> getNum(<span class="va">self</span>):</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.num</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> getDen(<span class="va">self</span>):</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.den</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The <strong>state</strong> of a fraction object can be completely described by representing two integers, the numerator and the denominator</p>
-<div id="c37f87f5" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>myfraction <span class="op">=</span> Fraction(<span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The initializer stores the numerator and denominator separately. The method <code>__str__()</code> converts each integer to text and joins the two strings with a slash.</p>
+<div id="ed68b057" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>myfraction <span class="op">=</span> Fraction(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>3/4</code></pre>
 </div>
 </div>
-<div id="097d3a66" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction.getNum())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output <code>3/4</code> looks like a familiar fraction. We can still retrieve the two integers separately.</p>
+<div id="a64fbfb8" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction.getNum())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>3</code></pre>
 </div>
 </div>
-<div id="ace6dfab" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction.getDen())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="73cc71f5" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction.getDen())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>4</code></pre>
 </div>
 </div>
-<p>Note that the <code>__str__</code> method provides a “typical” looking fraction using a slash between the numerator and denominator.</p>
+<p>The methods return <code>3</code> and <code>4</code>. The slash in the display came from a string literal in <code>__str__()</code>. We never performed division.</p>
 </section>
-<section id="mutability" class="level2">
-<h2 class="anchored" data-anchor-id="mutability">Mutability</h2>
-<p>We can change the state of an object by making an assignment to one of its instance variables. For example, we could change the numerator of the fraction by assigning a new value to <code>self.num</code>. Likewise, we could do the same thing for <code>self.den</code>.</p>
-<p>These methods are <strong>mutators</strong> because they mutate or change the internal state of our <code>Fraction</code> object.</p>
+<section id="mutability" class="level3">
+<h3 class="anchored" data-anchor-id="mutability">Mutability and valid measurements</h3>
+<p>The attributes <code>num</code> and <code>den</code> are public. We could change the numerator with <code>myfraction.num = 5</code>. We could also assign <code>myfraction.den = 0</code>. The class as written would accept the assignment and display <code>5/0</code>.</p>
+<p>This is the same issue we encountered with an elapsed time of zero. Python can store the number. We have to decide whether it makes sense in the problem we’re solving. For the remaining fraction examples, assume integer numerators and nonzero integer denominators.</p>
 </section>
-<section id="sameness" class="level2">
-<h2 class="anchored" data-anchor-id="sameness">Sameness</h2>
-<p>If two <code>Fraction</code> objects are the same, what does that actually mean?</p>
-<ul>
-<li>Do they represent the same number?</li>
-<li>Are they both the same object?</li>
-</ul>
-<p>We can use the <code>is</code> operator to find out if two references refer to the same object.</p>
-<div id="ee0416fd" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>myfraction <span class="op">=</span> Fraction(<span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>yourfraction <span class="op">=</span> Fraction(<span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction <span class="kw">is</span> yourfraction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="sameness" class="level3">
+<h3 class="anchored" data-anchor-id="sameness">Identity and equality</h3>
+<p>If two objects both display <code>3/4</code>, are they the same? Let’s create two fractions and use the identity test from Lecture 5.</p>
+<div id="fbc369a2" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>myfraction <span class="op">=</span> Fraction(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>yourfraction <span class="op">=</span> Fraction(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction <span class="kw">is</span> yourfraction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>False</code></pre>
 </div>
 </div>
-<div id="bda9ad41" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>ourfraction <span class="op">=</span> myfraction</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction <span class="kw">is</span> ourfraction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each call to <code>Fraction(3, 4)</code> creates a separate instance. The result is <code>False</code>. Now compare that with assigning a second name to an existing instance.</p>
+<div id="dbe2a9a3" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>ourfraction <span class="op">=</span> myfraction</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfraction <span class="kw">is</span> ourfraction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True</code></pre>
 </div>
 </div>
-<p>Even though <code>myfraction</code> and <code>yourfraction</code> refer to the same rational number, they are not the same object. If we assign <code>myfraction</code> to <code>ourfraction</code>, then the two variables are aliases of the same object.</p>
+<p>Here the result is <code>True</code>. The names <code>myfraction</code> and <code>ourfraction</code> are <strong>aliases</strong>. If we change the numerator through one name, we’ll see the change through the other.</p>
+<div class="core-box">
+<p>The expression <code>a is b</code> asks whether two names refer to the same object. The expression <code>a == b</code> asks whether the objects compare equal according to the rules for their type.</p>
+<p>Our current <code>Fraction</code> class has no custom equality rule. Two separately created fractions compare unequal even if they display the same numerator and denominator. Defining <code>__str__()</code> changes what we see when we print the fraction. It leaves the comparison behavior alone.</p>
+</div>
 </section>
-<section id="shallow-equality" class="level2">
-<h2 class="anchored" data-anchor-id="shallow-equality">Shallow Equality</h2>
-<p>This type of equality is called <strong>shallow equality</strong> because it compares only the references (i.e., the memory locations), not the contents of the objects.</p>
-<p>Using the =<code>=</code> operator to check equality between two user defined objects will return the shallow equality result. In other words, the <code>Fraction</code> objects are equal (<code>==</code>) if they are the same object.</p>
+<section id="deep-equality" class="level3">
+<h3 class="anchored" data-anchor-id="deep-equality">What should equality mean for fractions?</h3>
+<p>The terms <strong>shallow equality</strong> and <strong>deep equality</strong> appear in discussions of whether we compare references or examine the values stored inside objects. For fractions, even comparing both stored integers can give us the wrong mathematical answer.</p>
+<p>Consider <span class="math inline">3/4</span> and <span class="math inline">6/8</span>. The numerators differ and the denominators differ. To check whether the fractions represent the same rational number, we can cross-multiply.</p>
+<p><span class="math display">
+\frac{a}{b} = \frac{c}{d}
+\quad\Longleftrightarrow\quad
+ad = bc
+</span></p>
+<p>For our example, <span class="math inline">3 \times 8 = 4 \times 6 = 24</span>. We can express this rule using the accessors we already have.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> same_value(left, right):</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> left.getNum() <span class="op">*</span> right.getDen() <span class="op">==</span> left.getDen() <span class="op">*</span> right.getNum()</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> Fraction(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> Fraction(<span class="dv">6</span>, <span class="dv">8</span>)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="kw">is</span> b)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">==</span> b)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(same_value(a, b))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The results are <code>False</code>, <code>False</code>, and <code>True</code>. To have <code>a == b</code> make the mathematical comparison directly, we could implement that rule in the class’s <code>__eq__()</code> method.</p>
+<div class="reference-box">
+<p>Python connects familiar operations with special methods. Use this table to recognize the purpose of a method when reading a class definition.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Special method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>a + b</code></td>
+<td><code>__add__</code></td>
+<td>Addition</td>
+</tr>
+<tr class="even">
+<td><code>a - b</code></td>
+<td><code>__sub__</code></td>
+<td>Subtraction</td>
+</tr>
+<tr class="odd">
+<td><code>a * b</code></td>
+<td><code>__mul__</code></td>
+<td>Multiplication</td>
+</tr>
+<tr class="even">
+<td><code>a == b</code>, <code>a != b</code></td>
+<td><code>__eq__</code>, <code>__ne__</code></td>
+<td>Equality and inequality</td>
+</tr>
+<tr class="odd">
+<td><code>a &lt; b</code>, <code>a &lt;= b</code></td>
+<td><code>__lt__</code>, <code>__le__</code></td>
+<td>Less than, less than or equal</td>
+</tr>
+<tr class="even">
+<td><code>a &gt; b</code>, <code>a &gt;= b</code></td>
+<td><code>__gt__</code>, <code>__ge__</code></td>
+<td>Greater than, greater than or equal</td>
+</tr>
+<tr class="odd">
+<td><code>a[i]</code></td>
+<td><code>__getitem__</code></td>
+<td>Retrieve an item</td>
+</tr>
+<tr class="even">
+<td><code>a()</code></td>
+<td><code>__call__</code></td>
+<td>Call an instance like a function</td>
+</tr>
+<tr class="odd">
+<td><code>str(a)</code></td>
+<td><code>__str__</code></td>
+<td>Produce a readable string</td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="deep-equality" class="level2">
-<h2 class="anchored" data-anchor-id="deep-equality">Deep Equality</h2>
-<p>We could define equality to mean the fractions are the same in that they represent the same rational number. This type of equality is known as <strong>deep equality</strong> since it compares the values “deep” in the object, not just the reference to the object.</p>
-<p>If two variables refer to the same object, they have both shallow and deep equality.</p>
-</section>
-<section id="object-oriented-programming-1" class="level2">
-<h2 class="anchored" data-anchor-id="object-oriented-programming-1">Object-oriented Programming</h2>
-<p>Object-oriented programming involves four key ideas: encapsulation, information hiding, inheritance, and polymorphism. We have already discussed encapsulation and information hiding and will now cover inheritance and polymorphism.</p>
-<p><strong>Inheritance</strong> and <strong>polymorphism</strong> are mechanisms that help to enable code reuse and contract-based programming.</p>
 </section>
 <section id="inheritance" class="level2">
-<h2 class="anchored" data-anchor-id="inheritance">Inheritance</h2>
-<p>Recall the <code>Point</code> class from earlier in our textbook:</p>
-<div id="12bfff12" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Point:</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, initX, initY):</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.x <span class="op">=</span> initX</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.y <span class="op">=</span> initY</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> distanceFromOrigin(<span class="va">self</span>):</span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ((<span class="va">self</span>.x <span class="op">**</span> <span class="dv">2</span>) <span class="op">+</span> (<span class="va">self</span>.y <span class="op">**</span> <span class="dv">2</span>)) <span class="op">**</span> <span class="fl">0.5</span></span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"x="</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.x) <span class="op">+</span> <span class="st">", y="</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Now, suppose we want to create a class that works like <code>Point</code> in every respect, but also keeps track of a short description for the point.</p>
-<p>We could create a <code>LabeledPoint</code> class by copying and pasting the definition for <code>Point</code>, changing the name to <code>LabeledPoint</code>, and modifying the class to suit our purposes. However, any time you copy and paste code, keep in mind that you are copying and pasting bugs that may exist in the code. Inheritance provides a way to reuse the definition of <code>Point</code> without having to copy and paste.</p>
-<p>This example defines a class named <code>LabeledPoint</code> that inherits from the <code>Point</code> class.</p>
-<div id="6641a676" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LabeledPoint(Point):</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, initX, initY, label):</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.x <span class="op">=</span> initX</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.y <span class="op">=</span> initY</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.label <span class="op">=</span> label</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"x="</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.x) <span class="op">+</span> <span class="st">", y="</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.y) <span class="op">+</span> <span class="st">" ("</span> <span class="op">+</span> <span class="va">self</span>.label <span class="op">+</span> <span class="st">")"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Putting the name <code>Point</code> in parenthesis tells Python that the new class, <code>LabeledPoint</code>, begins with all of the methods defined in its parent, <code>Point</code>.</p>
-<p><code>class LabeledPoint(Point):</code></p>
-<p>We have also redefined two of the methods that <code>LabeledPoint</code> inherits from <code>Point</code>: <code>__init__()</code> and <code>__str__()</code>. This is called <strong>overriding</strong>. When a child class redefines methods that are defined in its parent, we say that the child <strong>overrides</strong> the functionality inherited from its parent.</p>
-</section>
-<section id="extending-classes" class="level2">
-<h2 class="anchored" data-anchor-id="extending-classes">Extending Classes</h2>
-<p>For the <code>__init__</code> methods of <code>Point</code> and <code>LabeledPoint</code>, there is some duplication, the initialization of <code>x</code> and <code>y</code>.</p>
-<p>We can eliminate the duplication by having <code>LabeledPoint</code>’s <code>__init__()</code> method invoke Point’s <code>__init__()</code> method. That way, each class will be responsible for initializing its own instance variables.</p>
-<p>A method in a child class that overrides a method in the parent can invoke the overridden method using <code>super()</code>.</p>
-<p>In this example, line 4 invokes the <code>__init__()</code> method in Point, passing the values of <code>initX</code> and <code>initY</code> to be used in initializing the <code>x</code> and <code>y</code> instance variables.</p>
-<div id="2ae5fef6" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LabeledPoint(Point):</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, initX, initY, label):</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>(initX, initY)</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.label <span class="op">=</span> label</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="composition" class="level2">
-<h2 class="anchored" data-anchor-id="composition">Composition</h2>
-<p>Inheritance is not the only way to reuse code. <strong>Composition</strong> occurs when an object stores a reference to one or more objects in one of its instance variables. The object is then able to reuse code in the objects it embeds within itself.</p>
-<div id="86679b6a" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LabeledPoint(Point):</span>
+<h2 class="anchored" data-anchor-id="inheritance">Reusing a calculation</h2>
+<section id="starting-with-a-point" class="level3">
+<h3 class="anchored" data-anchor-id="starting-with-a-point">Starting with a point</h3>
+<p>Recall the displacement <span class="math inline">[3,4]</span> from Lecture 4. Its magnitude is 5. We can perform the same calculation for the distance of a point from the origin.</p>
+<div id="084c0506" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Point:</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, initX, initY, label):</span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.point <span class="op">=</span> Point(initX, initY) <span class="co">#The class Point is referenced in the LabelPoint class instance variable point</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.label <span class="op">=</span> label</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, initX, initY):</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.x <span class="op">=</span> initX</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.y <span class="op">=</span> initY</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> distanceFromOrigin(<span class="va">self</span>):</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ((<span class="va">self</span>.x <span class="op">**</span> <span class="dv">2</span>) <span class="op">+</span> (<span class="va">self</span>.y <span class="op">**</span> <span class="dv">2</span>)) <span class="op">**</span> <span class="fl">0.5</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"x="</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.x) <span class="op">+</span> <span class="st">", y="</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The method <code>distanceFromOrigin()</code> uses the coordinates stored in the point. For <code>p = Point(3, 4)</code>, the expression <code>p.distanceFromOrigin()</code> evaluates to <span class="math inline">\sqrt{3^2 + 4^2} = 5</span>.</p>
+<p>Now suppose we want to label the points along a cart’s path so we can distinguish the starting position, a checkpoint, and the finish. Do we have to write the distance calculation again?</p>
+</section>
+<section id="inheritance-and-overriding" class="level3">
+<h3 class="anchored" data-anchor-id="inheritance-and-overriding">Inheritance and overriding</h3>
+<p>With <strong>inheritance</strong>, a new class can use methods defined by an existing class. In the next definition, <code>Point</code> is the <strong>parent class</strong> and <code>LabeledPoint</code> is the <strong>child class</strong>.</p>
+<div id="c4587d03" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LabeledPoint(Point):</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, initX, initY, label):</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.x <span class="op">=</span> initX</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.y <span class="op">=</span> initY</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.label <span class="op">=</span> label</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"x="</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.x) <span class="op">+</span> <span class="st">", y="</span> <span class="op">+</span> <span class="bu">str</span>(<span class="va">self</span>.y) <span class="op">+</span> <span class="st">" ("</span> <span class="op">+</span> <span class="va">self</span>.label <span class="op">+</span> <span class="st">")"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The new class supplies its own initializer and its own string representation. Redefining an inherited method is called <strong>overriding</strong>. The class doesn’t define <code>distanceFromOrigin()</code>, so Python looks for it in <code>Point</code>.</p>
+<p>Try the following calls with this version of <code>LabeledPoint</code> before moving to the next definition.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> Point(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> LabeledPoint(<span class="dv">3</span>, <span class="dv">4</span>, <span class="st">"Gate A"</span>)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(checkpoint)</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(checkpoint.distanceFromOrigin())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>x=3, y=4
+x=3, y=4 (Gate A)
+5.0</code></pre>
+<p>The same call to <code>print()</code> works with a coin, a fraction, a point, or a labeled point. Each type supplies its own representation. This ability to use a common operation with objects that respond in different ways is called <strong>polymorphism</strong>.</p>
+</section>
+<section id="extending-classes" class="level3">
+<h3 class="anchored" data-anchor-id="extending-classes">Extending the initializer</h3>
+<p>Both initializers currently assign <code>self.x</code> and <code>self.y</code>. We can ask the parent initializer to perform that part of the work with <code>super()</code>.</p>
+<div id="f0fa52be" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LabeledPoint(Point):</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, initX, initY, label):</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>(initX, initY)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.label <span class="op">=</span> label</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The call to <code>super().__init__(initX, initY)</code> initializes the coordinates on the same object. The next statement adds the label.</p>
+<p>Look closely at the shorter definition. It replaces the previous definition of <code>LabeledPoint</code> and omits its custom <code>__str__()</code>. A newly created point still stores its label, but printing it now uses the representation inherited from <code>Point</code>. To include the label in the display, keep the earlier <code>__str__()</code> method alongside this initializer.</p>
+</section>
+<section id="composition" class="level3">
+<h3 class="anchored" data-anchor-id="composition">Composition and a missing attribute</h3>
+<p>Another way to reuse a calculation is to store a <code>Point</code> inside another object. This is called <strong>composition</strong>. Before we write a working example, let’s diagnose a problem that arises when we mix the two approaches.</p>
+<div class="note-box">
+<p><strong>The following definition has a deliberate role in our debugging exercise.</strong> Python accepts it, but calling the inherited distance method on a new instance will raise an <code>AttributeError</code>. As you read it, locate the two coordinates.</p>
+</div>
+<div id="ff475571" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LabeledPoint(Point):</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, initX, initY, label):</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.point <span class="op">=</span> Point(initX, initY) <span class="co">#The class Point is referenced in the LabelPoint class instance variable point</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.label <span class="op">=</span> label</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Suppose we now write <code>gate = LabeledPoint(3, 4, "Gate A")</code>. Where would Python look for the horizontal coordinate?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>What Python finds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gate.label</code></td>
+<td>The string <code>"Gate A"</code></td>
+</tr>
+<tr class="even">
+<td><code>gate.point</code></td>
+<td>A separate <code>Point</code> object</td>
+</tr>
+<tr class="odd">
+<td><code>gate.point.x</code></td>
+<td>The integer <code>3</code></td>
+</tr>
+<tr class="even">
+<td><code>gate.x</code></td>
+<td>No such attribute on <code>gate</code></td>
+</tr>
+</tbody>
+</table>
+<p>The inherited method looks for <code>self.x</code> and <code>self.y</code>. The new initializer placed those coordinates inside <code>self.point</code>. Python has no instruction to look there automatically. The inherited <code>__str__()</code> has the same problem.</p>
+</section>
+<section id="a-working-example-of-composition" class="level3">
+<h3 class="anchored" data-anchor-id="a-working-example-of-composition">A working example of composition</h3>
+<div class="example-box">
+<p><strong>A checkpoint has a position</strong></p>
+<p>Let’s give the checkpoint a label and a position. The position is a <code>Point</code>, so it already knows how to calculate its distance from the origin.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Checkpoint:</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, x, y, label):</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.point <span class="op">=</span> Point(x, y)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.label <span class="op">=</span> label</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> distanceFromOrigin(<span class="va">self</span>):</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.point.distanceFromOrigin()</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>point<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>label<span class="sc">}</span><span class="ss">)"</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>gate <span class="op">=</span> Checkpoint(<span class="dv">3</span>, <span class="dv">4</span>, <span class="st">"Gate A"</span>)</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gate)</span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gate.distanceFromOrigin())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>x=3, y=4 (Gate A)
+5.0</code></pre>
+<p>Follow the two method calls. First we ask the checkpoint for its distance. The checkpoint passes that request to its point. Inside the original distance calculation, <code>self</code> now refers to the point that actually holds the coordinates.</p>
 </div>
 </section>
-<section id="composition-vs.-inheritance" class="level2">
-<h2 class="anchored" data-anchor-id="composition-vs.-inheritance">Composition vs.&nbsp;Inheritance</h2>
-<p>We have seen two ways for a class to reuse code in another class. But hen do you use inheritance, and when is composition the better choice?</p>
-<p>Composition, in general, is usually a better choice than inheritance to reuse code. Inheritance is appropriate when the proposed child class (the one reusing the functionality in its parent) represents a <em>specialization</em> of its parent. That is, class A is a specialization of class B if class A represents a specific type of class B. This is generally the case if you can fill in the following sentence with the names of the proposed child and parent classes: <strong>(child class) is a type of (parent class)</strong>.</p>
+<section id="composition-vs-inheritance" class="level3">
+<h3 class="anchored" data-anchor-id="composition-vs-inheritance">Choosing between inheritance and composition</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Inheritance</th>
+<th>Composition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What relationship are we describing?</td>
+<td>A labeled point <strong>is a</strong> kind of point.</td>
+<td>A checkpoint <strong>has a</strong> position.</td>
+</tr>
+<tr class="even">
+<td>Where are the coordinates?</td>
+<td><code>checkpoint.x</code> and <code>checkpoint.y</code></td>
+<td><code>gate.point.x</code> and <code>gate.point.y</code></td>
+</tr>
+<tr class="odd">
+<td>How do we reuse the calculation?</td>
+<td>Inherit the method from <code>Point</code>.</td>
+<td>Call the method on the stored point.</td>
+</tr>
+</tbody>
+</table>
+<p>A useful check for inheritance is to ask whether we could use the new object wherever the original kind of object is expected. If a calculation expects <code>p.x</code> and <code>p.y</code>, our labeled point initialized with <code>super()</code> supplies both. For the checkpoint we would pass <code>gate.point</code>.</p>
+<p>The same habit helps when we read code written by someone else. Identify the object to the left of the dot. Then ask what information it holds, what operation we’re requesting, and whether that operation changes the object or returns a result.</p>
 
 
 </section>

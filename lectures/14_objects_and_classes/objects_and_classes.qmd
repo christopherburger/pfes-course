@@ -1,48 +1,52 @@
 ---
 title: "14: Objects and Classes"
 format: html
+toc-depth: 2
 ---
 
-## 
+When we wrote `file.readline()` in Lecture 13, how did Python know which file to read? And why did a second call give us the next line even though we gave the method exactly the same instructions?
 
-# Introduction to Objects and Classes
+The file object keeps track of which file is open and where we are in it. The method `readline()` uses that information and advances the current position. We can have two files open at once, and reading from one leaves the position in the other alone.
 
-**Object-oriented programming** is a paradigm that is focused on creating **objects**. Objects are entities that contain data and procedures. This data is known as **attributes** and the procedures are known as **methods**.
+We've been using objects like this throughout the course. Now we'll look at how to define a type of object ourselves.
 
-We have been using objects consistently throughout the entire semester as most everything in Python is fundamentally some kind of object.
+## Reading code that uses objects {#introduction-to-objects-and-classes}
 
-The reasoning behind using objects is the idea of **encapsulation**, which is combining both data and code into a single entity. We can then leverage the benefit of **data hiding**, which is where the objet's data attributes are hidden from code outside the object.
+An **object** can hold data and provide operations that use those data. We call the information describing an object at a particular time its **state**.
 
-By restricting access to some components of the object we can protect from accidental corruption and have the benefit that outside code does not need to know anything about the object's internal structure. This means we are free to change the code inside of the object as long as it still produces the same output.
+| Expression | What are we asking for? |
+|---|---|
+| `scores.shape` | The dimensions of a NumPy array |
+| `times.append(2.6)` | An update to a list of measurements |
+| `file.readline()` | The next line from an open file |
+| `ax.set_title("Cart position")` | A change to the title of a particular plot |
 
-Object oriented design also focuses on the idea of reusability, where the same object can then be used in different programs.
+In the first expression we read a **data attribute**. In the remaining expressions we call **methods**. The dot tells us which object we're working with. The parentheses tell us to call the method, even when we don't supply any arguments inside them.
 
-## An Everyday Example of an Object
+### What should an object keep track of? {#an-everyday-example-of-an-object}
 
-Consider the idea of a clock. When it comes to defining the state of our clock its **data attributes** would be things like second, minute, hour, day, month, etc.
+Consider a clock. We might want it to keep track of the hour, minute, and second. We might also want to set the time, advance it by one second, or check whether an alarm should sound.
 
-We need the ability to manipulate the object, and so we will need methods to do so. The question is, which methods should be accessible to outside code (**public methods**) and which should be exclusive to the object's internal workings (**private methods**)?
+We can organize those ideas by asking two questions.
 
-Public methods would be common tasks that someone could expect to do to use the clock, like setting the time, setting the date, creating an alarm, etc.
+| Question | Clock | Simulated coin |
+|---|---|---|
+| What information must each object remember? | Hours, minutes, seconds | Which side faces up |
+| What actions should we be able to request? | Set or advance the time | Toss the coin or read its current side |
 
-Private methods would be things like how exactly the alarm functions to produce the sound at the correct time. This is not something one needs to know to **use** the clock, so it would be best off as a private method.
+Grouping related data and operations together is called **encapsulation**. Deciding which details a user of the object needs to know is called **information hiding**. We can set an alarm without knowing how the clock produces the sound.
 
-## Classes
+## Defining a class and creating instances {#classes}
 
-If we have an idea that we can represent as an object, we can specify a blueprint for it. This is a **class**, which is a collection of specific data attributes and methods for a particular type of object.
+::: {.core-box}
+A **class** defines a type of object. An **instance** is an individual object of that type. Creating an instance is called **instantiation**.
 
-When using a class to create an object, we call the created version an **instance** of the class. The process of creating the object associated with a specific class is called **instantiation**. Since a class is designed to be a blueprint for an object that will be used repeatedly, then it is reasonable to expect that there can be many instances of one class at the same time. This is a true assumption, and Python differentiates different instances of a class by their memory location.
+Two clocks can use the same definition and show different times. To understand a statement like `clock.hours`, first identify which clock the name `clock` refers to.
+:::
 
-### Class Definitions
+### The initializer and `self` {#class-definitions}
 
-To create a class, we need to define it. A **class definition** is a set of statements that define a class's methods and data attributes.
-
-Defining a class is similar to defining a function, we need the appropriate keyword `class` and the name of the class (by convention this starts with an uppercase letter).
-
-```{class Clock:}
-```
-
-To use initial parameters and define methods we need to use the `self` parameter. This is a special reference to the specific instance of the class.
+We'll start with a clock that can store a time. The keyword `class` begins the definition. By convention, class names start with a capital letter. The indented functions inside the class define its methods.
 
 ```{python}
 class Clock:
@@ -53,11 +57,41 @@ class Clock:
         self.hours = hours
 ```
 
-We can see a special initializer method, the constructor for the class. This takes in a single required parameter, `self`, and for our example, three other parameters passed in during instantiation of the class to the data attributes associated with our specific instance of the class `Clock`.
+When we call `Clock(30, 15, 9)`, Python creates a new clock and calls its **initializer**, `__init__()`. Look carefully at the order of the parameters in this definition. Seconds come first.
 
-This initializer method is automatically executed when an instance of the class is created and is usually the very first method in a class definition.
+```python
+lab_clock = Clock(30, 15, 9)
+office_clock = Clock(0, 45, 8)
 
-Consider the following class designed to simulate a coin and the ability to toss it. Note that each method in the class has the `self` parameter.
+print(lab_clock.hours)
+print(office_clock.hours)
+```
+
+The first call to `print()` displays `9` and the second displays `8`. Both clocks have an attribute named `hours`. Each stores its own value.
+
+::: {.example-box}
+**Following one assignment through the initializer**
+
+When we create `lab_clock`, the initializer executes `self.hours = hours`. The two occurrences of `hours` have different jobs.
+
+| Expression | Meaning during this call |
+|---|---|
+| `self` | The particular clock being initialized |
+| `hours` | A parameter whose value is `9` |
+| `self.hours` | An attribute of that clock where we store `9` |
+
+After the initializer finishes, we can still read `lab_clock.hours`. The next time we create a clock, `self` refers to the new instance.
+:::
+
+Python supplies the instance when we call an instance method through an object. That's why the initializer has four parameters, but we supply only three arguments when we create a clock. The name `self` is a convention you'll see throughout Python.
+
+Our clock currently stores the values we give it. It doesn't advance on its own or check whether 75 is a reasonable number of minutes. We'd have to write those behaviors into the class.
+
+## Observing and changing an object's state
+
+### Simulating a coin toss
+
+Consider a simulation in which we need to toss a coin and inspect the result. As you read the class, identify which method sets the starting state, which performs the experiment, and which reports the outcome.
 
 ```{python}
 import random
@@ -77,32 +111,43 @@ class Coin:
         return self.sideup
 ```
 
-To create a new instance of a class we use the format `variable_name = ClassName().`
+Let's create one coin.
 
 ```{python}
 my_coin = Coin()
 ```
 
-To call any of the class methods using the created instance we use the dot notation like `my_instance.method()`. Because the `self` parameter references the specific instance of the object, the method will affect this instance.
+Before we toss it, can we predict which side is facing up?
 
 ```{python}
 print(my_coin.get_sideup())
 ```
+
+The initializer always sets `sideup` to `'Heads'`. Our first observation tells us how the coin was initialized. We haven't performed a random trial yet.
 
 ```{python}
 my_coin.toss()
 print(my_coin.get_sideup())
 ```
 
-Note that we do not pass in `self` as an argument. It is implicit in the structure of the method definition. It needs to be there, but we do not need to concern ourselves with it when using the class.
+The call to `random.randint(0, 1)` selects either 0 or 1 with equal probability. The method assigns one outcome to heads and the other to tails. Your result may differ from the one displayed here. If you see heads again, that doesn't mean the method failed to run.
 
-### Hiding Attributes and Methods
+::: {.core-box}
+An **accessor** retrieves information about the current state. A **mutator** can change that state.
 
-A key idea in object oriented programming is that certain components of an object data should be private.
+- `my_coin.get_sideup()` tells us the outcome currently stored in the coin.
+- `my_coin.toss()` performs a new trial and stores its outcome.
 
-In Python, this is indicated by placing two underscores (`__`) in front of an attribute name or a method definition.
+Calling the accessor 100 times after one toss gives us 100 readings of the same trial. To simulate 100 tosses, we have to call `toss()` 100 times.
+:::
 
-This is our coin class redesigned to better indicate that the data attributes should not be accessed directly from outside the class.
+Recall the distinction between changing an object and returning a value from Lecture 5. The method `toss()` has no explicit `return` statement. If we write `outcome = my_coin.toss()`, the coin is tossed, but `outcome` receives `None`. We need the accessor to retrieve the result.
+
+### Which parts of an object should we use? {#hiding-attributes-and-methods}
+
+In our first definition we could assign `my_coin.sideup = "Edge"` from outside the class. That would introduce an outcome our two-sided simulation was never designed to handle.
+
+Compare the next definition with the first. What changed inside the class? What would we have to change in code that uses only `toss()` and `get_sideup()`?
 
 ```{python}
 import random
@@ -122,58 +167,71 @@ class Coin:
         return self.__sideup
 ```
 
-Note that we did not apply the double underscores to the `toss()` and `get_sideup()` methods. That is because these are designed to be used outside of the class. That is, they are the expected way of interacting with the data attribute `__sideup` .
+The attribute is now called `__sideup` inside the class. The two public methods have the same names and perform the same tasks. A program that uses those methods can continue to do so.
 
-### Accessor and Mutator Methods
+::: {.note-box}
+In Python, a leading underscore such as `_sideup` conventionally marks a detail intended for internal use. Two leading underscores in `__sideup` cause Python to transform the attribute name, a process called **name mangling**. This helps avoid accidental name conflicts. It doesn't enforce complete privacy.
 
-Typically, all of a class’s data attributes are private and provide methods to access and change them. This is a safer way for code outside the class to retrieve or edit the value of attributes.
+Names such as `__init__` have double underscores at *both* ends. Python uses these special names for predefined operations.
+:::
 
-**Accessor methods** return a value from a class’s attribute without changing it. In our above example, the `get_sideup()` method is an accessor.
+We'll define `Coin` several times to make one change at a time. A new definition changes which class the name `Coin` refers to. An existing coin keeps the class it was created from. Create a fresh instance when trying a revised definition.
 
-**Mutator methods** store or change the value of a data attribute. In our above example, the `toss()` method is a mutator.
+### Passing an object to a function {#passing-objects-as-arguments}
 
-Note that class methods can have multiple parameters in addition to `self`. This is common with mutator methods where we need to provide the new value of an attribute. We also saw this with the initalizer for our Clock class, it took in three different parameters apart from `self`.
+Suppose we want to simulate several tosses and count the outcomes. The coin already knows how to perform one toss. We can put the repetition and counting in a separate function.
 
-### Passing Objects as Arguments
+```python
+def count_tosses(coin, trials):
+    counts = {"Heads": 0, "Tails": 0}
+    for i in range(trials):
+        coin.toss()
+        outcome = coin.get_sideup()
+        counts[outcome] += 1
+    return counts
 
-Methods and functions often need to accept objects as arguments. When you pass an object as an argument, you are actually passing a reference to the object. The receiving method or function has access to the actual object Methods of the object can be called within the receiving function or method, and data attributes may be changed using mutator methods.
+my_coin = Coin()
+results = count_tosses(my_coin, 100)
+print(results)
+print(my_coin.get_sideup())
+```
 
-### Identifying a Class’s Responsibilities
+During the call, `coin` and `my_coin` refer to the same object. The final call to `get_sideup()` therefore reports the outcome of the hundredth toss.
 
-When it comes to creating a class, a good first step is thinking about what the responsibilities of the class are.
+We can't predict the exact counts, but we can check that they sum to 100. Would a result of 53 heads and 47 tails by itself tell us the code is wrong? Equal probabilities don't require equal counts in a particular experiment.
 
-A classes responsibilities are:
+### Reusing a class in another program {#storing-classes-in-modules}
 
-- The things the class is responsible for knowing which helps identify the class’s data attributes.
+If we save the `Coin` definition and its `import random` statement in a file called `coin.py` alongside our simulation script, we can import the class into that script.
 
-- The actions the class is responsible for doing which helps identify the class's methods.
+```python
+from coin import Coin
 
-To find out a class’s responsibilities look at the problem domain and deduce required information and actions.
+my_coin = Coin()
+my_coin.toss()
+print(my_coin.get_sideup())
+```
 
-### Storing Classes in Modules
+We now have one place to maintain the code for an individual coin. Different experiments can use different numbers of tosses or summarize the outcomes in different ways.
 
-Classes can be stored in modules for future use using the `import` keyword.
+## How Python displays and compares objects {#operator-overloading}
 
-The rules for doing so are simple and similar to that of variable naming conventions. Additionally, the filename for the module must end in `.py`
+In Lecture 4, multiplying a list by 2 repeated its entries, while multiplying a NumPy array by 2 doubled each entry. How can the same operator perform two different tasks?
 
-## Operator Overloading
+Python lets a class define how its instances respond to familiar operations. When we define the behavior of an operator for a particular type, we call this **operator overloading**.
 
-Python has a powerful feature that allows a designer of a class to decide what an operation like =`=` or `<` should mean. This is called **operator overloading**. With operator overloading, you can define what these operators do for objects of your own class.
+### The `__str__()` method
 
-For example, the =`=` operator calls the special method `__eq__()` behind the scenes. You can override this method in your class to change the behavior of the `==` operator. This is useful for classes representing mathematical or data structures.
-
-### The \_\_str\_\_ method
-
-The \_\_`str__` method is one of the most commonly overloaded methods. This method is automatically called when the object is passed as an argument to the `print` function or the `str` function.
+What will we see if we pass the coin itself to `print()`?
 
 ```{python}
 my_coin = Coin()
 print(my_coin)
 ```
 
-Note that the output of the print function for this instance of the `Coin` class is just a memory address. This is likely not what we want for the default string representation of our coin.
+The default representation identifies the type of object and typically includes a hexadecimal identifier. It tells us very little about the experiment. We'd probably prefer to see which side is facing up.
 
-Instead, we could use the value of the `sideup` attribute to see what the coin represents.
+The following version adds one method at the end of the class. Look at what it returns.
 
 ```{python}
 import random
@@ -199,29 +257,11 @@ my_coin = Coin()
 print(my_coin)
 ```
 
-### Common Operators and Their Methods
+The method `__str__()` returns a string. When we write `print(my_coin)`, Python uses that string to display the coin. We see `Heads` because we just created the coin. Displaying it doesn't perform a toss.
 
-| **Operator** | **Method**      | **Description**                      |
-|--------------|-----------------|--------------------------------------|
-| \+           | \_\_add\_\_     | Addition                             |
-| \-           | \_\_sub\_\_     | Subtraction                          |
-| \*           | \_\_mul\_\_     | Multiplication                       |
-| ==           | \_\_eq\_\_      | Equality                             |
-| \<           | \_\_lt\_\_      | Less than                            |
-| \<=          | \_\_le\_\_      | Less than or equal                   |
-| !=           | \_\_ne\_\_      | Not equal                            |
-| \>           | \_\_gt\_\_      | Greater than                         |
-| \[\]         | \_\_getitem\_\_ | Indexing                             |
-| ()           | \_\_call\_\_    | Call object like a function          |
-| str()        | \_\_str\_\_     | Human-readable string representation |
+### A fraction class {#a-fraction-class}
 
-# Object Oriented Programming
-
-## A Fraction Class
-
-We can change the state of an object by making an assignment to one of its instance variables.
-
-Consider the fraction class seen in 18.1 of our text.
+Consider the `Fraction` example from Section 18.1 of our text. A fraction gives us a useful way to separate three questions. What data does the object store? How should we display it? When should two fractions count as equal?
 
 ```{python}
 class Fraction:
@@ -240,12 +280,14 @@ class Fraction:
         return self.den
 ```
 
-The **state** of a fraction object can be completely described by representing two integers, the numerator and the denominator
+The initializer stores the numerator and denominator separately. The method `__str__()` converts each integer to text and joins the two strings with a slash.
 
 ```{python}
 myfraction = Fraction(3, 4)
 print(myfraction)
 ```
+
+The output `3/4` looks like a familiar fraction. We can still retrieve the two integers separately.
 
 ```{python}
 print(myfraction.getNum())
@@ -255,22 +297,17 @@ print(myfraction.getNum())
 print(myfraction.getDen())
 ```
 
-Note that the `__str__` method provides a “typical” looking fraction using a slash between the numerator and denominator.
+The methods return `3` and `4`. The slash in the display came from a string literal in `__str__()`. We never performed division.
 
-## Mutability
+### Mutability and valid measurements {#mutability}
 
-We can change the state of an object by making an assignment to one of its instance variables. For example, we could change the numerator of the fraction by assigning a new value to `self.num`. Likewise, we could do the same thing for `self.den`.
+The attributes `num` and `den` are public. We could change the numerator with `myfraction.num = 5`. We could also assign `myfraction.den = 0`. The class as written would accept the assignment and display `5/0`.
 
-These methods are **mutators** because they mutate or change the internal state of our `Fraction` object.
+This is the same issue we encountered with an elapsed time of zero. Python can store the number. We have to decide whether it makes sense in the problem we're solving. For the remaining fraction examples, assume integer numerators and nonzero integer denominators.
 
-## Sameness
+### Identity and equality {#sameness}
 
-If two `Fraction` objects are the same, what does that actually mean?
-
-- Do they represent the same number?
-- Are they both the same object?
-
-We can use the `is` operator to find out if two references refer to the same object.
+If two objects both display `3/4`, are they the same? Let's create two fractions and use the identity test from Lecture 5.
 
 ```{python}
 myfraction = Fraction(3, 4)
@@ -279,35 +316,70 @@ yourfraction = Fraction(3, 4)
 print(myfraction is yourfraction)
 ```
 
+Each call to `Fraction(3, 4)` creates a separate instance. The result is `False`. Now compare that with assigning a second name to an existing instance.
+
 ```{python}
 ourfraction = myfraction
 
 print(myfraction is ourfraction)
 ```
 
-Even though `myfraction` and `yourfraction` refer to the same rational number, they are not the same object. If we assign `myfraction` to `ourfraction`, then the two variables are aliases of the same object.
+Here the result is `True`. The names `myfraction` and `ourfraction` are **aliases**. If we change the numerator through one name, we'll see the change through the other.
 
-## Shallow Equality
+::: {.core-box}
+The expression `a is b` asks whether two names refer to the same object. The expression `a == b` asks whether the objects compare equal according to the rules for their type.
 
-This type of equality is called **shallow equality** because it compares only the references (i.e., the memory locations), not the contents of the objects.
+Our current `Fraction` class has no custom equality rule. Two separately created fractions compare unequal even if they display the same numerator and denominator. Defining `__str__()` changes what we see when we print the fraction. It leaves the comparison behavior alone.
+:::
 
-Using the =`=` operator to check equality between two user defined objects will return the shallow equality result. In other words, the `Fraction` objects are equal (`==`) if they are the same object.
+### What should equality mean for fractions? {#deep-equality}
 
-## Deep Equality
+The terms **shallow equality** and **deep equality** appear in discussions of whether we compare references or examine the values stored inside objects. For fractions, even comparing both stored integers can give us the wrong mathematical answer.
 
-We could define equality to mean the fractions are the same in that they represent the same rational number. This type of equality is known as **deep equality** since it compares the values “deep” in the object, not just the reference to the object.
+Consider $3/4$ and $6/8$. The numerators differ and the denominators differ. To check whether the fractions represent the same rational number, we can cross-multiply.
 
-If two variables refer to the same object, they have both shallow and deep equality.
+$$
+\frac{a}{b} = \frac{c}{d}
+\quad\Longleftrightarrow\quad
+ad = bc
+$$
 
-## Object-oriented Programming
+For our example, $3 \times 8 = 4 \times 6 = 24$. We can express this rule using the accessors we already have.
 
-Object-oriented programming involves four key ideas: encapsulation, information hiding, inheritance, and polymorphism. We have already discussed encapsulation and information hiding and will now cover inheritance and polymorphism.
+```python
+def same_value(left, right):
+    return left.getNum() * right.getDen() == left.getDen() * right.getNum()
 
-**Inheritance** and **polymorphism** are mechanisms that help to enable code reuse and contract-based programming.
+a = Fraction(3, 4)
+b = Fraction(6, 8)
+print(a is b)
+print(a == b)
+print(same_value(a, b))
+```
 
-## Inheritance
+The results are `False`, `False`, and `True`. To have `a == b` make the mathematical comparison directly, we could implement that rule in the class's `__eq__()` method.
 
-Recall the `Point` class from earlier in our textbook:
+::: {.reference-box}
+Python connects familiar operations with special methods. Use this table to recognize the purpose of a method when reading a class definition.
+
+| Operation | Special method | Purpose |
+|---|---|---|
+| `a + b` | `__add__` | Addition |
+| `a - b` | `__sub__` | Subtraction |
+| `a * b` | `__mul__` | Multiplication |
+| `a == b`, `a != b` | `__eq__`, `__ne__` | Equality and inequality |
+| `a < b`, `a <= b` | `__lt__`, `__le__` | Less than, less than or equal |
+| `a > b`, `a >= b` | `__gt__`, `__ge__` | Greater than, greater than or equal |
+| `a[i]` | `__getitem__` | Retrieve an item |
+| `a()` | `__call__` | Call an instance like a function |
+| `str(a)` | `__str__` | Produce a readable string |
+:::
+
+## Reusing a calculation {#inheritance}
+
+### Starting with a point
+
+Recall the displacement $[3,4]$ from Lecture 4. Its magnitude is 5. We can perform the same calculation for the distance of a point from the origin.
 
 ```{python}
 class Point:
@@ -323,11 +395,13 @@ class Point:
         return "x=" + str(self.x) + ", y=" + str(self.y)
 ```
 
-Now, suppose we want to create a class that works like `Point` in every respect, but also keeps track of a short description for the point.
+The method `distanceFromOrigin()` uses the coordinates stored in the point. For `p = Point(3, 4)`, the expression `p.distanceFromOrigin()` evaluates to $\sqrt{3^2 + 4^2} = 5$.
 
-We could create a `LabeledPoint` class by copying and pasting the definition for `Point`, changing the name to `LabeledPoint`, and modifying the class to suit our purposes. However, any time you copy and paste code, keep in mind that you are copying and pasting bugs that may exist in the code. Inheritance provides a way to reuse the definition of `Point` without having to copy and paste.
+Now suppose we want to label the points along a cart's path so we can distinguish the starting position, a checkpoint, and the finish. Do we have to write the distance calculation again?
 
-This example defines a class named `LabeledPoint` that inherits from the `Point` class.
+### Inheritance and overriding
+
+With **inheritance**, a new class can use methods defined by an existing class. In the next definition, `Point` is the **parent class** and `LabeledPoint` is the **child class**.
 
 ```{python}
 class LabeledPoint(Point):
@@ -341,21 +415,30 @@ class LabeledPoint(Point):
         return "x=" + str(self.x) + ", y=" + str(self.y) + " (" + self.label + ")"
 ```
 
-Putting the name `Point` in parenthesis tells Python that the new class, `LabeledPoint`, begins with all of the methods defined in its parent, `Point`.
+The new class supplies its own initializer and its own string representation. Redefining an inherited method is called **overriding**. The class doesn't define `distanceFromOrigin()`, so Python looks for it in `Point`.
 
-`class LabeledPoint(Point):`
+Try the following calls with this version of `LabeledPoint` before moving to the next definition.
 
-We have also redefined two of the methods that `LabeledPoint` inherits from `Point`: `__init__()` and `__str__()`. This is called **overriding**. When a child class redefines methods that are defined in its parent, we say that the child **overrides** the functionality inherited from its parent.
+```python
+p = Point(3, 4)
+checkpoint = LabeledPoint(3, 4, "Gate A")
 
-## Extending Classes
+print(p)
+print(checkpoint)
+print(checkpoint.distanceFromOrigin())
+```
 
-For the `__init__` methods of `Point` and `LabeledPoint`, there is some duplication, the initialization of `x` and `y`.
+```text
+x=3, y=4
+x=3, y=4 (Gate A)
+5.0
+```
 
-We can eliminate the duplication by having `LabeledPoint`’s `__init__()` method invoke Point’s `__init__()` method. That way, each class will be responsible for initializing its own instance variables.
+The same call to `print()` works with a coin, a fraction, a point, or a labeled point. Each type supplies its own representation. This ability to use a common operation with objects that respond in different ways is called **polymorphism**.
 
-A method in a child class that overrides a method in the parent can invoke the overridden method using `super()`.
+### Extending the initializer {#extending-classes}
 
-In this example, line 4 invokes the `__init__()` method in Point, passing the values of `initX` and `initY` to be used in initializing the `x` and `y` instance variables.
+Both initializers currently assign `self.x` and `self.y`. We can ask the parent initializer to perform that part of the work with `super()`.
 
 ```{python}
 class LabeledPoint(Point):
@@ -365,9 +448,17 @@ class LabeledPoint(Point):
         self.label = label
 ```
 
-## Composition
+The call to `super().__init__(initX, initY)` initializes the coordinates on the same object. The next statement adds the label.
 
-Inheritance is not the only way to reuse code. **Composition** occurs when an object stores a reference to one or more objects in one of its instance variables. The object is then able to reuse code in the objects it embeds within itself.
+Look closely at the shorter definition. It replaces the previous definition of `LabeledPoint` and omits its custom `__str__()`. A newly created point still stores its label, but printing it now uses the representation inherited from `Point`. To include the label in the display, keep the earlier `__str__()` method alongside this initializer.
+
+### Composition and a missing attribute {#composition}
+
+Another way to reuse a calculation is to store a `Point` inside another object. This is called **composition**. Before we write a working example, let's diagnose a problem that arises when we mix the two approaches.
+
+::: {.note-box}
+**The following definition has a deliberate role in our debugging exercise.** Python accepts it, but calling the inherited distance method on a new instance will raise an `AttributeError`. As you read it, locate the two coordinates.
+:::
 
 ```{python}
 class LabeledPoint(Point):
@@ -377,8 +468,57 @@ class LabeledPoint(Point):
         self.label = label
 ```
 
-## Composition vs. Inheritance
+Suppose we now write `gate = LabeledPoint(3, 4, "Gate A")`. Where would Python look for the horizontal coordinate?
 
-We have seen two ways for a class to reuse code in another class. But hen do you use inheritance, and when is composition the better choice?
+| Expression | What Python finds |
+|---|---|
+| `gate.label` | The string `"Gate A"` |
+| `gate.point` | A separate `Point` object |
+| `gate.point.x` | The integer `3` |
+| `gate.x` | No such attribute on `gate` |
 
-Composition, in general, is usually a better choice than inheritance to reuse code. Inheritance is appropriate when the proposed child class (the one reusing the functionality in its parent) represents a *specialization* of its parent. That is, class A is a specialization of class B if class A represents a specific type of class B. This is generally the case if you can fill in the following sentence with the names of the proposed child and parent classes: **(child class) is a type of (parent class)**.
+The inherited method looks for `self.x` and `self.y`. The new initializer placed those coordinates inside `self.point`. Python has no instruction to look there automatically. The inherited `__str__()` has the same problem.
+
+### A working example of composition
+
+::: {.example-box}
+**A checkpoint has a position**
+
+Let's give the checkpoint a label and a position. The position is a `Point`, so it already knows how to calculate its distance from the origin.
+
+```python
+class Checkpoint:
+    def __init__(self, x, y, label):
+        self.point = Point(x, y)
+        self.label = label
+
+    def distanceFromOrigin(self):
+        return self.point.distanceFromOrigin()
+
+    def __str__(self):
+        return f"{self.point} ({self.label})"
+
+gate = Checkpoint(3, 4, "Gate A")
+print(gate)
+print(gate.distanceFromOrigin())
+```
+
+```text
+x=3, y=4 (Gate A)
+5.0
+```
+
+Follow the two method calls. First we ask the checkpoint for its distance. The checkpoint passes that request to its point. Inside the original distance calculation, `self` now refers to the point that actually holds the coordinates.
+:::
+
+### Choosing between inheritance and composition {#composition-vs-inheritance}
+
+| Question | Inheritance | Composition |
+|---|---|---|
+| What relationship are we describing? | A labeled point **is a** kind of point. | A checkpoint **has a** position. |
+| Where are the coordinates? | `checkpoint.x` and `checkpoint.y` | `gate.point.x` and `gate.point.y` |
+| How do we reuse the calculation? | Inherit the method from `Point`. | Call the method on the stored point. |
+
+A useful check for inheritance is to ask whether we could use the new object wherever the original kind of object is expected. If a calculation expects `p.x` and `p.y`, our labeled point initialized with `super()` supplies both. For the checkpoint we would pass `gate.point`.
+
+The same habit helps when we read code written by someone else. Identify the object to the left of the dot. Then ask what information it holds, what operation we're requesting, and whether that operation changes the object or returns a result.
